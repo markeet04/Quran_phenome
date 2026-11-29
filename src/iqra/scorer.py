@@ -250,6 +250,41 @@ def metrics_from_counts(TR, FR, FA) -> dict:
     return {"precision": precision, "recall": recall, "f1": f1}
 
 
+def projected_metrics(TR, FR, FA, TA, pi) -> dict:
+    """Precision and F1 projected to a target error rate `pi` (Beat-0.7201 OOF protocol).
+
+    Dev has far fewer real errors than test, so raw dev precision is dominated by false
+    alarms. Recall R = TR / (TR + FA) and the false-alarm rate per correctly read phoneme
+    FAR = FR / (TA + FR) do not depend on the error rate; precision does:
+        P_proj = R*pi / (R*pi + FAR*(1 - pi)),  F1_proj = 2*P_proj*R / (P_proj + R).
+    """
+    R = TR / (TR + FA) if (TR + FA) else float("nan")
+    FAR = FR / (TA + FR) if (TA + FR) else float("nan")
+    den = R * pi + FAR * (1 - pi)
+    P = R * pi / den if den else float("nan")
+    F1 = 2 * P * R / (P + R) if (P + R) else 0.0
+    return {"recall": R, "far": FAR, "precision_proj": P, "f1_proj": F1}
+
+
+def _with_ta(counts: pd.DataFrame, metric) -> pd.DataFrame:
+    """TA is needed only for projected metrics; frames without it get TA = 0 for plain F1."""
+    if "TA" in counts.columns:
+        return counts
+    if metric != "f1":
+        raise ValueError(f"metric {metric!r} needs a TA column")
+    return counts.assign(TA=0)
+
+
+def _metric_fn(metric, pi):
+    if metric == "f1":
+        return lambda TR, FR, FA, TA: metrics_from_counts(TR, FR, FA)["f1"]
+    if metric == "f1_proj":
+        return lambda TR, FR, FA, TA: projected_metrics(TR, FR, FA, TA, pi)["f1_proj"]
+    if metric == "precision_proj":
+        return lambda TR, FR, FA, TA: projected_metrics(TR, FR, FA, TA, pi)["precision_proj"]
+    raise ValueError(f"unknown metric {metric!r}")
+
+
 def summed_metrics(counts: pd.DataFrame) -> dict:
     s = counts[["TR", "FR", "FA"]].sum()
     return metrics_from_counts(int(s["TR"]), int(s["FR"]), int(s["FA"]))
@@ -257,7 +292,7 @@ def summed_metrics(counts: pd.DataFrame) -> dict:
 
 # --------------------------------------------------------------------------- bootstrap
 def paired_bootstrap_gain(counts_base: pd.DataFrame, counts_new: pd.DataFrame, clusters,
-                          n_resamples=1000, interval=0.90, seed=13) -> dict:
+                          n_resamples=1000, interval=0.90, seed=13, metric="f1", pi=None) -> dict:
     """F1(new) - F1(base) with a paired cluster-bootstrap interval (SPEC section 5).
 
     Both frames come from per_clip_counts on the same clips. `clusters` maps each clip
@@ -275,7 +310,9 @@ def paired_bootstrap_gain(counts_base: pd.DataFrame, counts_new: pd.DataFrame, c
     if missing:
         raise ValueError(f"{len(missing)} clips have no cluster (e.g. {missing[:3]})")
     keys = pd.Series([clusters[i] for i in ids], index=ids)
-    cols = ["TR", "FR", "FA"]
+    counts_base, counts_new = _with_ta(counts_base, metric), _with_ta(counts_new, metric)
+    cols = ["TR", "FR", "FA", "TA"]
+    fn = _metric_fn(metric, pi)
     b = counts_base.loc[ids, cols].groupby(keys.values).sum().to_numpy(dtype=np.int64)
     n = counts_new.loc[ids, cols].groupby(keys.values).sum().to_numpy(dtype=np.int64)
     rng = np.random.default_rng(seed)
@@ -283,24 +320,23 @@ def paired_bootstrap_gain(counts_base: pd.DataFrame, counts_new: pd.DataFrame, c
     n_clusters = len(b)
     for k in range(n_resamples):
         idx = rng.integers(0, n_clusters, n_clusters)
-        fb = metrics_from_counts(*b[idx].sum(axis=0))["f1"]
-        fn = metrics_from_counts(*n[idx].sum(axis=0))["f1"]
-        gains[k] = fn - fb
+        gains[k] = fn(*n[idx].sum(axis=0)) - fn(*b[idx].sum(axis=0))
     lo, hi = np.quantile(gains, [(1 - interval) / 2, 1 - (1 - interval) / 2])
-    point = (metrics_from_counts(*n.sum(axis=0))["f1"] - metrics_from_counts(*b.sum(axis=0))["f1"])
+    point = fn(*n.sum(axis=0)) - fn(*b.sum(axis=0))
     return {"gain": point, "lo": float(lo), "hi": float(hi), "n_clusters": n_clusters,
             "excludes_zero": bool(lo > 0 or hi < 0)}
 
 
 def bootstrap_f1_interval(counts: pd.DataFrame, clusters, n_resamples=1000, interval=0.90,
-                          seed=13) -> dict:
+                          seed=13, metric="f1", pi=None) -> dict:
     """F1 of one system with a cluster-bootstrap interval (for ladder rows)."""
     ids = list(counts.index)
     keys = [clusters[i] for i in ids]
-    c = counts.loc[ids, ["TR", "FR", "FA"]].groupby(keys).sum().to_numpy(dtype=np.int64)
+    counts = _with_ta(counts, metric)
+    c = counts.loc[ids, ["TR", "FR", "FA", "TA"]].groupby(keys).sum().to_numpy(dtype=np.int64)
+    fn = _metric_fn(metric, pi)
     rng = np.random.default_rng(seed)
-    f1s = np.array([metrics_from_counts(*c[rng.integers(0, len(c), len(c))].sum(axis=0))["f1"]
-                    for _ in range(n_resamples)])
+    f1s = np.array([fn(*c[rng.integers(0, len(c), len(c))].sum(axis=0)) for _ in range(n_resamples)])
     lo, hi = np.quantile(f1s, [(1 - interval) / 2, 1 - (1 - interval) / 2])
-    return {"f1": metrics_from_counts(*c.sum(axis=0))["f1"], "lo": float(lo), "hi": float(hi),
+    return {"f1": fn(*c.sum(axis=0)), "metric": metric, "lo": float(lo), "hi": float(hi),
             "n_clusters": len(c)}

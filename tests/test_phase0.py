@@ -236,3 +236,20 @@ def test_greedy_from_cache(tmp_path):
     assert list(G.hyps(tmp_path / "post_x_test.pt", tmp_path / "v.json", ["c2"])["ID"]) == ["c2"]
     with pytest.raises(AssertionError):
         G.hyps(tmp_path / "post_x_test.pt", tmp_path / "v.json", ["zz"])
+
+
+def test_oof5_partitions_all_clips_sentence_disjoint():
+    old, rows = _old_splits(n=400, n_sent=80)
+    s = splits_v1.build_oof5(rows, max_ratio_gap=1.0)
+    splits_v1.check_oof5(s)
+    assert sorted(s["all"]) == sorted(rows) and len(s["folds"]) == 5
+    owner = {}
+    for name, f in s["folds"].items():
+        for i in f:
+            assert owner.setdefault(rows[i][0], name) == name          # each sentence in one fold
+    for k in range(1, 6):
+        tr = set(splits_v1.train_ids(s, k))
+        assert not tr & set(s["folds"][f"F{k}"]) and len(tr) + len(s["folds"][f"F{k}"]) == len(rows)
+    s["folds"]["F2"] = s["folds"]["F2"][1:]
+    with pytest.raises(AssertionError, match="hash"):
+        splits_v1.check_oof5(s)
