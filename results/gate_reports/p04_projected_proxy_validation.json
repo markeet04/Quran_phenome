@@ -1,0 +1,49 @@
+{
+ "protocol": "P0.4 re-run with projected metrics (pi=0.067), old DEV (266 clips, 27 sentences): the only clips none of BASE/A/B trained on",
+ "required": "stage1 < run A < run B < BASE, and BASE ahead of run B on precision",
+ "outcome": "FAILED: projected F1 ranks BASE below run B (test: BASE +0.06 F1, +0.11 precision); stop rule applied, no GPU spent",
+ "diagnosis": "test/dev false-alarm ratio 0.92-1.06 for stage1, A, B but 0.62 for BASE: BASE's test precision edge is a false-alarm effect on Quranic test speech that Extra does not show",
+ "decision": "(2026-11-29) dev decides only knobs within the BASE recipe (averaging, blank bias, insertion bonus, LM order/lambda, reference alpha, fusion weights among W1-W5); recipe, data, family inclusion, between-family weights and label cleaning are judged only at frozen test gates B and C",
+ "spearman_vs_test_F1": {
+  "raw_dev_F1": 0.8571428571428572,
+  "dev_F1_proj": 0.8571428571428572
+ },
+ "BASE_minus_runB_95CI_sentence_bootstrap": {
+  "B07000": {
+   "f1_proj": {
+    "gain": -0.0118,
+    "lo": -0.0799,
+    "hi": 0.0385
+   },
+   "precision_proj": {
+    "gain": 0.0005,
+    "lo": -0.0507,
+    "hi": 0.0437
+   }
+  },
+  "B07500": {
+   "f1_proj": {
+    "gain": -0.0091,
+    "lo": -0.076,
+    "hi": 0.0428
+   },
+   "precision_proj": {
+    "gain": 0.0042,
+    "lo": -0.0484,
+    "hi": 0.0498
+   }
+  },
+  "B08000": {
+   "f1_proj": {
+    "gain": -0.0088,
+    "lo": -0.0757,
+    "hi": 0.0431
+   },
+   "precision_proj": {
+    "gain": 0.0045,
+    "lo": -0.0469,
+    "hi": 0.0496
+   }
+  }
+ }
+}
