@@ -140,12 +140,17 @@ def official_score(truth_df: pd.DataFrame, pred_df: pd.DataFrame, keep_dir=None)
 
 
 # --------------------------------------------------------------------------- per clip
-def clip_counts(canon, trans, pred) -> dict:
-    """Official counting for one clip (mirrors ins_del_cor_sub_analysis.py lines 154-246).
+def clip_events(canon, trans, pred) -> list:
+    """Official counting for one clip, one event per count (mirrors ins_del_cor_sub_analysis.py
+    lines 154-246).
 
     canon = Reference_phn tokens, trans = Annotation_phn tokens, pred = Prediction tokens.
+    Returns [(count_key, token, model_op)]: `token` is the canonical phoneme at that position
+    (for a reciter insertion, the inserted phoneme); `model_op` is the model's op against the
+    reciter there ('C', 'S', 'D', 'I'). clip_counts() sums these, so per-class breakdowns
+    (eval/score.py) add up to the official totals exactly.
     """
-    c = dict.fromkeys(COUNT_KEYS, 0)
+    ev = []
     rh_ref, rh_hum, rh_op = align_ops(canon, trans)     # ref_human_detail: arr[0], arr[1], arr[2]
     ho_hum, ho_our, ho_op = align_ops(trans, pred)      # human_our_detail: arr[3], arr[4], arr[5]
     ro_ref, ro_our, ro_op = align_ops(canon, pred)      # ref_our_detail:   arr[6], arr[7], arr[8]
@@ -159,11 +164,11 @@ def clip_counts(canon, trans, pred) -> dict:
             flag += 1
         if flag < len(ro_ref) and rh_ref[i] == ro_ref[flag] and rh_ref[i] != EPS:
             if rh_op[i] == "D" and ro_op[flag] == "D":
-                c["del_del"] += 1
+                ev.append(("del_del", rh_ref[i], ro_op[flag]))
             elif rh_op[i] == "D" and ro_op[flag] != "D" and ro_op[flag] != "C":
-                c["del_del1"] += 1
+                ev.append(("del_del1", rh_ref[i], ro_op[flag]))
             elif rh_op[i] == "D" and ro_op[flag] != "D" and ro_op[flag] == "C":
-                c["del_nodel"] += 1
+                ev.append(("del_nodel", rh_ref[i], ro_op[flag]))
             flag += 1
 
     # correct / substitution / insertion detection: walk the reciter's tokens
@@ -174,25 +179,35 @@ def clip_counts(canon, trans, pred) -> dict:
         while ho_hum[flag] == EPS:       # unbounded in the official code too
             flag += 1
         if rh_hum[i] == ho_hum[flag] and rh_hum[i] != EPS:
+            tok = rh_hum[i] if rh_op[i] == "I" else rh_ref[i]
+            mop = ho_op[flag]
             if rh_op[i] == "C" and ho_op[flag] == "C":
-                c["cor_cor"] += 1
+                ev.append(("cor_cor", tok, mop))
             elif rh_op[i] == "C" and ho_op[flag] != "C":
-                c["cor_nocor"] += 1
+                ev.append(("cor_nocor", tok, mop))
 
             if rh_op[i] == "S" and ho_op[flag] == "C":
-                c["sub_sub"] += 1
+                ev.append(("sub_sub", tok, mop))
             elif rh_op[i] == "S" and ho_op[flag] != "C" and rh_ref[i] != ho_our[flag]:
-                c["sub_sub1"] += 1
+                ev.append(("sub_sub1", tok, mop))
             elif rh_op[i] == "S" and ho_op[flag] != "C" and rh_ref[i] == ho_our[flag]:
-                c["sub_nosub"] += 1
+                ev.append(("sub_nosub", tok, mop))
 
             if rh_op[i] == "I" and ho_op[flag] == "C":
-                c["ins_ins"] += 1
+                ev.append(("ins_ins", tok, mop))
             elif rh_op[i] == "I" and ho_op[flag] != "C" and ho_op[flag] != "D":
-                c["ins_ins1"] += 1
+                ev.append(("ins_ins1", tok, mop))
             elif rh_op[i] == "I" and ho_op[flag] != "C" and ho_op[flag] == "D":
-                c["ins_noins"] += 1
+                ev.append(("ins_noins", tok, mop))
             flag += 1
+    return ev
+
+
+def clip_counts(canon, trans, pred) -> dict:
+    """Official counts for one clip (sums of clip_events)."""
+    c = dict.fromkeys(COUNT_KEYS, 0)
+    for key, _, _ in clip_events(canon, trans, pred):
+        c[key] += 1
     return _derive(c)
 
 

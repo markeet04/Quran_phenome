@@ -1,0 +1,18 @@
+# Pinned data (Beat-0.7201 spec, section 6). Every number in results/ledger.csv is scored
+# against these files.
+test_key:
+  dataset: IqraEval/IqraEval_Test_GT
+  commit_prefix: cd27009
+  file: data/truth_test_cd27009.csv     # gated: not committed
+  sha256: 834bc1f1e410549b1962d1d7445b0e7730b65168d67f82fb35507adaa5e6b8d7
+  clips: 1642
+  note: >-
+    Downloaded by hand from the commit page of cd27009 (2026-11-27). The sha256 is of that
+    file; check it once against the dataset at cd27009 when a working HF token is available.
+dev_split:
+  file: splits/extra_is26_v1.json        # IDs only, committed
+  truth: data/truth_dev_v1.csv           # gated labels: not committed
+  source: NB11 Extra-dev (seed 13), unchanged
+extra:
+  dataset: IqraEval/Iqra_Extra_IS26
+  revision: null                         # filled from splits/extra_is26_v1.json (dataset_revision)

@@ -33,3 +33,7 @@ build/
 .ipynb_checkpoints/
 .venv/
 venv/
+
+# --- gated labels and caches (Beat-0.7201 Phase 0) ---
+data/
+results/reports/
