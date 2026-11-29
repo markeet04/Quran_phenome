@@ -270,6 +270,32 @@ def test_average_checkpoints(tmp_path):
     out = T.average_checkpoints(paths, tmp_path / "avg")
     sds = [load_file(str(p / "model.safetensors")) for p in paths]
     avg = load_file(str(out / "model.safetensors"))
+    assert set(avg) == set(sds[0])
     for k, v in avg.items():
         if v.is_floating_point():
             assert torch.allclose(v, sum(sd[k] for sd in sds) / 3, atol=1e-6), k
+    m = transformers.Wav2Vec2BertForCTC.from_pretrained(out)          # loads like an original
+
+
+def test_average_keeps_params_the_config_does_not_create(tmp_path):
+    """Stage-1 checkpoints carry masked_spec_embed although SpecAugment is off (Kaggle probe failure)."""
+    import torch
+    import transformers
+    from safetensors.torch import load_file, save_file
+    cfg = transformers.Wav2Vec2BertConfig(hidden_size=16, num_hidden_layers=1, num_attention_heads=2,
+                                          intermediate_size=32, output_hidden_size=16, vocab_size=5,
+                                          feature_projection_input_dim=8, conv_depthwise_kernel_size=3,
+                                          add_adapter=False, mask_time_prob=0.0)
+    paths = []
+    for seed in range(2):
+        torch.manual_seed(seed)
+        p = tmp_path / f"m{seed}"
+        transformers.Wav2Vec2BertForCTC(cfg).save_pretrained(p, safe_serialization=True)
+        sd = load_file(str(p / "model.safetensors"))
+        sd["wav2vec2_bert.masked_spec_embed"] = torch.full((16,), float(seed))
+        save_file(sd, str(p / "model.safetensors"), metadata={"format": "pt"})
+        paths.append(p)
+    out = T.average_checkpoints(paths, tmp_path / "avg")
+    avg = load_file(str(out / "model.safetensors"))
+    assert torch.allclose(avg["wav2vec2_bert.masked_spec_embed"], torch.full((16,), 0.5))
+    transformers.Wav2Vec2BertForCTC.from_pretrained(out)

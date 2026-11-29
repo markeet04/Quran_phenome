@@ -107,36 +107,38 @@ def oof_splits(oof: dict, k: int) -> dict:
 
 
 def average_checkpoints(paths, out_dir, feature_extractor=None):
-    """Uniform weight average of HF checkpoints (same architecture), saved as a checkpoint."""
-    from safetensors.torch import load_file
-    from transformers import AutoConfig, Wav2Vec2BertForCTC
-    import torch
+    """Uniform weight average of HF checkpoints of one architecture, saved as a checkpoint.
+
+    The averaged tensors are written with exactly the parameter names and dtypes of the
+    originals (a stage-1 checkpoint carries wav2vec2_bert.masked_spec_embed, which a model
+    built from its config with SpecAugment off does not create), and every non-weight file
+    (config, feature extractor) is copied from the first checkpoint. Loading the result
+    with from_pretrained therefore behaves exactly as loading any of the originals."""
+    from safetensors.torch import load_file, save_file
     paths = [Path(p) for p in paths]
-    acc = None
-    for p in paths:
+    first = load_file(str(paths[0] / "model.safetensors"))
+    acc = {k: v.double().clone() if v.is_floating_point() else v.clone() for k, v in first.items()}
+    for p in paths[1:]:
         sd = load_file(str(p / "model.safetensors"))
-        if acc is None:
-            acc = {k: v.double().clone() if v.is_floating_point() else v.clone() for k, v in sd.items()}
-        else:
-            if set(sd) != set(acc):
-                raise ValueError(f"{p}: different parameter names")
-            for k, v in sd.items():
-                if v.is_floating_point():
-                    acc[k] += v.double()
-    dtypes = load_file(str(paths[0] / "model.safetensors"))
-    avg = {k: (v / len(paths)).to(dtypes[k].dtype) if v.is_floating_point() else v for k, v in acc.items()}
-    model = Wav2Vec2BertForCTC(AutoConfig.from_pretrained(paths[0]))
-    missing, unexpected = model.load_state_dict(avg, strict=False)
-    if unexpected or [m for m in missing if not m.endswith("num_batches_tracked")]:
-        raise ValueError(f"average did not load cleanly: missing {missing[:5]}, unexpected {unexpected[:5]}")
+        if set(sd) != set(acc):
+            raise ValueError(f"{p}: different parameter names")
+        for k, v in sd.items():
+            if v.shape != acc[k].shape:
+                raise ValueError(f"{p}: {k} has shape {tuple(v.shape)}, expected {tuple(acc[k].shape)}")
+            if v.is_floating_point():
+                acc[k] += v.double()
+    avg = {k: ((v / len(paths)).to(first[k].dtype) if v.is_floating_point() else v).contiguous()
+           for k, v in acc.items()}
     out = Path(out_dir)
-    model.save_pretrained(out, safe_serialization=True)
+    out.mkdir(parents=True, exist_ok=True)
+    for f in paths[0].iterdir():
+        if f.is_file() and f.name != "model.safetensors" and not f.name.startswith("averaged_from"):
+            shutil.copy2(f, out / f.name)
+    save_file(avg, str(out / "model.safetensors"), metadata={"format": "pt"})
     if feature_extractor is not None:
         feature_extractor.save_pretrained(out)
     (out / "averaged_from.json").write_text(json.dumps([str(p) for p in paths], indent=1))
     return out
-
-
 # --------------------------------------------------------------------------- data
 @dataclass
 class Source:
