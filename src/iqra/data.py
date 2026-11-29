@@ -277,6 +277,17 @@ def load_test_audio():
     return ds.cast_column("audio", Audio(sampling_rate=SAMPLING_RATE))
 
 
+def load_test_audio_unlabelled():
+    """QuranMB.v2 audio only (ID, audio), for caching posteriors (Beat-0.7201 P0.6/P1.1).
+    No labels and no canonical text: the answer key is read only by eval/score.py at a gate."""
+    from datasets import Audio, load_dataset
+    from .config import SAMPLING_RATE
+    ds = load_dataset(Datasets().test_audio, split="test")
+    keep = [c for c in ds.column_names if c in ("ID", "id", "audio")]
+    ds = ds.remove_columns([c for c in ds.column_names if c not in keep])
+    return ds.cast_column("audio", Audio(sampling_rate=SAMPLING_RATE))
+
+
 def save_splits(splits: dict, path):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(splits, f, indent=1, sort_keys=True)

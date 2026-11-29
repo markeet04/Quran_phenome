@@ -210,3 +210,66 @@ def test_saved_base_and_recipe_v2_checkpoints_reload_cleanly(tmp_path):
         assert not any(info.values()), (name, info)
         with torch.no_grad():
             assert torch.allclose(m(**x).logits, back(**x).logits, atol=1e-5)
+
+
+def test_full_run_mode(setup, tmp_path):
+    """Second attempt: NB8 recipe on all Extra (Extra-dev included), no evaluation, the
+    step-max checkpoint saved; seeds give different data orders."""
+    full = T.RUNS["FULL"]
+    base = T.RUNS["BASE"]
+    assert full.extra_folds == ("fold_a", "fold_b", "extra_dev") and full.allow_extra_dev and full.final_only
+    for f in ("fusion", "consistency_lambda", "sample_weights", "spec_augment", "adapter_layerdrop_fix",
+              "learning_rate", "warmup_steps", "max_steps", "batch_size", "grad_accum"):
+        assert getattr(full, f) == getattr(base, f), f                    # BASE recipe exactly
+    srcs = T.build_sources(full, **setup)
+    assert len(srcs[2].rows) == 9 * 20                                    # all 9 Extra clips x20
+    with pytest.raises(ValueError):
+        T.train(full, _tiny(), None, _Always([0.0], FE), tmp_path, "cpu")
+    run = replace(full, max_steps=3, warmup_steps=1, batch_size=2, grad_accum=1, num_workers=0, fp16=False,
+                  extra_repeat=1, seed=101)
+    m = _tiny()
+    T.configure(m, run)
+    ds = T.CTCDataset(T.build_sources(run, **setup), FE, TOK2ID, TOK2ID["<unk>"])
+    s = T.train(run, m, T.make_loader(ds, run), None, tmp_path, "cpu", log=lambda *a: None, feature_extractor=FE)
+    assert s["evals"] == [] and s["step0_eval"] is None and s["kept"][0][1] == 3
+    reloaded, info = M.load_model(tmp_path / "ckpt_step00003")
+    assert not any(info.values())
+    order = lambda seed: list(iter(T.make_loader(ds, replace(run, seed=seed)).sampler))
+    assert order(101) != order(202) and order(101) == order(101)
+
+
+# --------------------------------------------------------------------------- OOF fold runs (Beat-0.7201)
+def test_w_run_keeps_last_five_and_oof_splits():
+    run = T.RUNS["W"]
+    assert T.save_steps(run) == [6000, 6500, 7000, 7500, 8000]
+    assert (run.fusion, run.consistency_lambda, run.sample_weights, run.spec_augment) == (False, 0.0, False, False)
+    base = T.RUNS["BASE"]
+    assert (run.learning_rate, run.max_steps, run.batch_size, run.grad_accum, run.extra_repeat) == \
+        (base.learning_rate, base.max_steps, base.batch_size, base.grad_accum, base.extra_repeat)
+    oof = {"folds": {f"F{j}": [f"c{j}{i}" for i in range(3)] for j in range(1, 6)}}
+    sp = T.oof_splits(oof, 2)
+    assert sorted(sp["extra"]["extra_dev"]) == oof["folds"]["F2"]
+    assert not set(sp["extra"]["oof_train"]) & set(oof["folds"]["F2"]) and len(sp["extra"]["oof_train"]) == 12
+
+
+def test_average_checkpoints(tmp_path):
+    import torch
+    import transformers
+    from safetensors.torch import load_file
+    cfg = transformers.Wav2Vec2BertConfig(hidden_size=16, num_hidden_layers=1, num_attention_heads=2,
+                                          intermediate_size=32, output_hidden_size=16, vocab_size=5,
+                                          feature_projection_input_dim=8, conv_depthwise_kernel_size=3,
+                                          add_adapter=False)
+    paths = []
+    for seed in range(3):
+        torch.manual_seed(seed)
+        m = transformers.Wav2Vec2BertForCTC(cfg)
+        p = tmp_path / f"m{seed}"
+        m.save_pretrained(p, safe_serialization=True)
+        paths.append(p)
+    out = T.average_checkpoints(paths, tmp_path / "avg")
+    sds = [load_file(str(p / "model.safetensors")) for p in paths]
+    avg = load_file(str(out / "model.safetensors"))
+    for k, v in avg.items():
+        if v.is_floating_point():
+            assert torch.allclose(v, sum(sd[k] for sd in sds) / 3, atol=1e-6), k

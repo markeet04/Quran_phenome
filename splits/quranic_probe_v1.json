@@ -1,0 +1,3367 @@
+{
+"version": "quranic_probe_v1",
+"source": "IqraEval/Iqra_train split 'dev' (Common Voice Arabic dev; no model trains on it)",
+"selection": "sentence is a complete Quran verse (Tanzil simple-clean, rasm match, >= 2 words); 7 clips whose canonical phonemes equal, contain or are contained in a test verse excluded (97 test verses)",
+"assumption": "read correctly: label = phoneme_ref from the official phonetiser (phoneme_aug == phoneme_ref for every clip); every flag the model raises is a false alarm",
+"use": "false-alarm rate per correctly read phoneme on Quranic speech (test-like FA probe); only after it reproduces BASE < run B on test",
+"clips": 671,
+"verses": 629,
+"items": [
+{
+"id": "63563",
+"phoneme_ref": "w a l i ll a h i y a s j u d u m aa f ii ss a m aa w aa t i w a m aa f ii l < a r D I m i n d aa bb a w a l m a l aa < i k a t u w a h u m l aa y a s t a k b i r uu n",
+"sentence": "وَلِلَّهِ يَسْجُدُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مِنْ دَابَّةٍ وَالْمَلَائِكَةُ وَهُمْ لَا يَسْتَكْبِرُونَ"
+},
+{
+"id": "63592",
+"phoneme_ref": "w a j a E a l n aa m i n b a y n i < a y d ii h i m s a dd aa w a m i n x A l f i h i m s a dd aa f a < a g $ a y n aa h u m f a h u m l aa y u b S I r uu n",
+"sentence": "وَجَعَلنا مِن بَينِ أَيديهِم سَدًّا وَمِن خَلفِهِم سَدًّا فَأَغشَيناهُم فَهُم لا يُبصِرونَ"
+},
+{
+"id": "63713",
+"phoneme_ref": "f A q AA l uu < a n u < m i n u l i b a $ a r a y n i m i ^ l i n aa w A q A w m u h u m aa l a n aa E aa b i d uu n",
+"sentence": "فَقَالُوا أَنُؤْمِنُ لِبَشَرَيْنِ مِثْلِنَا وَقَوْمُهُمَا لَنَا عَابِدُونَ"
+},
+{
+"id": "63719",
+"phoneme_ref": "w a < a mm aa m a n < uu t i y a k i t aa b a h u b i $ i m aa l i h i f a y A q UU l u y aa l a y t a n ii l a m < uu t a k i t aa b i y a h",
+"sentence": "وَأَمّا مَن أوتِيَ كِتابَهُ بِشِمالِهِ فَيَقولُ يا لَيتَني لَم أوتَ كِتابِيَه"
+},
+{
+"id": "63720",
+"phoneme_ref": "w AA D r i b l a h u m m a ^ a l aa < A S H aa b a l q A r y a t i < i * j aa < a h aa l m u r s a l uu n",
+"sentence": "وَاضرِب لَهُم مَثَلًا أَصحابَ القَريَةِ إِذ جاءَهَا المُرسَلونَ"
+},
+{
+"id": "63745",
+"phoneme_ref": "w a k a m q A S A m n aa m i n q A r y a k aa n a t Z AA l i m a w a < a n $ a < n aa b a E d a h aa q A w m aa < aa x A r ii n",
+"sentence": "وَكَمْ قَصَمْنَا مِنْ قَرْيَةٍ كَانَتْ ظَالِمَةً وَأَنْشَأْنَا بَعْدَهَا قَوْمًا آخَرِينَ"
+},
+{
+"id": "63842",
+"phoneme_ref": "m aa k aa n a l i y a m i n E i l m b i l m a l a < i l < a E l aa < i * y a x t A S I m uu n",
+"sentence": "ما كان لي من علم بالملإ الأعلى إذ يختصمون"
+},
+{
+"id": "63917",
+"phoneme_ref": "w a m aa h u w a < i ll aa * i k r l i l E aa l a m ii n",
+"sentence": "وَما هُوَ إِلّا ذِكرٌ لِلعالَمينَ"
+},
+{
+"id": "63970",
+"phoneme_ref": "s u b H aa n a r a bb i ss a m aa w aa t i w a l < a r D I r a bb i l E a r $ i E a mm aa y A S I f uu n",
+"sentence": "سبحان رب السماوات والأرض رب العرش عما يصفون"
+},
+{
+"id": "63984",
+"phoneme_ref": "< i nn a ll a * ii n a s a b A q A t l a h u m m i nn aa l H u s n aa < u l aa < i k a E a n h aa m u b E a d uu n",
+"sentence": "إِنَّ الَّذِينَ سَبَقَتْ لَهُمْ مِنَّا الْحُسْنَى أُولَئِكَ عَنْهَا مُبْعَدُونَ"
+},
+{
+"id": "64076",
+"phoneme_ref": "^ u mm a S A d A q n aa h u m u l w a E d a f a < a n j a y n aa h u m w a m a n n a $ aa < u w a < a h l a k n aa l m u s r i f ii n",
+"sentence": "ثُمَّ صَدَقْنَاهُمُ الْوَعْدَ فَأَنْجَيْنَاهُمْ وَمَنْ نَشَاءُ وَأَهْلَكْنَا الْمُسْرِفِينَ"
+},
+{
+"id": "64105",
+"phoneme_ref": "w a m aa x A l A q n aa ss a m aa w aa t i w a l < a r D A w a m aa b a y n a h u m aa l aa E i b ii n",
+"sentence": "وَما خَلَقنَا السَّماواتِ وَالأَرضَ وَما بَينَهُما لاعِبينَ"
+},
+{
+"id": "64107",
+"phoneme_ref": "q AA l uu w a h u m f ii h aa y a x t A S I m uu n",
+"sentence": "قالوا وَهُم فيها يَختَصِمونَ"
+},
+{
+"id": "64407",
+"phoneme_ref": "b a l h u w a < aa y aa t b a yy i n aa t f ii S U d uu r i ll a * ii n a < uu t uu l E i l m a w a m aa y a j H a d u b i < aa y aa t i n aa < i ll aa ZZ AA l i m uu n",
+"sentence": "بَلْ هُوَ آيَاتٌ بَيِّنَاتٌ فِي صُدُورِ الَّذِينَ أُوتُوا الْعِلْمَ وَمَا يَجْحَدُ بِآيَاتِنَا إِلَّا الظَّالِمُونَ"
+},
+{
+"id": "64408",
+"phoneme_ref": "< a l ll a h u y a b s U T U rr i z q A l i m a n y a $ aa < u m i n E i b aa d i h i w a y A q d i r u l a h u < i nn a ll a h a b i k u ll i $ a y < E a l ii m",
+"sentence": "الله يبسط الرزق لمن يشاء من عباده ويقدر له إن الله بكل شيء عليم"
+},
+{
+"id": "64448",
+"phoneme_ref": "w a l a w l aa n i E m a t u r a bb ii l a k u n t u m i n a l m u H D A r ii n",
+"sentence": "وَلَوْلَا نِعْمَةُ رَبِّي لَكُنْتُ مِنَ الْمُحْضَرِينَ"
+},
+{
+"id": "64449",
+"phoneme_ref": "w A Z I ll i m a n y a H m uu m",
+"sentence": "وظل من يحموم"
+},
+{
+"id": "64465",
+"phoneme_ref": "w aa tt a x A * uu m i n d uu n i ll a h i < aa l i h a l i y a k uu n uu l a h u m E i zz aa",
+"sentence": "واتخذوا من دون الله آلهة ليكونوا لهم عزا"
+},
+{
+"id": "64506",
+"phoneme_ref": "w a t a x r u j u m i n T UU r i s a y n aa < a t a n b u t u b i dd u h n i w A S I b g l i l < aa k i l ii n",
+"sentence": "وشجرة تخرج من طور سيناء تنبت بالدهن وصبغ للآكلين"
+},
+{
+"id": "64571",
+"phoneme_ref": "w a l A q A d E a l i m t u m u nn a $ < a t a l < uu l aa f a l a w l aa t a * a kk a r uu n",
+"sentence": "وَلَقَدْ عَلِمْتُمُ النَّشْأَةَ الْأُولَى فَلَوْلَا تَذَكَّرُونَ"
+},
+{
+"id": "64588",
+"phoneme_ref": "S l a w h aa l y a w m a b i m aa k u n t u m t a k f u r uu n",
+"sentence": "اصْلَوْهَا الْيَوْمَ بِمَا كُنْتُمْ تَكْفُرُونَ"
+},
+{
+"id": "64590",
+"phoneme_ref": "w a l i b u y uu t i h i m < a b w aa b aa w a s u r u r aa E a l a y h aa y a tt a k i < uu n",
+"sentence": "ولبيوتهم أبوابا وسررا عليها يتكئون"
+},
+{
+"id": "64591",
+"phoneme_ref": "< i n t a j t a n i b uu k a b aa < i r a m aa t u n h a w n a E a n h u n u k a ff i r E a n k u m s a yy i < aa t i k u m w a n u d x I l k u m m u d x A l aa k a r ii m aa",
+"sentence": "إن تجتنبوا كبائر ما تنهون عنه نكفر عنكم سيئاتكم وندخلكم مدخلا كريما"
+},
+{
+"id": "64598",
+"phoneme_ref": "w a l A q A d < a r s a l n aa f ii h i m m u n * i r ii n",
+"sentence": "وَلَقَدْ أَرْسَلْنَا فِيهِمْ مُنْذِرِينَ"
+},
+{
+"id": "64599",
+"phoneme_ref": "w A q A d m a k a r uu m a k r a h u m w a E i n d a ll a h i m a k r u h u m w a < i n k aa n a m a k r u h u m l i t a z uu l a m i n h u l j i b aa l",
+"sentence": "وَقَدْ مَكَرُوا مَكْرَهُمْ وَعِنْدَ اللَّهِ مَكْرُهُمْ وَإِنْ كَانَ مَكْرُهُمْ لِتَزُولَ مِنْهُ الْجِبَالُ"
+},
+{
+"id": "64601",
+"phoneme_ref": "^ u mm a < i nn a h u m l A S AA l uu l j a H ii m",
+"sentence": "ثُمَّ إِنَّهُمْ لَصَالُو الْجَحِيمِ"
+},
+{
+"id": "64647",
+"phoneme_ref": "t a n z ii l m i n a rr a H m a n i rr a H ii m",
+"sentence": "تَنْزِيلٌ مِنَ الرَّحْمَنِ الرَّحِيمِ"
+},
+{
+"id": "64691",
+"phoneme_ref": "w a ll AA h u y u r ii d u < a n y a t uu b a E a l a y k u m w a y u r ii d u ll a * ii n a y a tt a b i E uu n a $$ a h a w aa t i < a n t a m ii l uu m a y l aa E A Z II m aa",
+"sentence": "وَاللَّهُ يُرِيدُ أَنْ يَتُوبَ عَلَيْكُمْ وَيُرِيدُ الَّذِينَ يَتَّبِعُونَ الشَّهَوَاتِ أَنْ تَمِيلُوا مَيْلًا عَظِيمًا"
+},
+{
+"id": "64692",
+"phoneme_ref": "w a s a w aa < E a l a y h i m < a < a n * a r t a h u m < a m l a m t u n * i r h u m l aa y u < m i n uu n",
+"sentence": "وَسَوَاءٌ عَلَيْهِمْ أَأَنْذَرْتَهُمْ أَمْ لَمْ تُنْذِرْهُمْ لَا يُؤْمِنُونَ"
+},
+{
+"id": "64693",
+"phoneme_ref": "d x U l uu < a b w aa b a j a h a nn a m a x AA l i d ii n a f ii h aa f a b i < s a m a ^ w aa l m u t a k a bb i r ii n",
+"sentence": "ادخلوا أبواب جهنم خالدين فيها فبئس مثوى المتكبرين"
+},
+{
+"id": "64855",
+"phoneme_ref": "w a m aa x A l A q t u l j i nn a w a l < i n s a < i ll aa l i y a E b u d uu n",
+"sentence": "وما خلقت الجن والإنس إلا ليعبدون"
+},
+{
+"id": "64856",
+"phoneme_ref": "f a l a mm aa j aa w a z aa q AA l a l i f a t aa h u < aa t i n aa g A d aa < a n aa l A q A d l A q II n aa m i n s a f a r i n aa h aa * aa n A S A b aa",
+"sentence": "فلما جاوزا قال لفتاه آتنا غداءنا لقد لقينا من سفرنا هذا نصبا"
+},
+{
+"id": "64998",
+"phoneme_ref": "w a m aa y a s t a w ii l < a E m aa w a l b A S II r",
+"sentence": "وما يستوي الأعمى والبصير"
+},
+{
+"id": "64999",
+"phoneme_ref": "< a n i g d uu E a l aa H a r ^ i k u m < i n k u n t u m S AA r i m ii n",
+"sentence": "أن اغدوا على حرثكم إن كنتم صارمين"
+},
+{
+"id": "65000",
+"phoneme_ref": "w a < a n f I q UU f ii s a b ii l i ll a h i w a l aa t u l q UU b i < a y d ii k u m < i l aa tt a h l u k a t i w a < a H s i n uu < i nn a ll a h a y u H i bb u l m u H s i n ii n",
+"sentence": "وأنفقوا في سبيل الله ولا تلقوا بأيديكم إلى التهلكة وأحسنوا إن الله يحب المحسنين"
+},
+{
+"id": "65045",
+"phoneme_ref": "w a < a x A * a ll a * ii n a Z A l a m uu SS A y H a t u f a < A S b a H uu f ii d i y aa r i h i m j aa ^ i m ii n",
+"sentence": "وَأَخَذَ الَّذِينَ ظَلَمُوا الصَّيْحَةُ فَأَصْبَحُوا فِي دِيَارِهِمْ جَاثِمِينَ"
+},
+{
+"id": "65071",
+"phoneme_ref": "w a < i nn ii m u r s i l a < i l a y h i m b i h a d ii y a f a n AA Z I r a b i m a y a r j i E u l m u r s a l uu n",
+"sentence": "وَإِنِّي مُرْسِلَةٌ إِلَيْهِمْ بِهَدِيَّةٍ فَنَاظِرَةٌ بِمَ يَرْجِعُ الْمُرْسَلُونَ"
+},
+{
+"id": "65073",
+"phoneme_ref": "< a ll a * ii n a y u < m i n uu n a b i l g A y b i w a y U q II m uu n a SS A l aa t a w a m i mm aa r a z A q n aa h u m y u n f I q UU n",
+"sentence": "الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنْفِقُونَ"
+},
+{
+"id": "65110",
+"phoneme_ref": "l aa y a H z u n u h u m u l f a z a E u l < a k b a r u w a t a t a l A qq AA h u m u l m a l aa < i k a t u h aa * aa y a w m u k u m u ll a * ii k u n t u m t uu E a d uu n",
+"sentence": "لَا يَحْزُنُهُمُ الْفَزَعُ الْأَكْبَرُ وَتَتَلَقَّاهُمُ الْمَلَائِكَةُ هَذَا يَوْمُكُمُ الَّذِي كُنْتُمْ تُوعَدُونَ"
+},
+{
+"id": "65161",
+"phoneme_ref": "w a l a k u m f ii l q I S AA S I H a y aa y aa < uu l ii l < a l b aa b i l a E a ll a k u m t a tt A q UU n",
+"sentence": "وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ يَا أُولِي الْأَلْبَابِ لَعَلَّكُمْ تَتَّقُونَ"
+},
+{
+"id": "65162",
+"phoneme_ref": "w A q AA l a ll a h u l aa t a tt a x I * uu < i l a h a y n i ^ n a y n i < i nn a m aa h u w a < i l a h w aa H i d f a < ii y aa y a f aa r h a b uu n",
+"sentence": "وقال الله لا تتخذوا إلهين اثنين إنما هو إله واحد فإياي فارهبون"
+},
+{
+"id": "65166",
+"phoneme_ref": "< a < a m i n t u m m a n f ii ss a m aa < i < a n y a x s i f a b i k u m u l < a r D A f a < i * aa h i y a t a m uu r",
+"sentence": "أأمنتم من في السماء أن يخسف بكم الأرض فإذا هي تمور"
+},
+{
+"id": "65230",
+"phoneme_ref": "w a l aa y a s t A T II E uu n a l a h u m n A S r aa w a l aa < a n f u s a h u m y a n S U r uu n",
+"sentence": "وَلَا يَسْتَطِيعُونَ لَهُمْ نَصْرًا وَلَا أَنْفُسَهُمْ يَنْصُرُونَ"
+},
+{
+"id": "65292",
+"phoneme_ref": "< i nn a h u l a y s a l a h u s u l T AA n E a l aa ll a * ii n a < aa m a n uu w a E a l aa r a bb i h i m y a t a w a kk a l uu n",
+"sentence": "إنه ليس له سلطان على الذين آمنوا وعلى ربهم يتوكلون"
+},
+{
+"id": "65297",
+"phoneme_ref": "< a f a g A y r a d ii n i ll a h i y a b g UU n a w a l a h u < a s l a m a m a n f ii ss a m aa w aa t i w a l < a r D I T A w E aa w a k a r h aa w a < i l a y h i y u r j a E uu n",
+"sentence": "أَفَغَيْرَ دِينِ اللَّهِ يَبْغُونَ وَلَهُ أَسْلَمَ مَنْ فِي السَّمَاوَاتِ وَالْأَرْضِ طَوْعًا وَكَرْهًا وَإِلَيْهِ يُرْجَعُونَ"
+},
+{
+"id": "65414",
+"phoneme_ref": "w a < i * g A d a w t a m i n < a h l i k a t u b a ww i < u l m u < m i n ii n a m A q AA E i d a l i l q I t aa l i w a ll AA h u s a m ii E E a l ii m",
+"sentence": "وإذ غدوت من أهلك تبوئ المؤمنين مقاعد للقتال والله سميع عليم"
+},
+{
+"id": "65415",
+"phoneme_ref": "w a l A q A d < a r s a l n aa < i l aa ^ a m uu d a < a x AA h u m S AA l i H aa < a n i E b u d uu ll a h a f a < i * aa h u m f a r ii q AA n i y a x t A S I m uu n",
+"sentence": "وَلَقَدْ أَرْسَلْنَا إِلَى ثَمُودَ أَخَاهُمْ صَالِحًا أَنِ اعْبُدُوا اللَّهَ فَإِذَا هُمْ فَرِيقَانِ يَخْتَصِمُونَ"
+},
+{
+"id": "65416",
+"phoneme_ref": "f a k a y f a t a tt A q UU n a < i n k a f a r t u m y a w m aa y a j E a l u l w i l d aa n a $ ii b aa",
+"sentence": "فَكَيْفَ تَتَّقُونَ إِنْ كَفَرْتُمْ يَوْمًا يَجْعَلُ الْوِلْدَانَ شِيبًا"
+},
+{
+"id": "65417",
+"phoneme_ref": "w A q II l i h i y aa r a bb i < i nn a h a < u l aa < i q A w m l aa y u < m i n uu n",
+"sentence": "وَقِيلِهِ يَا رَبِّ إِنَّ هَؤُلَاءِ قَوْمٌ لَا يُؤْمِنُونَ"
+},
+{
+"id": "65418",
+"phoneme_ref": "f a < i nn a h u m E a d uu w l ii < i ll aa r a bb a l E aa l a m ii n",
+"sentence": "فإنهم عدو لي إلا رب العالمين"
+},
+{
+"id": "65571",
+"phoneme_ref": "m aa n u n a zz i l u l m a l aa < i k a t a < i ll aa b i l H A qq I w a m aa k aa n uu < i * aa m u n Z A r ii n",
+"sentence": "ما ننزل الملائكة إلا بالحق وما كانوا إذا منظرين"
+},
+{
+"id": "65683",
+"phoneme_ref": "< a m l a h u m < aa l i h a t a m n a E u h u m m i n d uu n i n aa l aa y a s t A T II E uu n a n A S r a < a n f u s i h i m w a l aa h u m m i nn aa y A S H a b uu n",
+"sentence": "أَمْ لَهُمْ آلِهَةٌ تَمْنَعُهُمْ مِنْ دُونِنَا لَا يَسْتَطِيعُونَ نَصْرَ أَنْفُسِهِمْ وَلَا هُمْ مِنَّا يُصْحَبُونَ"
+},
+{
+"id": "65897",
+"phoneme_ref": "w a y U T E i m uu n a TT A E aa m a E a l aa H u bb i h i m i s k ii n aa w a y a t ii m aa w a < a s ii r aa",
+"sentence": "وَيُطعِمونَ الطَّعامَ عَلى حُبِّهِ مِسكينًا وَيَتيمًا وَأَسيرًا"
+},
+{
+"id": "65898",
+"phoneme_ref": "w a m aa < a r s a l n aa f ii q A r y a m i n n a * ii r < i ll aa q AA l a m u t r a f uu h aa < i nn aa b i m aa < u r s i l t u m b i h i k aa f i r uu n",
+"sentence": "وَما أَرسَلنا في قَريَةٍ مِن نَذيرٍ إِلّا قالَ مُترَفوها إِنّا بِما أُرسِلتُم بِهِ كافِرونَ"
+},
+{
+"id": "65936",
+"phoneme_ref": "< a < i * aa m u t n aa w a k u nn aa t u r aa b aa * aa l i k a r a j a E a b a E ii d",
+"sentence": "أإذا متنا وكنا ترابا ذلك رجع بعيد"
+},
+{
+"id": "65940",
+"phoneme_ref": "w a < a n b a t n aa E a l a y h i $ a j a r a m i n y A q T II n",
+"sentence": "وَأَنْبَتْنَا عَلَيْهِ شَجَرَةً مِنْ يَقْطِينٍ"
+},
+{
+"id": "65944",
+"phoneme_ref": "q AA l a m a E aa * a ll a h i < a n n a < x U * a < i ll aa m a n w a j a d n aa m a t aa E a n aa E i n d a h u < i nn aa < i * aa l A Z AA l i m uu n",
+"sentence": "قَالَ مَعَاذَ اللَّهِ أَنْ نَأْخُذَ إِلَّا مَنْ وَجَدْنَا مَتَاعَنَا عِنْدَهُ إِنَّا إِذًا لَظَالِمُونَ"
+},
+{
+"id": "66067",
+"phoneme_ref": "s a < a l a s aa < i l b i E a * aa b w AA q I E",
+"sentence": "سَأَلَ سَائِلٌ بِعَذَابٍ وَاقِعٍ"
+},
+{
+"id": "66070",
+"phoneme_ref": "f a r a w H w a r a y H aa n w a j a nn a t u n a E ii m",
+"sentence": "فَرَوْحٌ وَرَيْحَانٌ وَجَنَّتُ نَعِيمٍ"
+},
+{
+"id": "66179",
+"phoneme_ref": "w a k u l uu m i mm aa r a z A q A k u m u ll a h u H a l < a l aa T A yy i b aa w aa tt A q UU ll a h a ll a * ii < a n t u m b i h i m u < m i n uu n",
+"sentence": "وَكُلُوا مِمَّا رَزَقَكُمُ اللَّهُ حَلَالًا طَيِّبًا وَاتَّقُوا اللَّهَ الَّذِي أَنْتُمْ بِهِ مُؤْمِنُونَ"
+},
+{
+"id": "66182",
+"phoneme_ref": "q AA l a < a f a t a E b u d uu n a m i n d uu n i ll a h i m aa l aa y a n f a E u k u m $ a y < aa w a l aa y A D U rr u k u m",
+"sentence": "قَالَ أَفَتَعْبُدُونَ مِنْ دُونِ اللَّهِ مَا لَا يَنْفَعُكُمْ شَيْئًا وَلَا يَضُرُّكُمْ"
+},
+{
+"id": "66287",
+"phoneme_ref": "w a l a w l aa f A D l u ll a h i E a l a y k u m w a r a H m a t u h u w a < a nn a ll a h a t a ww aa b H a k ii m",
+"sentence": "وَلَوْلَا فَضْلُ اللَّهِ عَلَيْكُمْ وَرَحْمَتُهُ وَأَنَّ اللَّهَ تَوَّابٌ حَكِيمٌ"
+},
+{
+"id": "66288",
+"phoneme_ref": "< a ll a * ii n a D A ll a s a E y u h u m f ii l H a y aa t i dd u n y aa w a h u m y a H s a b uu n a < a nn a h u m y u H s i n uu n a S U n E aa",
+"sentence": "الَّذِينَ ضَلَّ سَعْيُهُمْ فِي الْحَيَاةِ الدُّنْيَا وَهُمْ يَحْسَبُونَ أَنَّهُمْ يُحْسِنُونَ صُنْعًا"
+},
+{
+"id": "66293",
+"phoneme_ref": "r a bb i j E a l n ii m U q II m a SS A l aa t i w a m i n * u rr ii y a t ii r a bb a n aa w a t A q A bb a l d u E aa <",
+"sentence": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ"
+},
+{
+"id": "66294",
+"phoneme_ref": "< i * < a b A q A < i l aa l f u l k i l m a $ H uu n",
+"sentence": "إذ أبق إلى الفلك المشحون"
+},
+{
+"id": "66295",
+"phoneme_ref": "t a n z ii l u l k i t aa b i m i n a ll a h i l E a z ii z i l H a k ii m",
+"sentence": "تَنْزِيلُ الْكِتَابِ مِنَ اللَّهِ الْعَزِيزِ الْحَكِيمِ"
+},
+{
+"id": "66296",
+"phoneme_ref": "^ u mm a j a E a l n aa k u m x A l aa < i f a f ii l < a r D I m i n b a E d i h i m l i n a n Z U r a k a y f a t a E m a l uu n",
+"sentence": "ثُمَّ جَعَلْنَاكُمْ خَلَائِفَ فِي الْأَرْضِ مِنْ بَعْدِهِمْ لِنَنْظُرَ كَيْفَ تَعْمَلُونَ"
+},
+{
+"id": "66300",
+"phoneme_ref": "f a m a n y a E m a l m i n a SS AA l i H aa t i w a h u w a m u < m i n f a l aa k u f r aa n a l i s a E y i h i w a < i nn aa l a h u k aa t i b uu n",
+"sentence": "فمن يعمل من الصالحات وهو مؤمن فلا كفران لسعيه وإنا له كاتبون"
+},
+{
+"id": "66495",
+"phoneme_ref": "w a l a m t a k u n l a h u f i < a y a n S U r uu n a h u m i n d uu n i ll a h i w a m aa k aa n a m u n t A S I r aa",
+"sentence": "وَلَمْ تَكُنْ لَهُ فِئَةٌ يَنْصُرُونَهُ مِنْ دُونِ اللَّهِ وَمَا كَانَ مُنْتَصِرًا"
+},
+{
+"id": "66503",
+"phoneme_ref": "s a y A q UU l uu n a l i ll a h i q U l < a f a l aa t a tt A q UU n",
+"sentence": "سيقولون لله قل أفلا تتقون"
+},
+{
+"id": "66661",
+"phoneme_ref": "w a ll a t ii < a H S A n a t f a r j a h aa f a n a f a x n aa f ii h aa m i n r uu H i n aa w a j a E a l n aa h aa w aa b n a h aa < aa y a l i l E aa l a m ii n",
+"sentence": "والتي أحصنت فرجها فنفخنا فيها من روحنا وجعلناها وابنها آية للعالمين"
+},
+{
+"id": "66662",
+"phoneme_ref": "w a < a mm aa ll a * ii n a b y A DD A t w u j uu h u h u m f a f ii r a H m a t i ll a h i h u m f ii h aa x AA l i d uu n",
+"sentence": "وَأَمَّا الَّذِينَ ابْيَضَّتْ وُجُوهُهُمْ فَفِي رَحْمَةِ اللَّهِ هُمْ فِيهَا خَالِدُونَ"
+},
+{
+"id": "66663",
+"phoneme_ref": "m aa x A l A q n aa h u m aa < i ll aa b i l H A qq I w a l aa k i nn a < a k ^ a r a h u m l aa y a E l a m uu n",
+"sentence": "مَا خَلَقْنَاهُمَا إِلَّا بِالْحَقِّ وَلَكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ"
+},
+{
+"id": "66664",
+"phoneme_ref": "w a ss a m aa < i w a TT AA r I q",
+"sentence": "وَالسَّمَاءِ وَالطَّارِقِ"
+},
+{
+"id": "66665",
+"phoneme_ref": "w a y aa q A w m i < i nn ii < a x AA f u E a l a y k u m y a w m a tt a n aa d",
+"sentence": "وَيَا قَوْمِ إِنِّي أَخَافُ عَلَيْكُمْ يَوْمَ التَّنَادِ"
+},
+{
+"id": "66670",
+"phoneme_ref": "f a w a y l l i ll a * ii n a k a f a r uu m i n y a w m i h i m u ll a * ii y uu E a d uu n",
+"sentence": "فويل للذين كفروا من يومهم الذي يوعدون"
+},
+{
+"id": "66671",
+"phoneme_ref": "w a l a w t A q A ww a l a E a l a y n aa b a E D A l < A q AA w ii l",
+"sentence": "وَلَوْ تَقَوَّلَ عَلَيْنَا بَعْضَ الْأَقَاوِيلِ"
+},
+{
+"id": "66674",
+"phoneme_ref": "l a k u m f ii h aa f aa k i h a k a ^ ii r a m i n h aa t a < k u l uu n",
+"sentence": "لَكُمْ فِيهَا فَاكِهَةٌ كَثِيرَةٌ مِنْهَا تَأْكُلُونَ"
+},
+{
+"id": "66721",
+"phoneme_ref": "w a < i * y A q UU l u l m u n aa f I q UU n a w a ll a * ii n a f ii q U l uu b i h i m m a r A D m aa w a E a d a n aa ll a h u w a r a s uu l u h u < i ll aa g U r uu r aa",
+"sentence": "وإذ يقول المنافقون والذين في قلوبهم مرض ما وعدنا الله ورسوله إلا غرورا"
+},
+{
+"id": "66727",
+"phoneme_ref": "s a y A S l aa n aa r aa * aa t a l a h a b",
+"sentence": "سيصلى نارا ذات لهب"
+},
+{
+"id": "66734",
+"phoneme_ref": "q AA l uu l a < i n l a m t a n t a h i y aa n uu H u l a t a k uu n a nn a m i n a l m a r j uu m ii n",
+"sentence": "قالوا لئن لم تنته يا نوح لتكونن من المرجومين"
+},
+{
+"id": "66876",
+"phoneme_ref": "< a m l a h u m m u l k u ss a m aa w aa t i w a l < a r D I w a m aa b a y n a h u m aa f a l y a r t A q UU f ii l < a s b aa b",
+"sentence": "أَم لَهُم مُلكُ السَّماواتِ وَالأَرضِ وَما بَينَهُما فَليَرتَقوا فِي الأَسبابِ"
+},
+{
+"id": "66894",
+"phoneme_ref": "< a m x U l I q UU m i n g A y r i $ a y < < a m h u m u l x AA l I q UU n",
+"sentence": "أم خلقوا من غير شيء أم هم الخالقون"
+},
+{
+"id": "66898",
+"phoneme_ref": "< i * E u r I D A E a l a y h i b i l E a $ ii y i SS AA f i n aa t u l j i y aa d",
+"sentence": "إِذْ عُرِضَ عَلَيْهِ بِالْعَشِيِّ الصَّافِنَاتُ الْجِيَادُ"
+},
+{
+"id": "66900",
+"phoneme_ref": "w a < i * aa q II l a l a h u m u r k a E uu l aa y a r k a E uu n",
+"sentence": "وَإِذا قيلَ لَهُمُ اركَعوا لا يَركَعونَ"
+},
+{
+"id": "66906",
+"phoneme_ref": "w AA S b i r E a l aa m aa y A q UU l uu n a w aa h j u r h u m h a j r aa j a m ii l aa",
+"sentence": "وَاصبِر عَلى ما يَقولونَ وَاهجُرهُم هَجرًا جَميلًا"
+},
+{
+"id": "66907",
+"phoneme_ref": "l a h u m f ii h aa f aa k i h a w a l a h u m m aa y a dd a E uu n",
+"sentence": "لهم فيها فاكهة ولهم ما يدعون"
+},
+{
+"id": "66912",
+"phoneme_ref": "w a l A q A d < aa t a y n aa d aa w uu d a m i nn aa f A D l aa y aa j i b aa l u < a ww i b ii m a E a h u w a TT A y r a w a < a l i nn aa l a h u l H a d ii d",
+"sentence": "وَلَقَدْ آتَيْنَا دَاوُودَ مِنَّا فَضْلًا يَا جِبَالُ أَوِّبِي مَعَهُ وَالطَّيْرَ وَأَلَنَّا لَهُ الْحَدِيدَ"
+},
+{
+"id": "66914",
+"phoneme_ref": "f a j a E a l a m i n h u zz a w j a y n i ** a k a r a w a l < u n ^ aa",
+"sentence": "فَجَعَلَ مِنْهُ الزَّوْجَيْنِ الذَّكَرَ وَالْأُنْثَى"
+},
+{
+"id": "66915",
+"phoneme_ref": "< u l aa < i k a ll a * ii n a $ t a r a w u DD A l aa l a t a b i l h u d aa f a m aa r a b i H a t t i j aa r a t u h u m w a m aa k aa n uu m u h t a d ii n",
+"sentence": "أُولَئِكَ الَّذِينَ اشْتَرَوُا الضَّلَالَةَ بِالْهُدَى فَمَا رَبِحَتْ تِجَارَتُهُمْ وَمَا كَانُوا مُهْتَدِينَ"
+},
+{
+"id": "66916",
+"phoneme_ref": "^ u mm a q A b A D n aa h u < i l a y n aa q A b D AA y a s ii r aa",
+"sentence": "ثم قبضناه إلينا قبضا يسيرا"
+},
+{
+"id": "66917",
+"phoneme_ref": "h u w a ll a * ii < a n z a l a m i n a ss a m aa < i m aa < l a k u m m i n h u $ a r aa b w a m i n h u $ a j a r f ii h i t u s ii m uu n",
+"sentence": "هو الذي أنزل من السماء ماء لكم منه شراب ومنه شجر فيه تسيمون"
+},
+{
+"id": "66918",
+"phoneme_ref": "y aa < a yy u h aa ll a * ii n a < aa m a n uu < i n t a n S U r uu ll a h a y a n S U r k u m w a y u ^ a bb i t < A q d aa m a k u m",
+"sentence": "يا أيها الذين آمنوا إن تنصروا الله ينصركم ويثبت أقدامكم"
+},
+{
+"id": "66962",
+"phoneme_ref": "< a w t A q UU l a l a w < a nn a ll a h a h a d aa n ii l a k u n t u m i n a l m u tt A q II n",
+"sentence": "أَوْ تَقُولَ لَوْ أَنَّ اللَّهَ هَدَانِي لَكُنْتُ مِنَ الْمُتَّقِينَ"
+},
+{
+"id": "66965",
+"phoneme_ref": "< a m H a s i b t u m < a n t a d x U l uu l j a nn a t a w a l a mm aa y a E l a m i ll a h u ll a * ii n a j aa h a d uu m i n k u m w a y a E l a m a SS AA b i r ii n",
+"sentence": "أم حسبتم أن تدخلوا الجنة ولما يعلم الله الذين جاهدوا منكم ويعلم الصابرين"
+},
+{
+"id": "66967",
+"phoneme_ref": "f a m a n ^ A q U l a t",
+"sentence": "فمن ثقلت موازينه فأولئك هم المفلحون"
+},
+{
+"id": "66969",
+"phoneme_ref": "w a m aa y u d r ii k a l a E a ll a h u y a zz a kk aa",
+"sentence": "وَمَا يُدْرِيكَ لَعَلَّهُ يَزَّكَّى"
+},
+{
+"id": "67191",
+"phoneme_ref": "w a l a mm aa t a w a jj a h a t i l q AA < a m a d y a n a q AA l a E a s aa r a bb ii < a n y a h d i y a n ii s a w aa < a ss a b ii l",
+"sentence": "وَلَمَّا تَوَجَّهَ تِلْقَاءَ مَدْيَنَ قَالَ عَسَى رَبِّي أَنْ يَهْدِيَنِي سَوَاءَ السَّبِيلِ"
+},
+{
+"id": "67192",
+"phoneme_ref": "< a ll a * ii n a y A Z U nn uu n a < a nn a h u m m u l AA q UU r a bb i h i m w a < a nn a h u m < i l a y h i r aa j i E uu n",
+"sentence": "الذين يظنون أنهم ملاقو ربهم وأنهم إليه راجعون"
+},
+{
+"id": "67194",
+"phoneme_ref": "w a m aa t u j z a w n a < i ll aa m aa k u n t u m t a E m a l uu n",
+"sentence": "وَمَا تُجْزَوْنَ إِلَّا مَا كُنْتُمْ تَعْمَلُونَ"
+},
+{
+"id": "67197",
+"phoneme_ref": "< i * q AA l a l a h u m $ u E a y b < a l aa t a tt A q UU n",
+"sentence": "إِذْ قَالَ لَهُمْ شُعَيْبٌ أَلَا تَتَّقُونَ"
+},
+{
+"id": "67198",
+"phoneme_ref": "f a s a l aa m l a k a m i n < A S H aa b i l y a m ii n",
+"sentence": "فَسَلَامٌ لَكَ مِنْ أَصْحَابِ الْيَمِينِ"
+},
+{
+"id": "67200",
+"phoneme_ref": "w a m aa < a r s a l n aa f ii q A r y a m i n n a * ii r < i ll aa q AA l a m u t r a f uu h aa < i nn aa b i m aa < u r s i l t u m b i h i k aa f i r uu n",
+"sentence": "وما أرسلنا في قرية من نذير إلا قال مترفوها إنا بما أرسلتم به كافرون"
+},
+{
+"id": "67325",
+"phoneme_ref": "< a l H a m d u l i ll a h",
+"sentence": "الحمد لله."
+},
+{
+"id": "67417",
+"phoneme_ref": "< i nn aa j a E a l n aa m aa E a l aa l < a r D I z ii n a l a h aa l i n a b l u w a h u m < a yy u h u m < a H s a n u E a m a l aa",
+"sentence": "إِنَّا جَعَلْنَا مَا عَلَى الْأَرْضِ زِينَةً لَهَا لِنَبْلُوَهُمْ أَيُّهُمْ أَحْسَنُ عَمَلًا"
+},
+{
+"id": "67422",
+"phoneme_ref": "H a tt aa < i * aa f u t i H a t y a < j uu j u w a m a < j uu j u w a h u m m i n k u ll i H a d a b y a n s i l uu n",
+"sentence": "حتى إذا فتحت يأجوج ومأجوج وهم من كل حدب ينسلون"
+},
+{
+"id": "67434",
+"phoneme_ref": "f a t a w a ll aa b i r u k n i h i w A q AA l a s aa H i r < a w m a j n uu n",
+"sentence": "فتولى بركنه وقال ساحر أو مجنون"
+},
+{
+"id": "67493",
+"phoneme_ref": "b a y n a h u m aa b a r z a x l aa y a b g I y aa n",
+"sentence": "بَيْنَهُمَا بَرْزَخٌ لّا يَبْغِيَانِ"
+},
+{
+"id": "67501",
+"phoneme_ref": "< a m t a s < a l u h u m < a j r aa f a h u m m i n m a g r a m m u ^ q A l uu n",
+"sentence": "أَمْ تَسْأَلُهُمْ أَجْرًا فَهُم مِّن مَّغْرَمٍ مُّثْقَلُونَ"
+},
+{
+"id": "67511",
+"phoneme_ref": "E a l aa q A l b i k a l i t a k uu n a m i n a l m u n * i r ii n",
+"sentence": "عَلَى قَلْبِكَ لِتَكُونَ مِنَ الْمُنْذِرِينَ"
+},
+{
+"id": "67512",
+"phoneme_ref": "f a < a mm aa m a n T A g AA",
+"sentence": "فَأَمَّا مَنْ طَغَى"
+},
+{
+"id": "67517",
+"phoneme_ref": "< i n y a ^ q A f uu k u m y a k uu n uu l a k u m < a E d aa < w a y a b s U T UU < i l a y k u m < a y d i y a h u m w a < a l s i n a t a h u m b i ss uu < i w a w a dd uu l a w t a k f u r uu n",
+"sentence": "إِن يَثقَفوكُم يَكونوا لَكُم أَعداءً وَيَبسُطوا إِلَيكُم أَيدِيَهُم وَأَلسِنَتَهُم بِالسّوءِ وَوَدّوا لَو تَكفُرونَ"
+},
+{
+"id": "67519",
+"phoneme_ref": "l a < a n t u m < a $ a dd u r a h b a f ii S U d uu r i h i m m i n a ll a h i * aa l i k a b i < a nn a h u m q A w m l aa y a f q A h uu n",
+"sentence": "لَأَنتُم أَشَدُّ رَهبَةً في صُدورِهِم مِنَ اللَّهِ ذلِكَ بِأَنَّهُم قَومٌ لا يَفقَهونَ"
+},
+{
+"id": "67524",
+"phoneme_ref": "w a < i * s t a s q AA AA m uu s aa aa l I q A w m i h i f A q U l n aa D r i b b i E A S AA k l H a j a r",
+"sentence": "وَإِذِ اسْتَسْقَىٰ مُوسَىٰ لِقَوْمِهِ فَقُلْنَا اضْرِبْ بِعَصَاكَ الْحَجَرَ ۖ"
+},
+{
+"id": "67537",
+"phoneme_ref": "f ii h i m aa E a y n aa n i n A DD AA x A t aa n",
+"sentence": "فيهما عينان نضاختان"
+},
+{
+"id": "67540",
+"phoneme_ref": "f a l aa < U q s i m u b i m aa t u b S I r uu n",
+"sentence": "فَلا أُقْسِمُ بِمَا تُبْصِرُونَ"
+},
+{
+"id": "67542",
+"phoneme_ref": "f a l a mm aa k a $ a f n aa E a n h u m u rr i j z a < i l aa < a j a l h u m b aa l i g UU h u < i * aa h u m y a n k u ^ uu n",
+"sentence": "فَلَمَّا كَشَفْنَا عَنْهُمُ الرِّجْزَ إِلَى أَجَلٍ هُمْ بَالِغُوهُ إِذَا هُمْ يَنْكُثُونَ"
+},
+{
+"id": "67549",
+"phoneme_ref": "l aa t a H s a b a nn a ll a * ii n a k a f a r uu m u E j i z ii n a f ii l < a r D I w a m a < w aa h u m u nn aa r u w a l a b i < s a l m A S II r",
+"sentence": "لَا تَحْسَبَنَّ الَّذِينَ كَفَرُوا مُعْجِزِينَ فِي الْأَرْضِ وَمَأْوَاهُمُ النَّارُ وَلَبِئْسَ الْمَصِيرُ"
+},
+{
+"id": "67550",
+"phoneme_ref": "f a < i * aa j aa < a t i TT AA mm a t u l k u b r aa",
+"sentence": "فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَى"
+},
+{
+"id": "67554",
+"phoneme_ref": "w a l aa t a H z a n E a l a y h i m w a l aa t a k u n f ii D A y q m i mm aa y a m k u r uu n",
+"sentence": "وَلَا تَحْزَنْ عَلَيْهِمْ وَلَا تَكُنْ فِي ضَيْقٍ مِمَّا يَمْكُرُونَ"
+},
+{
+"id": "67556",
+"phoneme_ref": "q AA l uu l a b i ^ n aa y a w m aa < a w b a E D A y a w m f aa s < a l i l E aa dd ii n",
+"sentence": "قَالُوا لَبِثْنَا يَوْمًا أَوْ بَعْضَ يَوْمٍ فَاسْأَلِ الْعَادِّينَ"
+},
+{
+"id": "67594",
+"phoneme_ref": "m aa < a g n aa E a n h u m m aa k aa n uu y u m a tt a E uu n",
+"sentence": "ما أغنى عنهم ما كانوا يمتعون"
+},
+{
+"id": "67600",
+"phoneme_ref": "q AA l a s a t a j i d u n ii < i n $ aa < a ll a h u S AA b i r aa w a l aa < a E S II l a k a < a m r aa",
+"sentence": "قَالَ سَتَجِدُنِي إِنْ شَاءَ اللَّهُ صَابِرًا وَلَا أَعْصِي لَكَ أَمْرًا"
+},
+{
+"id": "67604",
+"phoneme_ref": "f a l a w < a nn a l a n aa k a rr a f a n a k uu n a m i n a l m u < m i n ii n",
+"sentence": "فَلَوْ أَنَّ لَنَا كَرَّةً فَنَكُونَ مِنَ الْمُؤْمِنِينَ"
+},
+{
+"id": "67608",
+"phoneme_ref": "< i nn a l m u tt A q II n a f ii Z I l aa l w a E u y uu n",
+"sentence": "إِنَّ المُتَّقينَ في ظِلالٍ وَعُيونٍ"
+},
+{
+"id": "67740",
+"phoneme_ref": "b a l aa < i nn a r a bb a h u k aa n a b i h i b A S II r aa",
+"sentence": "بَلَى إِنَّ رَبَّهُ كَانَ بِهِ بَصِيرًا"
+},
+{
+"id": "67743",
+"phoneme_ref": "h a l < a t aa k a H a d ii ^ u D A y f i < i b r aa h ii m a l m u k r a m ii n",
+"sentence": "هل أتاك حديث ضيف إبراهيم المكرمين"
+},
+{
+"id": "67746",
+"phoneme_ref": "f a < a n $ a < n aa l a k u m b i h i j a nn aa t m i n n a x II l w a < a E n aa b l a k u m f ii h aa f a w aa k i h u k a ^ ii r a w a m i n h aa t a < k u l uu n",
+"sentence": "فَأَنْشَأْنَا لَكُمْ بِهِ جَنَّاتٍ مِنْ نَخِيلٍ وَأَعْنَابٍ لَكُمْ فِيهَا فَوَاكِهُ كَثِيرَةٌ وَمِنْهَا تَأْكُلُونَ"
+},
+{
+"id": "67747",
+"phoneme_ref": "w aa m r a < a t u h u q AA < i m a f A D A H i k a t f a b a $$ a r n aa h aa b i < i s H AA q A w a m i n w a r aa < i < i s H AA q A y a E q UU b",
+"sentence": "وَامْرَأَتُهُ قَائِمَةٌ فَضَحِكَتْ فَبَشَّرْنَاهَا بِإِسْحَاقَ وَمِنْ وَرَاءِ إِسْحَاقَ يَعْقُوبَ"
+},
+{
+"id": "67759",
+"phoneme_ref": "l a w y a j i d uu n a m a l j a < < a w m a g AA r aa t < a w m u dd a x A l aa l a w a ll a uu < i l a y h i w a h u m y a j m a H uu n",
+"sentence": "لَوْ يَجِدُونَ مَلْجَأً أَوْ مَغَارَاتٍ أَوْ مُدَّخَلًا لَوَلَّوْا إِلَيْهِ وَهُمْ يَجْمَحُونَ"
+},
+{
+"id": "67803",
+"phoneme_ref": "m i n h a < u l aa <",
+"sentence": "من هؤلاء ؟"
+},
+{
+"id": "67810",
+"phoneme_ref": "E l a m uu < a nn a ll a h a $ a d ii d u l E I q AA b i w a < a nn a ll a h a g A f uu r r a H ii m",
+"sentence": "اعلَمُواْ أَنَّ اللَّهَ شَدِيدُ العِقَابِ وَأَنَّ اللَّهَ غَفُورٌ رَّحِيمٌ"
+},
+{
+"id": "67984",
+"phoneme_ref": "< a l ll a h u y a H k u m u b a y n a k u m y a w m a l q I y aa m a t i f ii m aa k u n t u m f ii h i t a x t a l i f uu n",
+"sentence": "الله يحكم بينكم يوم القيامة فيما كنتم فيه تختلفون"
+},
+{
+"id": "67986",
+"phoneme_ref": "< a m l a k u m k i t aa b f ii h i t a d r u s uu n",
+"sentence": "أَمْ لَكُمْ كِتَابٌ فِيهِ تَدْرُسُونَ"
+},
+{
+"id": "67988",
+"phoneme_ref": "w a ll a * ii n a h u m l i < a m aa n aa t i h i m w a E a h d i h i m r aa E uu n",
+"sentence": "وَالَّذِينَ هُمْ لِأَمَانَاتِهِمْ وَعَهْدِهِمْ رَاعُونَ"
+},
+{
+"id": "67995",
+"phoneme_ref": "w A q A d m a k a r uu m a k r a h u m w a E i n d a ll a h i m a k r u h u m w a < i n k aa n a m a k r u h u m l i t a z uu l a m i n h u l j i b aa l",
+"sentence": "وقد مكروا مكرهم وعند الله مكرهم وإن كان مكرهم لتزول منه الجبال"
+},
+{
+"id": "67997",
+"phoneme_ref": "f a m aa l a n aa m i n $ aa f i E ii n",
+"sentence": "فما لنا من شافعين"
+},
+{
+"id": "67999",
+"phoneme_ref": "w a h u w a ll a * ii y A q b a l u tt a w b a t a E a n E i b aa d i h i w a y a E f uu E a n i ss a yy i < aa t i w a y a E l a m u m aa t a f E a l uu n",
+"sentence": "وَهُوَ الَّذِي يَقْبَلُ التَّوْبَةَ عَنْ عِبَادِهِ وَيَعْفُو عَنِ السَّيِّئَاتِ وَيَعْلَمُ مَا تَفْعَلُونَ"
+},
+{
+"id": "68003",
+"phoneme_ref": "w a m a n < a E r A D A E a n * i k r ii f a < i nn a l a h u m a E ii $ a D A n k aa w a n a H $ u r u h u y a w m a l q I y aa m a t i < a E m aa",
+"sentence": "وَمَنْ أَعْرَضَ عَنْ ذِكْرِي فَإِنَّ لَهُ مَعِيشَةً ضَنْكًا وَنَحْشُرُهُ يَوْمَ الْقِيَامَةِ أَعْمَى"
+},
+{
+"id": "68005",
+"phoneme_ref": "< a s m a E b i h i m w a < a b S I r y a w m a y a < t uu n a n aa l aa k i n ZZ AA l i m uu n a l y a w m a f ii D A l aa l m u b ii n",
+"sentence": "أَسْمِعْ بِهِمْ وَأَبْصِرْ يَوْمَ يَأْتُونَنَا لَكِنِ الظَّالِمُونَ الْيَوْمَ فِي ضَلَالٍ مُبِينٍ"
+},
+{
+"id": "68008",
+"phoneme_ref": "w a r a < a y t a nn aa s a y a d x U l uu n a f ii d ii n i ll a h i < a f w aa j aa",
+"sentence": "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا"
+},
+{
+"id": "68014",
+"phoneme_ref": "k a * aa l i k a y u b a yy i n u ll a h u l a k u m < aa y aa t i h i l a E a ll a k u m t a E q I l uu n",
+"sentence": "كَذَلِكَ يُبَيِّنُ اللَّهُ لَكُمْ آيَاتِهِ لَعَلَّكُمْ تَعْقِلُونَ"
+},
+{
+"id": "68015",
+"phoneme_ref": "b a l t u < ^ i r uu n a l H a y aa t a dd u n y aa",
+"sentence": "بل تؤثرون الحياة الدنيا"
+},
+{
+"id": "68028",
+"phoneme_ref": "H a tt aa < i * aa < a x A * n aa m u t r a f ii h i m b i l E a * aa b i < i * aa h u m y a j < a r uu n",
+"sentence": "حَتَّى إِذَا أَخَذْنَا مُتْرَفِيهِمْ بِالْعَذَابِ إِذَا هُمْ يَجْأَرُونَ"
+},
+{
+"id": "68033",
+"phoneme_ref": "< i nn a l m U SS A dd I q II n a w a l m U SS A dd I q AA t i w a < A q r A D UU ll a h a q A r D AA H a s a n aa y U D AA E a f u l a h u m w a l a h u m < a j r k a r ii m",
+"sentence": "إِنَّ الْمُصَّدِّقِينَ وَالْمُصَّدِّقَاتِ وَأَقْرَضُوا اللَّهَ قَرْضًا حَسَنًا يُضَاعَفُ لَهُمْ وَلَهُمْ أَجْرٌ كَرِيمٌ"
+},
+{
+"id": "68038",
+"phoneme_ref": "q AA l a y aa < a yy u h aa l m a l a < u < a yy u k u m y a < t ii n ii b i E a r $ i h aa q A b l a < a n y a < t uu n ii m u s l i m ii n",
+"sentence": "قال يا أيها الملأ أيكم يأتيني بعرشها قبل أن يأتوني مسلمين"
+},
+{
+"id": "68196",
+"phoneme_ref": "y a w m a y u n f a x U f ii SS uu r i w a n a H $ u r u l m u j r i m ii n a y a w m a < i * z u r q AA",
+"sentence": "يَوْمَ يُنْفَخُ فِي الصُّورِ وَنَحْشُرُ الْمُجْرِمِينَ يَوْمَئِذٍ زُرْقًا"
+},
+{
+"id": "68205",
+"phoneme_ref": "w a < i * aa r a < aa ll a * ii n a Z A l a m uu l E a * aa b a f a l aa y u x A ff a f u E a n h u m w a l aa h u m y u n Z A r uu n",
+"sentence": "وإذا رأى الذين ظلموا العذاب فلا يخفف عنهم ولا هم ينظرون"
+},
+{
+"id": "68208",
+"phoneme_ref": "q AA l a < a r aa g I b < a n t a E a n < aa l i h a t ii y aa < i b r aa h ii m u l a < i n l a m t a n t a h i l a < a r j u m a nn a k w aa h j u r n ii m a l ii y aa",
+"sentence": "قَالَ أَرَاغِبٌ أَنْتَ عَنْ آلِهَتِي يَا إِبْرَاهِيمُ لَئِنْ لَمْ تَنْتَهِ لَأَرْجُمَنَّكَ وَاهْجُرْنِي مَلِيًّا"
+},
+{
+"id": "68218",
+"phoneme_ref": "< i ll aa m a n h u w a S AA l i l j a H ii m",
+"sentence": "إلا من هو صال الجحيم"
+},
+{
+"id": "68221",
+"phoneme_ref": "w a < a mm aa l g U l aa m u f a k aa n a < a b a w aa h u m u < m i n a y n i f a x A $ ii n aa < a n y u r h I q A h u m aa T U g y aa n aa w a k u f r aa",
+"sentence": "وَأَمَّا الْغُلَامُ فَكَانَ أَبَوَاهُ مُؤْمِنَيْنِ فَخَشِينَا أَنْ يُرْهِقَهُمَا طُغْيَانًا وَكُفْرًا"
+},
+{
+"id": "68222",
+"phoneme_ref": "w a y u n * i r a ll a * ii n a q AA l uu tt a x A * a ll a h u w a l a d aa",
+"sentence": "وَيُنْذِرَ الَّذِينَ قَالُوا اتَّخَذَ اللَّهُ وَلَدًا"
+},
+{
+"id": "68223",
+"phoneme_ref": "< a l a m t a r a < a nn aa < a r s a l n aa $$ a y AA T II n a E a l aa l k aa f i r ii n a t a < u zz u h u m < a zz aa",
+"sentence": "ألم تر أنا أرسلنا الشياطين على الكافرين تؤزهم أزا"
+},
+{
+"id": "68321",
+"phoneme_ref": "w a f u t i H a t i ss a m aa < u f a k aa n a t < a b w aa b aa",
+"sentence": "وَفُتِحَتِ السَّماءُ فَكانَت أَبوابًا"
+},
+{
+"id": "68330",
+"phoneme_ref": "w a ll a * ii n a k a f a r uu w a k a ** a b uu b i < aa y aa t i n aa < u l aa < i k a < A S H aa b u nn aa r i x AA l i d ii n a f ii h aa w a b i < s a l m A S II r",
+"sentence": "وَالَّذينَ كَفَروا وَكَذَّبوا بِآياتِنا أُولئِكَ أَصحابُ النّارِ خالِدينَ فيها وَبِئسَ المَصيرُ"
+},
+{
+"id": "68332",
+"phoneme_ref": "k a * aa l i k a w a < a w r a ^ n aa h aa b a n ii < i s r aa < ii l",
+"sentence": "كَذلِكَ وَأَورَثناها بَني إِسرائيلَ"
+},
+{
+"id": "68333",
+"phoneme_ref": "f A q AA l a < i n h aa * aa < i ll aa s i H r y u < ^ a r",
+"sentence": "فَقالَ إِن هذا إِلّا سِحرٌ يُؤثَرُ"
+},
+{
+"id": "68336",
+"phoneme_ref": "< i ll aa m a n < a t aa ll a h a b I q A l b s a l ii m",
+"sentence": "إِلّا مَن أَتَى اللَّهَ بِقَلبٍ سَليمٍ"
+},
+{
+"id": "68381",
+"phoneme_ref": "l a k u m d ii n u k u m w a l i y a d ii n",
+"sentence": "لكم دينكم ولي دين"
+},
+{
+"id": "68388",
+"phoneme_ref": "w a < i * w aa E a d n aa m uu s aa < a r b a E ii n a l a y l a ^ u mm a tt a x A * t u m u l E i j l a m i n b a E d i h i w a < a n t u m Z AA l i m uu n",
+"sentence": "وإذ واعدنا موسى أربعين ليلة ثم اتخذتم العجل من بعده وأنتم ظالمون"
+},
+{
+"id": "68409",
+"phoneme_ref": "w A q II l a l y a w m a n a n s aa k u m k a m aa n a s ii t u m l I q AA < a y a w m i k u m h aa * aa w a m a < w aa k u m u nn aa r u w a m aa l a k u m m i n n AA S I r ii n",
+"sentence": "وَقيلَ اليَومَ نَنساكُم كَما نَسيتُم لِقاءَ يَومِكُم هذا وَمَأواكُمُ النّارُ وَما لَكُم مِن ناصِرينَ"
+},
+{
+"id": "68414",
+"phoneme_ref": "< a f a l aa y a t uu b uu n a < i l aa ll a h i w a y a s t a g f i r uu n a h u w a ll AA h u g A f uu r r a H ii m",
+"sentence": "أفلا يتوبون إلى الله ويستغفرونه والله غفور رحيم"
+},
+{
+"id": "68415",
+"phoneme_ref": "l a E a m r u k a < i nn a h u m l a f ii s a k r a t i h i m y a E m a h uu n",
+"sentence": "لَعَمْرُكَ إِنَّهُمْ لَفِي سَكْرَتِهِمْ يَعْمَهُونَ"
+},
+{
+"id": "68418",
+"phoneme_ref": "w a ll a * ii n a h u m l i zz a k aa t i f aa E i l uu n",
+"sentence": "وَالَّذِينَ هُمْ لِلزَّكَاةِ فَاعِلُونَ"
+},
+{
+"id": "68510",
+"phoneme_ref": "l a h u m f ii h aa z a f ii r w a h u m f ii h aa l aa y a s m a E uu n",
+"sentence": "لَهُمْ فِيهَا زَفِيرٌ وَهُمْ فِيهَا لَا يَسْمَعُونَ"
+},
+{
+"id": "68513",
+"phoneme_ref": "w a l A q A d k a t a b n aa f ii zz a b uu r i m i n b a E d i ** i k r i < a nn a l < a r D A y a r i ^ u h aa E i b aa d i y a SS AA l i H uu n",
+"sentence": "وَلَقَدْ كَتَبْنَا فِي الزَّبُورِ مِنْ بَعْدِ الذِّكْرِ أَنَّ الْأَرْضَ يَرِثُهَا عِبَادِيَ الصَّالِحُونَ"
+},
+{
+"id": "68535",
+"phoneme_ref": "k a * aa l i k a n a f E a l u b i l m u j r i m ii n",
+"sentence": "كذلك نفعل بالمجرمين"
+},
+{
+"id": "68538",
+"phoneme_ref": "t i l k a < aa y aa t u ll a h i n a t l uu h aa E a l a y k a b i l H A qq I f a b i < a yy i H a d ii ^ b a E d a ll a h i w a < aa y aa t u h u y u < m i n uu n",
+"sentence": "تِلْكَ آيَاتُ اللَّهِ نَتْلُوهَا عَلَيْكَ بِالْحَقِّ فَبِأَيِّ حَدِيثٍ بَعْدَ اللَّهِ وَآيَاتِهِ يُؤْمِنُونَ"
+},
+{
+"id": "68540",
+"phoneme_ref": "< i nn a h u k aa n a l aa y u < m i n u b i ll a h i l E A Z II m",
+"sentence": "إِنَّهُ كَانَ لَا يُؤْمِنُ بِاللَّهِ الْعَظِيمِ"
+},
+{
+"id": "68543",
+"phoneme_ref": "q AA l uu w a < A q b a l uu E a l a y h i m m aa * aa t a f q I d uu n",
+"sentence": "قالوا وأقبلوا عليهم ماذا تفقدون"
+},
+{
+"id": "68546",
+"phoneme_ref": "w a < a l q AA f ii l < a r D I r a w aa s i y a < a n t a m ii d a b i k u m w a < a n h aa r aa w a s u b u l aa l a E a ll a k u m t a h t a d uu n",
+"sentence": "وَأَلْقَى فِي الْأَرْضِ رَوَاسِيَ أَنْ تَمِيدَ بِكُمْ وَأَنْهَارًا وَسُبُلًا لَعَلَّكُمْ تَهْتَدُونَ"
+},
+{
+"id": "68553",
+"phoneme_ref": "f ii j ii d i h aa H a b l m i n m a s a d",
+"sentence": "فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ"
+},
+{
+"id": "68554",
+"phoneme_ref": "w a m i n a ll a y l i f aa s j u d l a h u w a s a bb i H h u l a y l aa T A w ii l aa",
+"sentence": "ومن الليل فاسجد له وسبحه ليلا طويلا"
+},
+{
+"id": "68556",
+"phoneme_ref": "y aa q A w m i l aa < a s < a l u k u m E a l a y h i < a j r aa < i n < a j r i y a < i ll aa E a l aa ll a * ii f A T A r a n ii < a f a l aa t a E q I l uu n",
+"sentence": "يَا قَوْمِ لَا أَسْأَلُكُمْ عَلَيْهِ أَجْرًا إِنْ أَجْرِيَ إِلَّا عَلَى الَّذِي فَطَرَنِي أَفَلَا تَعْقِلُونَ"
+},
+{
+"id": "68567",
+"phoneme_ref": "w a l aa t a k uu n uu k a ll a * ii n a q AA l uu s a m i E n aa w a h u m l aa y a s m a E uu n",
+"sentence": "ولا تكونوا كالذين قالوا سمعنا وهم لا يسمعون"
+},
+{
+"id": "68568",
+"phoneme_ref": "m i n $ a rr i m aa x A l A q",
+"sentence": "مِنْ شَرِّ مَا خَلَقَ"
+},
+{
+"id": "68569",
+"phoneme_ref": "r a bb u ss a m aa w aa t i w a l < a r D I w a m aa b a y n a h u m aa w a r a bb u l m a $ aa r I q",
+"sentence": "رب السماوات والأرض وما بينهما ورب المشارق"
+},
+{
+"id": "68571",
+"phoneme_ref": "E a l i m a t n a f s m aa q A dd a m a t w a < a xx A r a t",
+"sentence": "عَلِمَتْ نَفْسٌ مَا قَدَّمَتْ وَأَخَّرَتْ"
+},
+{
+"id": "68576",
+"phoneme_ref": "q AA l a x U * h aa w a l aa t a x A f s a n u E ii d u h aa s ii r a t a h aa l < uu l aa",
+"sentence": "قال خذها ولا تخف سنعيدها سيرتها الأولى"
+},
+{
+"id": "68579",
+"phoneme_ref": "< a w a l aa y a * k u r u l < i n s aa n u < a nn aa x A l A q n aa h u m i n q A b l u w a l a m y a k u $ a y < aa",
+"sentence": "أولا يذكر الإنسان أنا خلقناه من قبل ولم يك شيئا"
+},
+{
+"id": "68580",
+"phoneme_ref": "k a * aa l i k a y uu H ii < i l a y k a w a < i l aa ll a * ii n a m i n q A b l i k a ll a h u l E a z ii z u l H a k ii m",
+"sentence": "كذلك يوحي إليك وإلى الذين من قبلك الله العزيز الحكيم"
+},
+{
+"id": "68593",
+"phoneme_ref": "q AA l a f i r E a w n u w a m aa r a bb u l E aa l a m ii n",
+"sentence": "قال فرعون وما رب العالمين"
+},
+{
+"id": "68687",
+"phoneme_ref": "b i s m i ll a h i rr a H m a n i rr a H ii m",
+"sentence": "بسم الله الرحمن الرحيم"
+},
+{
+"id": "68762",
+"phoneme_ref": "w a H uu r E ii n",
+"sentence": "وحور عين"
+},
+{
+"id": "68764",
+"phoneme_ref": "^ u mm a r a d a d n aa h u < a s f a l a s aa f i l ii n",
+"sentence": "ثم رددناه أسفل سافلين"
+},
+{
+"id": "68766",
+"phoneme_ref": "k a ** a b a t q A w m u n uu H l m u r s a l ii n",
+"sentence": "كَذَّبَتْ قَوْمُ نُوحٍ الْمُرْسَلِينَ"
+},
+{
+"id": "68771",
+"phoneme_ref": "q U l n a zz a l a h u w a l q U d u s i m i n r a bb i k a b i l H A qq I l i y u ^ a bb i t a ll a * ii n a < aa m a n uu w a h u d aa w a b u $ r aa l i l m u s l i m ii n",
+"sentence": "قل نزله روح القدس من ربك بالحق ليثبت الذين آمنوا وهدى وبشرى للمسلمين"
+},
+{
+"id": "68774",
+"phoneme_ref": "< i nn a E a * aa b a r a bb i k a l a w AA q I E",
+"sentence": "إن عذاب ربك لواقع"
+},
+{
+"id": "68778",
+"phoneme_ref": "< i ll aa E i b aa d a k a m i n h u m u l m u x l A S II n",
+"sentence": "إِلَّا عِبَادَكَ مِنْهُمُ الْمُخْلَصِينَ"
+},
+{
+"id": "68781",
+"phoneme_ref": "w aa x f I D j a n aa H a k a l i m a n i tt a b a E a k a m i n a l m u < m i n ii n",
+"sentence": "واخفض جناحك لمن اتبعك من المؤمنين"
+},
+{
+"id": "68784",
+"phoneme_ref": "w a n aa d a y n aa h u < a n y aa < i b r aa h ii m",
+"sentence": "وناديناه أن يا إبراهيم"
+},
+{
+"id": "68789",
+"phoneme_ref": "f a m aa Z A nn u k u m b i r a bb i l E aa l a m ii n",
+"sentence": "فَمَا ظَنُّكُمْ بِرَبِّ الْعَالَمِينَ"
+},
+{
+"id": "68791",
+"phoneme_ref": "w A Z A nn a < a nn a h u l f i r AA q",
+"sentence": "وظن أنه الفراق"
+},
+{
+"id": "68866",
+"phoneme_ref": "E a l aa q A l b i k a l i t a k uu n a m i n a l m u n * i r ii n",
+"sentence": "على قلبك لتكون من المنذرين"
+},
+{
+"id": "68870",
+"phoneme_ref": "w a < i nn a h u m E i n d a n aa l a m i n a l m U S T A f a y n a l < a x y aa r",
+"sentence": "وإنهم عندنا لمن المصطفين الأخيار"
+},
+{
+"id": "68879",
+"phoneme_ref": "w a < i nn ii l a g A ff aa r l i m a n t aa b a w a < aa m a n a w a E a m i l a S AA l i H aa ^ u mm a h t a d aa",
+"sentence": "وإني لغفار لمن تاب وآمن وعمل صالحا ثم اهتدى"
+},
+{
+"id": "68880",
+"phoneme_ref": "t i l k a < aa y aa t u ll a h i n a t l uu h aa E a l a y k a b i l H A qq I w a m aa l l h u y u r ii d u Z U l m aa l i l E aa l a m ii n",
+"sentence": "تِلْكَ آيَاتُ اللَّهِ نَتْلُوهَا عَلَيْكَ بِالْحَقِّ وَمَا اللَّهُ يُرِيدُ ظُلْمًا لِلْعَالَمِينَ"
+},
+{
+"id": "68882",
+"phoneme_ref": "w a < a nn a h u k aa n a r i j aa l m i n a l < i n s i y a E uu * uu n a b i r i j aa l m i n a l j i nn i f a z aa d uu h u m r a h A q AA",
+"sentence": "وَأَنَّهُ كَانَ رِجَالٌ مِنَ الْإِنْسِ يَعُوذُونَ بِرِجَالٍ مِنَ الْجِنِّ فَزَادُوهُمْ رَهَقًا"
+},
+{
+"id": "68883",
+"phoneme_ref": "f u w a y l y a w m a < i * l i l m u k a ** i b ii n",
+"sentence": "فَوَيْلٌ يَوْمَئِذٍ لِلْمُكَذِّبِينَ"
+},
+{
+"id": "68884",
+"phoneme_ref": "< a l a m y a j i d k a y a t ii m aa f a < aa w aa",
+"sentence": "ألم يجدك يتيما فآوى"
+},
+{
+"id": "68887",
+"phoneme_ref": "^ u mm a n u k i s uu E a l aa r u < uu s i h i m l A q A d E a l i m t a m aa h a < u l aa < i y a n T I q UU n",
+"sentence": "ثم نكسوا على رءوسهم لقد علمت ما هؤلاء ينطقون"
+},
+{
+"id": "68892",
+"phoneme_ref": "w a l A q A d n aa d aa n aa n uu H f a l a n i E m a l m u j ii b uu n",
+"sentence": "وَلَقَدْ نَادَانَا نُوحٌ فَلَنِعْمَ الْمُجِيبُونَ"
+},
+{
+"id": "68898",
+"phoneme_ref": "< i nn aa s a n u l q II E a l a y k a q A w l aa ^ A q II l aa",
+"sentence": "إنا سنلقي عليك قولا ثقيلا"
+},
+{
+"id": "68899",
+"phoneme_ref": "q AA l uu < i nn aa k u nn aa q A b l u f ii < a h l i n aa m u $ f I q II n",
+"sentence": "قَالُوا إِنَّا كُنَّا قَبْلُ فِي أَهْلِنَا مُشْفِقِينَ"
+},
+{
+"id": "69181",
+"phoneme_ref": "y aa < a yy u h aa ll a * ii n a < aa m a n uu * k u r uu ll a h a * i k r aa k a ^ ii r aa",
+"sentence": "يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا"
+},
+{
+"id": "69183",
+"phoneme_ref": "< i nn a ll a * ii n a k a f a r uu w a m aa t uu w a h u m k u ff aa r < u l aa < i k a E a l a y h i m l a E n a t u ll a h i w a l m a l aa < i k a t i w a nn aa s i < a j m a E ii n",
+"sentence": "إِنَّ الَّذِينَ كَفَرُوا وَمَاتُوا وَهُمْ كُفَّارٌ أُولَئِكَ عَلَيْهِمْ لَعْنَةُ اللَّهِ وَالْمَلَائِكَةِ وَالنَّاسِ أَجْمَعِينَ"
+},
+{
+"id": "69186",
+"phoneme_ref": "k a * aa l i k a s a l a k n aa h u f ii q U l uu b i l m u j r i m ii n",
+"sentence": "كذلك سلكناه في قلوب المجرمين"
+},
+{
+"id": "69191",
+"phoneme_ref": "< u l aa < i k a f ii j a nn aa t m u k r a m uu n",
+"sentence": "أولئك في جنات مكرمون"
+},
+{
+"id": "69192",
+"phoneme_ref": "w a l i ll a h i y a s j u d u m a n f ii ss a m aa w aa t i w a l < a r D I T A w E aa w a k a r h aa w A Z I l aa l u h u m b i l g U d uu w i w a l < AA S AA l",
+"sentence": "وَلِلَّهِ يَسْجُدُ مَنْ فِي السَّمَاوَاتِ وَالْأَرْضِ طَوْعًا وَكَرْهًا وَظِلَالُهُمْ بِالْغُدُوِّ وَالْآصَالِ"
+},
+{
+"id": "69202",
+"phoneme_ref": "y a l b a s uu n a m i n s u n d u s w a < i s t a b r A q m u t A q AA b i l ii n",
+"sentence": "يلبسون من سندس وإستبرق متقابلين"
+},
+{
+"id": "69203",
+"phoneme_ref": "w a t a mm a t k a l i m a t u r a bb a k a S I d q AA w a E a d l aa l aa m u b a dd i l a l i k a l i m aa t i h i w a h u w a ss a m ii E u l E a l ii m",
+"sentence": "وتمت كلمت ربك صدقا وعدلا لا مبدل لكلماته وهو السميع العليم"
+},
+{
+"id": "69205",
+"phoneme_ref": "w a l a w j a E a l n aa h u m a l a k aa l a j a E a l n aa h u r a j u l aa w a l a l a b a s n aa E a l a y h i m m aa y a l b i s uu n",
+"sentence": "وَلَوْ جَعَلْنَاهُ مَلَكًا لَجَعَلْنَاهُ رَجُلًا وَلَلَبَسْنَا عَلَيْهِمْ مَا يَلْبِسُونَ"
+},
+{
+"id": "69209",
+"phoneme_ref": "w a l A q A d j i < n aa h u m b i k i t aa b f A SS A l n aa h u E a l aa E i l m h u d aa w a r a H m a l I q A w m y u < m i n uu n",
+"sentence": "وَلَقَدْ جِئْنَاهُمْ بِكِتَابٍ فَصَّلْنَاهُ عَلَى عِلْمٍ هُدًى وَرَحْمَةً لِقَوْمٍ يُؤْمِنُونَ"
+},
+{
+"id": "69292",
+"phoneme_ref": "w a x A l A q n aa l a h u m m i n m i ^ l i h i m aa y a r k a b uu n",
+"sentence": "وخلقنا لهم من مثله ما يركبون"
+},
+{
+"id": "69301",
+"phoneme_ref": "< i nn a h aa t a r m ii b i $ a r a r k a l q A S r",
+"sentence": "إِنَّهَا تَرْمِي بِشَرَرٍ كَالْقَصْرِ"
+},
+{
+"id": "69306",
+"phoneme_ref": "f a < i * aa n i t ss a m aa < u f a k aa n a t w a r d a k a dd i h aa n",
+"sentence": "فإذا انشقت السماء فكانت وردة كالدهان"
+},
+{
+"id": "69310",
+"phoneme_ref": "q U l y aa < a h l a l k i t aa b i l i m a t a k f u r uu n a b i < aa y aa t i ll a h i w a ll AA h u $ a h ii d E a l aa m aa t a E m a l uu n",
+"sentence": "قل يا أهل الكتاب لم تكفرون بآيات الله والله شهيد على ما تعملون"
+},
+{
+"id": "69322",
+"phoneme_ref": "< a ll a * ii n a S A b a r uu w a E a l aa r a bb i h i m y a t a w a kk a l uu n",
+"sentence": "الَّذِينَ صَبَرُوا وَعَلَى رَبِّهِمْ يَتَوَكَّلُونَ"
+},
+{
+"id": "69323",
+"phoneme_ref": "q AA l a < i n s a < a l t u k a E a n $ a y < b a E d a h aa f a l aa t U S AA H i b n ii q A d b a l a g t u m i n l a d u nn ii E u * r aa",
+"sentence": "قال إن سألتك عن شيء بعدها فلا تصاحبني قد بلغت من لدني عذرا"
+},
+{
+"id": "69327",
+"phoneme_ref": "< i nn a ll a * ii n a l aa y u < m i n uu n a b i < aa y aa t i ll a h i l aa y a h d ii h i m u ll a h u w a l a h u m E a * aa b < a l ii m",
+"sentence": "إِنَّ الَّذِينَ لَا يُؤْمِنُونَ بِآيَاتِ اللَّهِ لَا يَهْدِيهِمُ اللَّهُ وَلَهُمْ عَذَابٌ أَلِيمٌ"
+},
+{
+"id": "69358",
+"phoneme_ref": "b i s m i ll a h i rr a H m a n i rr a H ii m",
+"sentence": "بسم الله الرحمن الرحيم."
+},
+{
+"id": "69443",
+"phoneme_ref": "w a < a nn a k a l aa t A Z m a < u f ii h aa w a l aa t A D H aa",
+"sentence": "وأنك لا تظمأ فيها ولا تضحى"
+},
+{
+"id": "69444",
+"phoneme_ref": "< i * < a r s a l n aa < i l a y h i m u ^ n a y n i f a k a ** a b uu h u m aa f a E a zz a z n aa b i ^ aa l i ^ f A q AA l uu < i nn aa < i l a y k u m m u r s a l uu n",
+"sentence": "إذ أرسلنا إليهم اثنين فكذبوهما فعززنا بثالث فقالوا إنا إليكم مرسلون"
+},
+{
+"id": "69446",
+"phoneme_ref": "f A q U l h a l l a k a < i l aa < a n t a z a kk aa",
+"sentence": "فَقُلْ هَلْ لَكَ إِلَى أَنْ تَزَكَّى"
+},
+{
+"id": "69447",
+"phoneme_ref": "q AA l uu < i nn aa < u r s i l n aa < i l aa q A w m m u j r i m ii n",
+"sentence": "قالوا إنا أرسلنا إلى قوم مجرمين"
+},
+{
+"id": "69449",
+"phoneme_ref": "w a z u r uu E w a n a x l T A l E u h aa h A D II m",
+"sentence": "وَزُرُوعٍ وَنَخْلٍ طَلْعُهَا هَضِيمٌ"
+},
+{
+"id": "69450",
+"phoneme_ref": "f a < a l q AA m uu s aa E A S AA h u f a < i * aa h i y a t a l q A f u m aa y a < f i k uu n",
+"sentence": "فَأَلْقَى مُوسَى عَصَاهُ فَإِذَا هِيَ تَلْقَفُ مَا يَأْفِكُونَ"
+},
+{
+"id": "69451",
+"phoneme_ref": "< i * q AA l a l i < a b ii h i w A q A w m i h i m aa * aa t a E b u d uu n",
+"sentence": "إِذْ قَالَ لِأَبِيهِ وَقَوْمِهِ مَاذَا تَعْبُدُونَ"
+},
+{
+"id": "69458",
+"phoneme_ref": "w a E a d a ll a h u ll a * ii n a < aa m a n uu w a E a m i l uu SS AA l i H aa t i l a h u m m a g f i r a w a < a j r E A Z II m",
+"sentence": "وعد الله الذين آمنوا وعملوا الصالحات لهم مغفرة وأجر عظيم"
+},
+{
+"id": "69460",
+"phoneme_ref": "w A q AA l a ll a * ii n a k a f a r uu < a < i * aa k u nn aa t u r aa b aa w a < aa b aa < u n aa < a < i nn aa l a m u x r a j uu n",
+"sentence": "وقال الذين كفروا أإذا كنا ترابا وآباؤنا أئنا لمخرجون"
+},
+{
+"id": "69462",
+"phoneme_ref": "w a j a E a l n aa l a k u m f ii h aa m a E aa y i $ a w a m a n l a s t u m l a h u b i r aa z I q II n",
+"sentence": "وَجَعَلْنَا لَكُمْ فِيهَا مَعَايِشَ وَمَنْ لَسْتُمْ لَهُ بِرَازِقِينَ"
+},
+{
+"id": "69463",
+"phoneme_ref": "l a y s a l a h aa m i n d uu n i ll a h i k aa $ i f a",
+"sentence": "لَيْسَ لَهَا مِنْ دُونِ اللَّهِ كَاشِفَةٌ"
+},
+{
+"id": "69465",
+"phoneme_ref": "< i nn ii Z A n a n t u < a nn ii m u l AA q H i s aa b i y a h",
+"sentence": "إني ظننت أني ملاق حسابيه"
+},
+{
+"id": "69466",
+"phoneme_ref": "b a l i ss aa E a t u m a w E i d u h u m w a ss aa E a t u < a d h aa w a < a m a rr",
+"sentence": "بَلِ السَّاعَةُ مَوْعِدُهُمْ وَالسَّاعَةُ أَدْهَى وَأَمَرُّ"
+},
+{
+"id": "69475",
+"phoneme_ref": "E aa l i m u l g A y b i f a l aa y U Z h i r u E a l aa g A y b i h i < a H a d aa",
+"sentence": "عالم الغيب فلا يظهر على غيبه أحدا"
+},
+{
+"id": "69476",
+"phoneme_ref": "w a < i n k aa n a q A m ii S U h u q U dd a m i n d u b u r f a k a * a b a t w a h u w a m i n a SS AA d I q II n",
+"sentence": "وَإِنْ كَانَ قَمِيصُهُ قُدَّ مِنْ دُبُرٍ فَكَذَبَتْ وَهُوَ مِنَ الصَّادِقِينَ"
+},
+{
+"id": "69477",
+"phoneme_ref": "w a l a m y a k u n l a h u k u f uu < a H a d",
+"sentence": "ولم يكن له كفوا أحد"
+},
+{
+"id": "69479",
+"phoneme_ref": "m aa l a h u m i n d aa f i E",
+"sentence": "مَا لَهُ مِن دَافِعٍ"
+},
+{
+"id": "69480",
+"phoneme_ref": "< a ll a * ii n a k a f a r uu w A S A dd uu E a n s a b ii l i ll a h i z i d n aa h u m E a * aa b aa f a w q A l E a * aa b i b i m aa k aa n uu y u f s i d uu n",
+"sentence": "الَّذِينَ كَفَرُوا وَصَدُّوا عَنْ سَبِيلِ اللَّهِ زِدْنَاهُمْ عَذَابًا فَوْقَ الْعَذَابِ بِمَا كَانُوا يُفْسِدُونَ"
+},
+{
+"id": "69481",
+"phoneme_ref": "w a y U T AA f u E a l a y h i m b i < aa n i y a m i n f I DD A w a < a k w aa b k aa n a t q A w aa r ii r aa",
+"sentence": "وَيُطَافُ عَلَيْهِمْ بِآنِيَةٍ مِنْ فِضَّةٍ وَأَكْوَابٍ كَانَتْ قَوَارِيرَا"
+},
+{
+"id": "69496",
+"phoneme_ref": "b a $$ i r i l m u n aa f I q II n a b i < a nn a l a h u m E a * aa b aa < a l ii m aa",
+"sentence": "بشر المنافقين بأن لهم عذابا أليما"
+},
+{
+"id": "69498",
+"phoneme_ref": "k u ll u n a f s b i m aa k a s a b a t r a h ii n a",
+"sentence": "كل نفس بما كسبت رهينة"
+},
+{
+"id": "69500",
+"phoneme_ref": "< i l aa r a bb i k a m u n t a h aa h aa",
+"sentence": "إِلَى رَبِّكَ مُنْتَهَاهَا"
+},
+{
+"id": "69511",
+"phoneme_ref": "q AA l a < i nn a m aa l E i l m u E i n d a ll a h i w a < u b a ll i g U k u m m aa < u r s i l t u b i h i w a l a k i nn ii < a r aa k u m q A w m aa t a j h a l uu n",
+"sentence": "قَالَ إِنَّمَا الْعِلْمُ عِنْدَ اللَّهِ وَأُبَلِّغُكُمْ مَا أُرْسِلْتُ بِهِ وَلَكِنِّي أَرَاكُمْ قَوْمًا تَجْهَلُونَ"
+},
+{
+"id": "69513",
+"phoneme_ref": "w a y a w m a y u n aa d ii h i m f a y A q UU l u m aa * aa < a j a b t u m u l m u r s a l ii n",
+"sentence": "ويوم يناديهم فيقول ماذا أجبتم المرسلين"
+},
+{
+"id": "69515",
+"phoneme_ref": "b i s m i ll a h i rr a H m a n i rr a H ii m i l H AA qq A",
+"sentence": "بسم الله الرحمن الرحيم الحاقة"
+},
+{
+"id": "69524",
+"phoneme_ref": "m u tt a k i < ii n a f ii h aa y a d E uu n a f ii h aa b i f aa k i h a k a ^ ii r a w a $ a r aa b",
+"sentence": "متكئين فيها يدعون فيها بفاكهة كثيرة وشراب"
+},
+{
+"id": "69628",
+"phoneme_ref": "w a l b a y t u l m a E m uu r",
+"sentence": "والبيت المعمور"
+},
+{
+"id": "69631",
+"phoneme_ref": "b a r aa < a m i n a ll a h i w a r a s uu l i h i < i l aa ll a * ii n a E aa h a d t u m m i n a l m u $ r i k ii n",
+"sentence": "بَرَاءَةٌ مِنَ اللَّهِ وَرَسُولِهِ إِلَى الَّذِينَ عَاهَدْتُمْ مِنَ الْمُشْرِكِينَ"
+},
+{
+"id": "69632",
+"phoneme_ref": "* aa l i k a b i < a nn a h u m u s t a H a bb uu l H a y aa t a dd u n y aa E a l aa l < aa x I r a t i w a < a nn a ll a h a l aa y a h d ii l q A w m a l k aa f i r ii n",
+"sentence": "ذَلِكَ بِأَنَّهُمُ اسْتَحَبُّوا الْحَيَاةَ الدُّنْيَا عَلَى الْآخِرَةِ وَأَنَّ اللَّهَ لَا يَهْدِي الْقَوْمَ الْكَافِرِينَ"
+},
+{
+"id": "69633",
+"phoneme_ref": "l aa y a s m a E uu n a f ii h aa l a g uu w a l aa t a < ^ ii m aa",
+"sentence": "لَا يَسْمَعُونَ فِيهَا لَغْوًا وَلَا تَأْثِيمًا"
+},
+{
+"id": "69641",
+"phoneme_ref": "y U T AA f u E a l a y h i m b i k a < s m i n m a E ii n",
+"sentence": "يطاف عليهم بكأس من معين"
+},
+{
+"id": "69645",
+"phoneme_ref": "l i ll a h i m aa f ii ss a m aa w aa t i w a l < a r D I < i nn a ll a h a h u w a l g A n ii y u l H a m ii d",
+"sentence": "لِلَّهِ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ إِنَّ اللَّهَ هُوَ الْغَنِيُّ الْحَمِيدُ"
+},
+{
+"id": "69656",
+"phoneme_ref": "f a l a mm aa j aa < a ss a H a r a t u q AA l a l a h u m m uu s aa < a l q UU m aa < a n t u m m u l q UU n",
+"sentence": "فلما جاء السحرة قال لهم موسى ألقوا ما أنتم ملقون"
+},
+{
+"id": "69661",
+"phoneme_ref": "< i * < a w H a y n aa < i l aa < u mm i k a m aa y uu H aa",
+"sentence": "إذ أوحينا إلى أمك ما يوحى"
+},
+{
+"id": "69669",
+"phoneme_ref": "f a n aa d a uu S AA H i b a h u m f a t a E AA T AA f a E A q A r",
+"sentence": "فنادوا صاحبهم فتعاطى فعقر"
+},
+{
+"id": "69674",
+"phoneme_ref": "< i ll aa ll a * ii n a S A b a r uu w a E a m i l uu SS AA l i H aa t i < u l aa < i k a l a h u m m a g f i r a w a < a j r k a b ii r",
+"sentence": "إِلَّا الَّذِينَ صَبَرُوا وَعَمِلُوا الصَّالِحَاتِ أُولَئِكَ لَهُمْ مَغْفِرَةٌ وَأَجْرٌ كَبِيرٌ"
+},
+{
+"id": "69677",
+"phoneme_ref": "< i nn a h u m k aa n uu q A b l a * aa l i k a m u t r a f ii n",
+"sentence": "إنهم كانوا قبل ذلك مترفين"
+},
+{
+"id": "69682",
+"phoneme_ref": "w A q AA l a ll a * ii n a f ii nn aa r i l i x A z a n a t i j a h a nn a m a d E uu r a bb a k u m y u x A ff i f E a nn aa y a w m aa m i n a l E a * aa b",
+"sentence": "وقال الذين في النار لخزنة جهنم ادعوا ربكم يخفف عنا يوما من العذاب"
+},
+{
+"id": "69690",
+"phoneme_ref": "f a j a E a l a m i n h u zz a w j a y n i ** a k a r a w a l < u n ^ aa",
+"sentence": "فجعل منه الزوجين الذكر والأنثى"
+},
+{
+"id": "69691",
+"phoneme_ref": "w a l A q A d m a n a nn aa E a l a y k a m a rr a < u x r aa",
+"sentence": "ولقد مننا عليك مرة أخرى"
+},
+{
+"id": "69702",
+"phoneme_ref": "< i nn a ll a * ii n a < aa m a n uu w a E a m i l uu SS AA l i H aa t i l a h u m < a j r g A y r u m a m n uu n",
+"sentence": "إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ"
+},
+{
+"id": "69704",
+"phoneme_ref": "w a l i t A S g AA < i l a y h i < a f < i d a t u ll a * ii n a l aa y u < m i n uu n a b i l < aa x I r a t i w a l i y a r D A w h u w a l i y A q t a r i f uu m aa h u m m U q t a r i f uu n",
+"sentence": "وَلِتَصْغَى إِلَيْهِ أَفْئِدَةُ الَّذِينَ لَا يُؤْمِنُونَ بِالْآخِرَةِ وَلِيَرْضَوْهُ وَلِيَقْتَرِفُوا مَا هُمْ مُقْتَرِفُونَ"
+},
+{
+"id": "69767",
+"phoneme_ref": "< a m l a h u m n A S II b m i n a l m u l k i f a < i * aa l aa y u < t uu n a nn aa s a n A q II r aa",
+"sentence": "أم لهم نصيب من الملك فإذا لا يؤتون الناس نقيرا"
+},
+{
+"id": "69771",
+"phoneme_ref": "l aa y a s m a E uu n a f ii h aa l a g uu w a l aa t a < ^ ii m aa",
+"sentence": "لا يَسْمَعُونَ فِيهَا لَغْوًا وَلا تَأْثِيمًا"
+},
+{
+"id": "69774",
+"phoneme_ref": "y a w m a y a f i rr u l m a r < u m i n < a x II h",
+"sentence": "يوم يفر المرء من أخيه"
+},
+{
+"id": "69778",
+"phoneme_ref": "w a ll AA h u < a n b a t a k u m m i n a l < a r D I n a b aa t aa",
+"sentence": "وَاللَّهُ أَنْبَتَكُمْ مِنَ الْأَرْضِ نَبَاتًا"
+},
+{
+"id": "69785",
+"phoneme_ref": "^ u mm a l A q A T A E n aa m i n h u l w a t ii n",
+"sentence": "ثم لقطعنا منه الوتين"
+},
+{
+"id": "69794",
+"phoneme_ref": "w a ll AA h u y a E l a m u m aa t u s i rr uu n a w a m aa t u E l i n uu n",
+"sentence": "وَاللَّهُ يَعْلَمُ مَا تُسِرُّونَ وَمَا تُعْلِنُونَ"
+},
+{
+"id": "69797",
+"phoneme_ref": "w a j aa < a w a y uu s u f a f a d a x A l uu E a l a y h i f a E a r a f a h u m w a h u m l a h u m u n k i r uu n",
+"sentence": "وَجَاءَ إِخْوَةُ يُوسُفَ فَدَخَلُوا عَلَيْهِ فَعَرَفَهُمْ وَهُمْ لَهُ مُنْكِرُونَ"
+},
+{
+"id": "69953",
+"phoneme_ref": "f a s a w f a t a E l a m uu n a m a n y a < t ii h i E a * aa b y u x z ii h i w a y a H i ll u E a l a y h i E a * aa b m U q II m",
+"sentence": "فسوف تعلمون من يأتيه عذاب يخزيه ويحل عليه عذاب مقيم"
+},
+{
+"id": "69960",
+"phoneme_ref": "b a l i ll a * ii n a k a f a r uu y u k a ** i b uu n",
+"sentence": "بَلِ الَّذِينَ كَفَرُوا يُكَذِّبُونَ"
+},
+{
+"id": "69962",
+"phoneme_ref": "w a < i n k u n t u nn a t u r i d n a ll a h a w a r a s uu l a h u w a dd aa r a l < aa x I r a t a f a < i nn a ll a h a < a E a dd a l i l m u H s i n aa t i m i n k u nn a < a j r aa E A Z II m aa",
+"sentence": "وَإِنْ كُنْتُنَّ تُرِدْنَ اللَّهَ وَرَسُولَهُ وَالدَّارَ الْآخِرَةَ فَإِنَّ اللَّهَ أَعَدَّ لِلْمُحْسِنَاتِ مِنْكُنَّ أَجْرًا عَظِيمًا"
+},
+{
+"id": "69963",
+"phoneme_ref": "< a ll a * ii y u w a s w i s u f ii S U d uu r i nn aa s",
+"sentence": "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ"
+},
+{
+"id": "69964",
+"phoneme_ref": "w A q AA l uu < a < i * aa k u nn aa E I Z AA m aa w a r u f aa t aa < a < i nn aa l a m a b E uu ^ uu n a x A l q AA j a d ii d aa",
+"sentence": "وَقَالُوا أَإِذَا كُنَّا عِظَامًا وَرُفَاتًا أَإِنَّا لَمَبْعُوثُونَ خَلْقًا جَدِيدًا"
+},
+{
+"id": "69974",
+"phoneme_ref": "w a < a x r a j a t l < a r D < a ^ q AA l h aa",
+"sentence": "وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا"
+},
+{
+"id": "69976",
+"phoneme_ref": "f a k a < a yy i n m i n q A r y a < a h l a k n aa h aa w a h i y a Z AA l i m a f a h i y a x AA w i y a E a l aa E u r uu $ i h aa w a b i < r m u E A TT A l a w a m a $ ii d",
+"sentence": "فَكَأَيِّنْ مِنْ قَرْيَةٍ أَهْلَكْنَاهَا وَهِيَ ظَالِمَةٌ فَهِيَ خَاوِيَةٌ عَلَى عُرُوشِهَا وَبِئْرٍ مُعَطَّلَةٍ وَقَصْرٍ مَشِيدٍ"
+},
+{
+"id": "69977",
+"phoneme_ref": "< a ll aa t a z i r u w aa z i r a w a < u x r aa",
+"sentence": "أَلَّا تَزِرُ وَازِرَةٌ وِزْرَ أُخْرَى"
+},
+{
+"id": "69981",
+"phoneme_ref": "w a < a nn a h u h u w a r a bb u $$ i E r aa",
+"sentence": "وَأَنَّهُ هُوَ رَبُّ الشِّعْرَى"
+},
+{
+"id": "69986",
+"phoneme_ref": "w a m aa b i k u m mm i n n i E m a f a m i n a ll a h i ^ u mm a < i * aa m a ss a k u m u DD U rr u f a < i l a y h i t a j < a r uu n",
+"sentence": "وما بكم من نعمة فمن الله ثم إذا مسكم الضر فإليه تجأرون"
+},
+{
+"id": "69990",
+"phoneme_ref": "k a ll aa < i nn a h u m E a n r a bb i h i m y a w m a < i * l a m a H j uu b uu n",
+"sentence": "كَلّا إِنَّهُم عَن رَبِّهِم يَومَئِذٍ لَمَحجوبونَ"
+},
+{
+"id": "70096",
+"phoneme_ref": "< i nn a l a d a y n aa < a n k aa l aa w a j a H ii m aa",
+"sentence": "إن لدينا أنكالا وجحيما"
+},
+{
+"id": "70106",
+"phoneme_ref": "^ u mm a t a w a ll a uu E a n h u w A q AA l uu m u E a ll a m m a j n uu n",
+"sentence": "ثُمَّ تَوَلَّوْا عَنْهُ وَقَالُوا مُعَلَّمٌ مَجْنُونٌ"
+},
+{
+"id": "70107",
+"phoneme_ref": "w aa * k u r < i s m aa E ii l a w a l y a s a E a w a * aa l k i f l i w a k u l m i n l < a x y aa r",
+"sentence": "واذكر إسماعيل واليسع وذا الكفل وكل من الأخيار"
+},
+{
+"id": "70114",
+"phoneme_ref": "< i nn a h a < u l aa < i y u H i bb uu n a l E aa j i l a t a w a y a * a r uu n a w a r aa < a h u m y a w m aa ^ A q II l aa",
+"sentence": "إن هؤلاء يحبون العاجلة ويذرون وراءهم يوما ثقيلا"
+},
+{
+"id": "70115",
+"phoneme_ref": "q AA l uu y aa m uu s aa < i mm aa < a n t u l q I y a w a < i mm aa < a n n a k uu n a < a ww a l a m a n < a l q AA",
+"sentence": "قالوا يا موسى إما أن تلقي وإما أن نكون أول من ألقى"
+},
+{
+"id": "70127",
+"phoneme_ref": "< i nn aa k u ll a $ a y < x A l A q n aa h u b I q A d a r",
+"sentence": "إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ"
+},
+{
+"id": "70142",
+"phoneme_ref": "q AA l a b a l < a l q UU f a < i * aa H i b aa l u h u m w a E I S II y u h u m y u x A yy a l u < i l a y h i m i n s i H r i h i m < a nn a h aa t a s E aa",
+"sentence": "قال بل ألقوا فإذا حبالهم وعصيهم يخيل إليه من سحرهم أنها تسعى"
+},
+{
+"id": "70347",
+"phoneme_ref": "w a E aa d aa w a ^ a m uu d a w a < A S H aa b a rr a ss i w A q U r uu n aa b a y n a * aa l i k a k a ^ ii r aa",
+"sentence": "وَعَادًا وَثَمُودَ وَأَصْحَابَ الرَّسِّ وَقُرُونًا بَيْنَ ذَلِكَ كَثِيرًا"
+},
+{
+"id": "70354",
+"phoneme_ref": "q A w aa r ii r a m i n f I DD A q A dd a r uu h aa t A q d ii r aa",
+"sentence": "قوارير من فضة قدروها تقديرا"
+},
+{
+"id": "70366",
+"phoneme_ref": "< a ll a * ii n a y u H $ a r uu n a E a l aa w u j uu h i h i m < i l aa j a h a nn a m a < u l aa < i k a $ a rr m a k aa n aa w a < A D A ll u s a b ii l aa",
+"sentence": "الَّذِينَ يُحْشَرُونَ عَلَى وُجُوهِهِمْ إِلَى جَهَنَّمَ أُولَئِكَ شَرٌّ مَكَانًا وَأَضَلُّ سَبِيلًا"
+},
+{
+"id": "70368",
+"phoneme_ref": "l aa y a s m a E uu n a f ii h aa l a g uu w a l aa t a < ^ ii m aa",
+"sentence": "لا يسمعون فيها لغوا ولا تأثيما"
+},
+{
+"id": "70370",
+"phoneme_ref": "f a < i n y A S b i r uu f aa nn aa r u m a ^ w aa l a h u m w a < i n y a s t a E t i b uu f a m aa h u m m i n l m u E t a b ii n",
+"sentence": "فَإِنْ يَصْبِرُوا فَالنَّارُ مَثْوًى لَهُمْ وَإِنْ يَسْتَعْتِبُوا فَمَا هُمْ مِنَ الْمُعْتَبِينَ"
+},
+{
+"id": "70372",
+"phoneme_ref": "^ u mm a < i nn a h u m l A S AA l uu l j a H ii m",
+"sentence": "ثم إنهم لصالو الجحيم"
+},
+{
+"id": "70381",
+"phoneme_ref": "w a k aa n uu y U S I rr uu n a E a l aa l H i n ^ i l E A Z II m",
+"sentence": "وَكَانُوا يُصِرُّونَ عَلَى الْحِنثِ الْعَظِيمِ"
+},
+{
+"id": "70626",
+"phoneme_ref": "s t a E ii n uu b i SS A b r i w a SS A l aa t i < i nn a ll a h a m a E a SS AA b i r ii n",
+"sentence": "استَعِينُواْ بِالصَّبرِ وَالصَّلاةِ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ"
+},
+{
+"id": "71018",
+"phoneme_ref": "< i * j aa < a r a bb a h u b I q A l b s a l ii m",
+"sentence": "إِذْ جَاءَ رَبَّهُ بِقَلْبٍ سَلِيمٍ"
+},
+{
+"id": "71033",
+"phoneme_ref": "f a < A q b a l a b a E D U h u m E a l aa b a E D y a t a s aa < a l uu n",
+"sentence": "فَأَقْبَلَ بَعْضُهُمْ عَلَى بَعْضٍ يَتَسَاءَلُونَ"
+},
+{
+"id": "71043",
+"phoneme_ref": "w a < i nn a y uu n u s a l a m i n a l m u r s a l ii n",
+"sentence": "وَإِنَّ يُونُسَ لَمِنَ الْمُرْسَلِينَ"
+},
+{
+"id": "71049",
+"phoneme_ref": "l a < aa k i l uu n a m i n $ a j a r m i n z A qq UU m",
+"sentence": "لآكلون من شجر من زقوم"
+},
+{
+"id": "71054",
+"phoneme_ref": "w a ll AA h u x A l A q A k u m w a m aa t a E m a l uu n",
+"sentence": "والله خلقكم وما تعملون"
+},
+{
+"id": "71058",
+"phoneme_ref": "y a w m a y a k uu n u nn aa s u k a l f a r aa $ i l m a b ^ uu ^",
+"sentence": "يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ"
+},
+{
+"id": "71061",
+"phoneme_ref": "w a ll a * ii n a h u m E a l aa S A l aa t i h i m y u H aa f I Z UU n",
+"sentence": "وَالَّذِينَ هُمْ عَلَى صَلَاتِهِمْ يُحَافِظُونَ"
+},
+{
+"id": "71068",
+"phoneme_ref": "f a < i * aa h u m b i ss aa h i r a",
+"sentence": "فَإِذَا هُمْ بِالسَّاهِرَةِ"
+},
+{
+"id": "71235",
+"phoneme_ref": "w a l a mm aa j aa < a < a m r u n aa n a jj a y n aa h uu d aa w a ll a * ii n a < aa m a n uu m a E a h u b i r a H m a m i nn aa w a n a jj a y n aa h u m m i n E a * aa b g A l ii Z",
+"sentence": "ولما جاء أمرنا نجينا هودا والذين آمنوا معه برحمة منا ونجيناهم من عذاب غليظ"
+},
+{
+"id": "71236",
+"phoneme_ref": "t a b aa r a k a ll a * ii j a E a l a f ii ss a m aa < i b u r uu j aa w a j a E a l a f ii h aa s i r aa j aa w A q A m a r aa m u n ii r aa",
+"sentence": "تَبَارَكَ الَّذِي جَعَلَ فِي السَّمَاءِ بُرُوجًا وَجَعَلَ فِيهَا سِرَاجًا وَقَمَرًا مُنِيرًا"
+},
+{
+"id": "71238",
+"phoneme_ref": "w a m a n y a E m a l s uu < aa < a w y A Z l i m n a f s a h u ^ u mm a y a s t a g f i r i ll a h a y a j i d i ll a h a g A f uu r aa r a H ii m aa",
+"sentence": "وَمَنْ يَعْمَلْ سُوءًا أَوْ يَظْلِمْ نَفْسَهُ ثُمَّ يَسْتَغْفِرِ اللَّهَ يَجِدِ اللَّهَ غَفُورًا رَحِيمًا"
+},
+{
+"id": "71248",
+"phoneme_ref": "< a l q I y aa f ii j a h a nn a m a k u ll a k a ff aa r E a n ii d",
+"sentence": "أَلْقِيَا فِي جَهَنَّمَ كُلَّ كَفَّارٍ عَنِيدٍ"
+},
+{
+"id": "71255",
+"phoneme_ref": "q A d x A l a t m i n q A b l i k u m s u n a n f a s ii r uu f ii l < a r D I f aa n Z U r uu k a y f a k aa n a E AA q I b a t u l m u k a ** i b ii n",
+"sentence": "قد خلت من قبلكم سنن فسيروا في الأرض فانظروا كيف كان عاقبة المكذبين"
+},
+{
+"id": "71257",
+"phoneme_ref": "< i nn a r a bb a k a h u w a y a f S I l u b a y n a h u m y a w m a l q I y aa m a t i f ii m aa k aa n uu f ii h i y a x t a l i f uu n",
+"sentence": "إِنَّ رَبَّكَ هُوَ يَفْصِلُ بَيْنَهُمْ يَوْمَ الْقِيَامَةِ فِيمَا كَانُوا فِيهِ يَخْتَلِفُونَ"
+},
+{
+"id": "71261",
+"phoneme_ref": "< i n y a d E uu n a m i n d uu n i h i < i ll aa < i n aa ^ aa w a < i n y a d E uu n a < i ll aa $ a y T AA n aa m a r ii d aa",
+"sentence": "إِنْ يَدْعُونَ مِنْ دُونِهِ إِلَّا إِنَاثًا وَإِنْ يَدْعُونَ إِلَّا شَيْطَانًا مَرِيدًا"
+},
+{
+"id": "71266",
+"phoneme_ref": "q AA l a t y aa < a yy u h aa l m a l a < u < i nn ii < u l q I y a < i l a yy a k i t aa b k a r ii m",
+"sentence": "قَالَتْ يَا أَيُّهَا الْمَلَأُ إِنِّي أُلْقِيَ إِلَيَّ كِتَابٌ كَرِيمٌ"
+},
+{
+"id": "71267",
+"phoneme_ref": "f aa ll a * ii n a < aa m a n uu w a E a m i l uu SS AA l i H aa t i l a h u m m a g f i r a w a k a r ii m",
+"sentence": "فالذين آمنوا وعملوا الصالحات لهم مغفرة ورزق كريم"
+},
+{
+"id": "71269",
+"phoneme_ref": "k u l uu w aa $ r a b uu h a n ii < aa b i m aa k u n t u m t a E m a l uu n",
+"sentence": "كُلُوا وَاشْرَبُوا هَنِيئًا بِمَا كُنْتُمْ تَعْمَلُونَ"
+},
+{
+"id": "71270",
+"phoneme_ref": "w a < a nn a h u t a E aa l aa j a dd u r a bb i n aa m aa tt a x A * a S AA H i b a w a l aa w a l a d aa",
+"sentence": "وَأَنَّهُ تَعَالَى جَدُّ رَبِّنَا مَا اتَّخَذَ صَاحِبَةً وَلَا وَلَدًا"
+},
+{
+"id": "71273",
+"phoneme_ref": "< a < u l q I y a ** i k r u E a l a y h i m i n b a y n i n aa b a l h u w a k a ** aa b < a $ i r",
+"sentence": "أألقي الذكر عليه من بيننا بل هو كذاب أشر"
+},
+{
+"id": "71274",
+"phoneme_ref": "f A q AA l a l a h u m r a s uu l u ll a h i n AA q A t A ll a h i w a s U q y aa h aa",
+"sentence": "فَقَالَ لَهُمْ رَسُولُ اللَّهِ نَاقَةَ اللَّهِ وَسُقْيَاهَا"
+},
+{
+"id": "71276",
+"phoneme_ref": "w a < a n < A q I m w a j h a k a l i dd ii n i H a n ii f aa w a l aa t a k uu n a nn a m i n a l m u $ r i k ii n",
+"sentence": "وأن أقم وجهك للدين حنيفا ولا تكونن من المشركين"
+},
+{
+"id": "71277",
+"phoneme_ref": "< i nn a h aa * aa k aa n a l a k u m j a z aa < w a k aa n a s a E y u k u m m a $ k uu r aa",
+"sentence": "إن هذا كان لكم جزاء وكان سعيكم مشكورا"
+},
+{
+"id": "71284",
+"phoneme_ref": "h aa * aa m aa t uu E a d uu n a l i k u ll i < a ww aa b H a f ii Z",
+"sentence": "هذا ما توعدون لكل أواب حفيظ"
+},
+{
+"id": "71286",
+"phoneme_ref": "w a < a mm aa ll a * ii n a k a f a r uu w a k a ** a b uu b i < aa y aa t i n aa w a l I q AA < i l < aa x I r a t i f a < uu l a < i k a f ii l E a * aa b i m u H D A r uu n",
+"sentence": "وَأَمَّا الَّذِينَ كَفَرُوا وَكَذَّبُوا بِآيَاتِنَا وَلِقَاءِ الْآخِرَةِ فَأُولَئِكَ فِي الْعَذَابِ مُحْضَرُونَ"
+},
+{
+"id": "71295",
+"phoneme_ref": "w A q A D A y n aa < i l aa b a n ii < i s r aa < ii l a f ii l k i t aa b i l a t u f s i d u nn a f ii l < a r D I m a rr a t a y n i w a l a t a E l u nn a E u l uu w aa k a b ii r aa",
+"sentence": "وَقَضَيْنَا إِلَى بَنِي إِسْرَائِيلَ فِي الْكِتَابِ لَتُفْسِدُنَّ فِي الْأَرْضِ مَرَّتَيْنِ وَلَتَعْلُنَّ عُلُوًّا كَبِيرًا"
+},
+{
+"id": "71299",
+"phoneme_ref": "y aa < a yy u h aa ll a * ii n a < aa m a n uu S b i r uu w A S AA b i r uu w a r aa b I T UU w aa tt A q UU ll a h a l a E a ll a k u m t u f l i H uu n",
+"sentence": "يا أيها الذين آمنوا اصبروا وصابروا ورابطوا واتقوا الله لعلكم تفلحون"
+},
+{
+"id": "71302",
+"phoneme_ref": "w a < a mm aa m a n b a x I l a w aa s t a g n aa",
+"sentence": "وَأَمّا مَن بَخِلَ وَاستَغنى"
+},
+{
+"id": "71304",
+"phoneme_ref": "< a w a l a m y a r a l < i n s aa n u < a nn aa x A l A q n aa h u m i n n U T f a f a < i * aa h u w a x A S II m m u b ii n",
+"sentence": "أَوَلَم يَرَ الإِنسانُ أَنّا خَلَقناهُ مِن نُطفَةٍ فَإِذا هُوَ خَصيمٌ مُبينٌ"
+},
+{
+"id": "71560",
+"phoneme_ref": "w a l A q A d E a l i m t u m u nn a $ < a t a l < uu l aa f a l a w l aa t a * a kk a r uu n",
+"sentence": "ولقد علمتم النشأة الأولى فلولا تذكرون"
+},
+{
+"id": "71564",
+"phoneme_ref": "w a * a k a r a s m a r a bb i h i f A S A ll aa",
+"sentence": "وذكر اسم ربه فصلى"
+},
+{
+"id": "71567",
+"phoneme_ref": "w a l aa t a b x A s uu",
+"sentence": "ولا تبخسوا الناس أشياءهم ولا تعثوا في الأرض مفسدين"
+},
+{
+"id": "71568",
+"phoneme_ref": "w a j a E a l a n ii m u b aa r a k aa < a y n a m aa k u n t u w a < a w S AA n ii b i SS A l aa t i w a zz a k aa t i m aa d u m t u H a yy aa",
+"sentence": "وَجَعَلَنِي مُبَارَكًا أَيْنَ مَا كُنْتُ وَأَوْصَانِي بِالصَّلَاةِ وَالزَّكَاةِ مَا دُمْتُ حَيًّا"
+},
+{
+"id": "71573",
+"phoneme_ref": "< a l a m t a r a < i l aa ll a * ii n a < uu t uu n A S II b aa m i n a l k i t aa b i y a $ t a r uu n a DD A l aa l a t a w a y u r ii d uu n a < a n t A D I ll uu ss a b ii l",
+"sentence": "ألم تر إلى الذين أوتوا نصيبا من الكتاب يشترون الضلالة ويريدون أن تضلوا السبيل"
+},
+{
+"id": "71574",
+"phoneme_ref": "< a < a n t u m < a n $ a < t u m $ a j a r a t a h aa < a m n a H n u l m u n $ i < uu n",
+"sentence": "أأنتم أنشأتم شجرتها أم نحن المنشئون"
+},
+{
+"id": "71575",
+"phoneme_ref": "w a l aa t a m a ss uu h aa b i s uu < f a y a < x U * a k u m E a * aa b u y a w m E A Z II m",
+"sentence": "ولا تمسوها بسوء فيأخذكم عذاب يوم عظيم"
+},
+{
+"id": "71576",
+"phoneme_ref": "w a < i * aa q U r i < a E a l a y h i m u l q U r < aa n u l aa y a s j u d uu n",
+"sentence": "وإذا قرئ عليهم القرآن لا يسجدون"
+},
+{
+"id": "71578",
+"phoneme_ref": "w a l A q A d < a r s a l n aa m uu s aa b i < aa y aa t i n aa < i l aa f i r E a w n a w a m a l a < i h i f A q AA l a < i nn ii r a s uu l u r a bb i l E aa l a m ii n",
+"sentence": "وَلَقَدْ أَرْسَلْنَا مُوسَى بِآيَاتِنَا إِلَى فِرْعَوْنَ وَمَلَئِهِ فَقَالَ إِنِّي رَسُولُ رَبِّ الْعَالَمِينَ"
+},
+{
+"id": "71585",
+"phoneme_ref": "S I r AA T A ll a * ii n a < a n E a m t a E a l a y h i m g A y r i l m a g D UU b i E a l a y h i m w a l aa DD AA ll ii n",
+"sentence": "صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين"
+},
+{
+"id": "71586",
+"phoneme_ref": "b a l j aa < a b i l H A qq I w A S A dd A q A l m u r s a l ii n",
+"sentence": "بل جاء بالحق وصدق المرسلين"
+},
+{
+"id": "71588",
+"phoneme_ref": "l A q AA l uu < i nn a m aa s u kk i r a t < a b S AA r u n aa b a l n a H n u q A w m m a s H uu r uu n",
+"sentence": "لَقَالُوا إِنَّمَا سُكِّرَتْ أَبْصَارُنَا بَلْ نَحْنُ قَوْمٌ مَسْحُورُونَ"
+},
+{
+"id": "71590",
+"phoneme_ref": "w a x A l A q n aa k u m < a z w aa j aa",
+"sentence": "وَخَلَقْنَاكُمْ أَزْوَاجًا"
+},
+{
+"id": "71614",
+"phoneme_ref": "q U l < i nn a r a bb ii y A q * i f u b i l H A qq I E a ll aa m u l g U y uu b",
+"sentence": "قُلْ إِنَّ رَبِّي يَقْذِفُ بِالْحَقِّ عَلَّامُ الْغُيُوبِ"
+},
+{
+"id": "71617",
+"phoneme_ref": "l aa b aa r i d w a l aa k a r ii m",
+"sentence": "لَا بَارِدٍ وَلَا كَرِيمٍ"
+},
+{
+"id": "71620",
+"phoneme_ref": "< i nn aa k a f a y n aa k a l m u s t a h z i < ii n",
+"sentence": "إنا كفيناك المستهزئين"
+},
+{
+"id": "71621",
+"phoneme_ref": "< i * aa l a < a * A q n aa k a D I E f a l H a y aa t i w A D I E f a l m a m aa t i ^ u mm a l aa t a j i d u l a k a E a l a y n aa n A S II r aa",
+"sentence": "إِذًا لَأَذَقْنَاكَ ضِعْفَ الْحَيَاةِ وَضِعْفَ الْمَمَاتِ ثُمَّ لَا تَجِدُ لَكَ عَلَيْنَا نَصِيرًا"
+},
+{
+"id": "71623",
+"phoneme_ref": "f a l a mm aa < aa s a f uu n aa n t A q A m n aa m i n h u m f a < a g r A q n aa h u m < a j m a E ii n",
+"sentence": "فَلَمَّا آسَفُونَا انْتَقَمْنَا مِنْهُمْ فَأَغْرَقْنَاهُمْ أَجْمَعِينَ"
+},
+{
+"id": "71676",
+"phoneme_ref": "< i * h u m E a l a y h aa q U E uu d",
+"sentence": "إذ هم عليها قعود"
+},
+{
+"id": "71682",
+"phoneme_ref": "k a m aa < a n z a l n aa E a l aa l m U q t a s i m ii n",
+"sentence": "كما أنزلنا على المقتسمين"
+},
+{
+"id": "71683",
+"phoneme_ref": "x A l A q A l < i n s aa n a m i n E a l A q",
+"sentence": "خلق الإنسان من علق"
+},
+{
+"id": "71702",
+"phoneme_ref": "b i s m i ll a h i rr a H m a n i rr a H ii m i w a $$ a m s i w A D U H aa h aa",
+"sentence": "بسم الله الرحمن الرحيم والشمس وضحاها"
+},
+{
+"id": "71703",
+"phoneme_ref": "f a < a mm aa ^ a m uu d u f a < u h l i k uu b i TT AA g I y a",
+"sentence": "فَأَمَّا ثَمُودُ فَأُهْلِكُوا بِالطَّاغِيَةِ"
+},
+{
+"id": "71705",
+"phoneme_ref": "q AA l a s a l aa m E a l a y k a s a < a s t a g f i r u l a k a r a bb ii < i nn a h u k aa n a b ii H a f ii y aa",
+"sentence": "قَالَ سَلَامٌ عَلَيْكَ سَأَسْتَغْفِرُ لَكَ رَبِّي إِنَّهُ كَانَ بِي حَفِيًّا"
+},
+{
+"id": "71708",
+"phoneme_ref": "k a ll aa  b a l l aa t u k r i m uu n a l y a t ii m",
+"sentence": "كَلَّا ۖ بَل لَّا تُكْرِمُونَ الْيَتِيمَ"
+},
+{
+"id": "71717",
+"phoneme_ref": "< i ll aa E i b aa d a ll a h i l m u x l A S II n",
+"sentence": "إلا عباد الله المخلصين"
+},
+{
+"id": "71721",
+"phoneme_ref": "^ u mm a y U q AA l u h aa * aa ll a * ii k u n t u m b i h i t u k a ** i b uu n",
+"sentence": "ثُمَّ يُقَالُ هَذَا الَّذِي كُنْتُمْ بِهِ تُكَذِّبُونَ"
+},
+{
+"id": "71727",
+"phoneme_ref": "y aa z a k a r ii y aa < i nn aa n u b a $$ i r u k a b i g U l aa m s m u h u y a H y aa l a m n a j E a l l a h u m i n q A b l u s a m ii y aa",
+"sentence": "يَا زَكَرِيَّا إِنَّا نُبَشِّرُكَ بِغُلَامٍ اسْمُهُ يَحْيَى لَمْ نَجْعَلْ لَهُ مِنْ قَبْلُ سَمِيًّا"
+},
+{
+"id": "71733",
+"phoneme_ref": "w A q AA l a ll a * ii < aa m a n a y aa q A w m i < i nn ii < a x AA f u E a l a y k u m m i ^ l a y a w m i l < a H z aa b",
+"sentence": "وقال الذي آمن يا قوم إني أخاف عليكم مثل يوم الأحزاب"
+},
+{
+"id": "71746",
+"phoneme_ref": "f aa l y a w m a ll a * ii n a < aa m a n uu m i n a l k u ff aa r i y A D H a k uu n",
+"sentence": "فاليوم الذين آمنوا من الكفار يضحكون"
+},
+{
+"id": "71747",
+"phoneme_ref": "< a l l h u x AA l I q U k u ll i $ a y < w a h u w a E a l aa k u ll i $ a y < w a k ii l",
+"sentence": "الله خالق كل شيء وهو على كل شيء وكيل"
+},
+{
+"id": "71751",
+"phoneme_ref": "< a m x U l I q UU m i n g A y r i $ a y < < a m h u m u l x AA l I q UU n",
+"sentence": "أَمْ خُلِقُوا مِنْ غَيْرِ شَيْءٍ أَمْ هُمُ الْخَالِقُونَ"
+},
+{
+"id": "71752",
+"phoneme_ref": "w a l A q A d j aa < a h u m m i n a l < a n b aa < i m aa f ii h i m u z d a j a r",
+"sentence": "وَلَقَدْ جَاءَهُم مِّنَ الأَنبَاء مَا فِيهِ مُزْدَجَرٌ"
+},
+{
+"id": "71755",
+"phoneme_ref": "t a l f a H u w u j uu h a h u m u nn aa r u w a h u m f ii h aa k a l i H uu n",
+"sentence": "تلفح وجوههم النار وهم فيها كالحون"
+},
+{
+"id": "71756",
+"phoneme_ref": "r A D UU b i < a n y a k uu n uu m a E a l x A w aa l i f i w A T U b i E a E a l aa q U l uu b i h i m f a h u m l aa y a f q A h uu n",
+"sentence": "رضوا بأن يكونوا مع الخوالف وطبع على قلوبهم فهم لا يفقهون"
+},
+{
+"id": "71760",
+"phoneme_ref": "q AA l a < i nn a k a l a n t a s t A T II E a m a E i y a S A b r aa",
+"sentence": "قال إنك لن تستطيع معي صبرا"
+},
+{
+"id": "71763",
+"phoneme_ref": "w a m a n f ii l < a r D I j a m ii E aa ^ u mm a y u n j ii h",
+"sentence": "وَمَنْ فِي الْأَرْضِ جَمِيعًا ثُمَّ يُنْجِيهِ"
+},
+{
+"id": "71764",
+"phoneme_ref": "q AA l a h aa * i h i n AA q A l a h aa $ i r b w a l a k u m $ i r b u y a w m m a E l uu m",
+"sentence": "قال هذه ناقة لها شرب ولكم شرب يوم معلوم"
+},
+{
+"id": "71766",
+"phoneme_ref": "m aa s a m i E n aa b i h aa * aa f ii l m i ll a t i l < aa x I r a t i < i n h aa * aa < i ll aa x t i l AA q",
+"sentence": "ما سمعنا بهذا في الملة الآخرة إن هذا إلا اختلاق"
+},
+{
+"id": "71880",
+"phoneme_ref": "< a tt a x A * n aa h u m s i x r ii y aa < a m z aa g A t E a n h u m u l < a b S AA r",
+"sentence": "أَتَّخَذْنَاهُمْ سِخْرِيًّا أَمْ زَاغَتْ عَنْهُمُ الْأَبْصَارُ"
+},
+{
+"id": "71887",
+"phoneme_ref": "f a < t uu b i < aa b aa < i n aa < i n k u n t u m S AA d I q II n",
+"sentence": "فأتوا بآبائنا إن كنتم صادقين"
+},
+{
+"id": "71894",
+"phoneme_ref": "y a w m a y a r a w n a l m a l aa < i k a t a l aa b u $ r aa y a w m a < i * l i l m u j r i m ii n a w a y A q UU l uu n a H i j r aa m a H j uu r aa",
+"sentence": "يَوْمَ يَرَوْنَ الْمَلَائِكَةَ لَا بُشْرَى يَوْمَئِذٍ لِلْمُجْرِمِينَ وَيَقُولُونَ حِجْرًا مَحْجُورًا"
+},
+{
+"id": "71900",
+"phoneme_ref": "j a h a nn a m u y A S I l uu n a h aa w a b i < s a l q A r aa r",
+"sentence": "جهنم يصلونها وبئس القرار"
+},
+{
+"id": "71902",
+"phoneme_ref": "k i ll a t aa l j a nn a t a y n i < aa t a t < u k u l a h aa w a l a m t A Z l i m m i n h u $ a y < aa w a f a jj a r n aa x I l aa l a h u m aa n a h r aa",
+"sentence": "كلتا الجنتين آتت أكلها ولم تظلم منه شيئا وفجرنا خلالهما نهرا"
+},
+{
+"id": "71910",
+"phoneme_ref": "w a < i * q U l n aa l i l m a l aa < i k a t i s j u d uu l i < aa d a m a f a s a j a d uu < i ll aa < i b l ii s a < a b aa w aa s t a k b a r a w a k aa n a m i n a l k aa f i r ii n",
+"sentence": "وإذ قلنا للملائكة اسجدوا لآدم فسجدوا إلا إبليس أبى واستكبر وكان من الكافرين"
+},
+{
+"id": "71912",
+"phoneme_ref": "w a < a mm aa ll a * ii n a f ii q U l uu b i h i m m a r A D f a z aa d a t h u m r i j s aa < i l aa r i j s i h i m w a m aa t uu w a h u m k aa f i r uu n",
+"sentence": "وَأَمَّا الَّذِينَ فِي قُلُوبِهِمْ مَرَضٌ فَزَادَتْهُمْ رِجْسًا إِلَى رِجْسِهِمْ وَمَاتُوا وَهُمْ كَافِرُونَ"
+},
+{
+"id": "71914",
+"phoneme_ref": "< i nn a E a l a y n aa j a m E a h u w A q U r < aa n a h",
+"sentence": "إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ"
+},
+{
+"id": "71917",
+"phoneme_ref": "f a h a l t a r aa l a h u m m i n b AA q I y a",
+"sentence": "فَهَلْ تَرَى لَهُم مِّن بَاقِيَةٍ"
+},
+{
+"id": "71926",
+"phoneme_ref": "< u b a ll i g U k u m r i s aa l aa t i r a bb ii w a < a n S A H u l a k u m w a < a E l a m u m i n a ll a h i m aa l aa t a E l a m uu n",
+"sentence": "أُبَلِّغُكُمْ رِسَالَاتِ رَبِّي وَأَنْصَحُ لَكُمْ وَأَعْلَمُ مِنَ اللَّهِ مَا لَا تَعْلَمُونَ"
+},
+{
+"id": "71935",
+"phoneme_ref": "q U l i d E uu ll a * ii n a z a E a m t u m m i n d uu n i h i f a l aa y a m l i k uu n a k a $ f a DD U rr i E a n k u m w a l aa t a H w ii l aa",
+"sentence": "قل ادعوا الذين زعمتم من دونه فلا يملكون كشف الضر عنكم ولا تحويلا"
+},
+{
+"id": "71937",
+"phoneme_ref": "< i ll aa t a * k i r a l i m a n y a x $ aa",
+"sentence": "إلا تذكرة لمن يخشى"
+},
+{
+"id": "71943",
+"phoneme_ref": "q AA l uu l a n n a b r a H a E a l a y h i E aa k i f ii n a H a tt aa y a r j i E a < i l a y n aa m uu s aa",
+"sentence": "قالوا لن نبرح عليه عاكفين حتى يرجع إلينا موسى"
+},
+{
+"id": "71945",
+"phoneme_ref": "w a m aa < a d r aa k a m aa h i y a h",
+"sentence": "وَمَا أَدْرَاكَ مَا هِيَهْ"
+},
+{
+"id": "71951",
+"phoneme_ref": "< A S H aa b u l j a nn a t i y a w m a < i * x A y r m u s t A q A rr aa w a < a H s a n u m A q II l aa",
+"sentence": "أصحاب الجنة يومئذ خير مستقرا وأحسن مقيلا"
+},
+{
+"id": "71954",
+"phoneme_ref": "w a l A q A d < aa t a y n aa b a n ii < i s r aa < ii l a l k i t aa b a w a l H u k m a w a nn u b uu w a t a w a r a z A q n aa h u m m i n a TT A yy i b aa t i w a f A DD A l n aa h u m E a l aa l E aa l a m ii n",
+"sentence": "ولقد آتينا بني إسرائيل الكتاب والحكم والنبوة ورزقناهم من الطيبات وفضلناهم على العالمين"
+},
+{
+"id": "71956",
+"phoneme_ref": "q U l m aa < a s < a l u k u m E a l a y h i m i n < a j r w a m aa < a n aa m i n a l m u t a k a ll i f ii n",
+"sentence": "قل ما أسألكم عليه من أجر وما أنا من المتكلفين"
+},
+{
+"id": "71959",
+"phoneme_ref": "< a y a H s a b u l < i n s aa n u < a n y u t r a k a s u d aa",
+"sentence": "أَيَحْسَبُ الإِنسَانُ أَن يُتْرَكَ سُدًى"
+},
+{
+"id": "71960",
+"phoneme_ref": "l A q A d j i < n aa k u m b i l H A qq I w a l aa k i nn a < a k ^ a r a k u m l i l H A qq I k aa r i h uu n",
+"sentence": "لَقَدْ جِئْنَاكُمْ بِالْحَقِّ وَلَكِنَّ أَكْثَرَكُمْ لِلْحَقِّ كَارِهُونَ"
+},
+{
+"id": "72049",
+"phoneme_ref": "k a ** a b a < A S H aa b u l < a y k a t i l m u r s a l ii n",
+"sentence": "كَذَّبَ أَصحابُ الأَيكَةِ المُرسَلينَ"
+},
+{
+"id": "72245",
+"phoneme_ref": "q AA l uu y aa n uu H u q A d j aa d a l t a n aa f a < a k ^ a r t a j i d aa l a n aa f a < t i n aa b i m aa t a E i d u n aa < i n k u n t a m i n a SS AA d I q II n",
+"sentence": "قَالُوا يَا نُوحُ قَدْ جَادَلْتَنَا فَأَكْثَرْتَ جِدَالَنَا فَأْتِنَا بِمَا تَعِدُنَا إِنْ كُنْتَ مِنَ الصَّادِقِينَ"
+},
+{
+"id": "72250",
+"phoneme_ref": "< a l ll a h u ll a * ii s a xx A r a l a k u m u l b a H r a l i t a j r i y a l f u l k u f ii h i b i < a m r i h i w a l i t a b t a g UU m i n f A D l i h i w a l a E a ll a k u m t a $ k u r uu n",
+"sentence": "اللَّهُ الَّذِي سَخَّرَ لَكُمُ الْبَحْرَ لِتَجْرِيَ الْفُلْكُ فِيهِ بِأَمْرِهِ وَلِتَبْتَغُوا مِنْ فَضْلِهِ وَلَعَلَّكُمْ تَشْكُرُونَ"
+},
+{
+"id": "72251",
+"phoneme_ref": "q AA l a t aa ll a h i < i n k i d t a l a t u r d ii n",
+"sentence": "قَالَ تَاللَّهِ إِنْ كِدْتَ لَتُرْدِينِ"
+},
+{
+"id": "72252",
+"phoneme_ref": "w a n aa d a y n aa h u m i n j aa n i b i TT UU r i l < a y m a n i w A q A rr a b n aa h u n a j ii y aa",
+"sentence": "وَنَادَيْنَاهُ مِنْ جَانِبِ الطُّورِ الْأَيْمَنِ وَقَرَّبْنَاهُ نَجِيًّا"
+},
+{
+"id": "72261",
+"phoneme_ref": "k i t aa b < a n z a l n aa h u < i l a y k a m u b aa r a k l i y a dd a bb a r uu < aa y aa t i h i w a l i y a t a * a kk a r a < uu l uu l < a l b aa b",
+"sentence": "كِتَابٌ أَنْزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ"
+},
+{
+"id": "72262",
+"phoneme_ref": "w a * a kk i r f a < i nn a ** i k r aa t a n f a E u l m u < m i n ii n",
+"sentence": "وذكر فإن الذكرى تنفع المؤمنين"
+},
+{
+"id": "72265",
+"phoneme_ref": "w a < i nn a k a l a t u l A qq AA l q U r < aa n a m i n l a d u n H a k ii m E a l ii m",
+"sentence": "وإنك لتلقى القرآن من لدن حكيم عليم"
+},
+{
+"id": "72270",
+"phoneme_ref": "w a l a w j a E a l n aa h u m a l a k aa l a j a E a l n aa h u r a j u l aa w a l a l a b a s n aa E a l a y h i m m aa y a l b i s uu n",
+"sentence": "ولو جعلناه ملكا لجعلناه رجلا وللبسنا عليهم ما يلبسون"
+},
+{
+"id": "72275",
+"phoneme_ref": "y A q UU l u < a < i nn a k a l a m i n a l m U S A dd I q II n",
+"sentence": "يقول أإنك لمن المصدقين"
+},
+{
+"id": "72278",
+"phoneme_ref": "l a < aa k i l uu n a m i n $ a j a r m i n z A qq UU m",
+"sentence": "لَآكِلُونَ مِنْ شَجَرٍ مِنْ زَقُّومٍ"
+},
+{
+"id": "72280",
+"phoneme_ref": "w a l < a b I q A w l i k aa h i n q A l ii l aa m aa t a * a kk a r uu n",
+"sentence": "وَلا بِقَوْلِ كَاهِنٍ قَلِيلا مَا تَذَكَّرُونَ"
+},
+{
+"id": "72282",
+"phoneme_ref": "q AA l uu s a n u r aa w i d u E a n h u < a b aa h u w a < i nn aa l a f aa E i l uu n",
+"sentence": "قالوا سنراود عنه أباه وإنا لفاعلون"
+},
+{
+"id": "72283",
+"phoneme_ref": "< i nn a k u m l a * aa < I q UU l E a * aa b i l < a l ii m",
+"sentence": "إِنَّكُمْ لَذَائِقُو الْعَذَابِ الْأَلِيمِ"
+},
+{
+"id": "72293",
+"phoneme_ref": "k a ll aa b a l t u k a ** i b uu n a b i dd ii n",
+"sentence": "كَلَّا بَلْ تُكَذِّبُونَ بِالدِّينِ"
+},
+{
+"id": "72294",
+"phoneme_ref": "f a $ aa r i b uu n a E a l a y h i m i n a l H a m ii m",
+"sentence": "فشاربون عليه من الحميم"
+},
+{
+"id": "72300",
+"phoneme_ref": "w a m aa * aa l i k a E a l aa ll a h i b i E a z ii z",
+"sentence": "وَمَا ذَلِكَ عَلَى اللَّهِ بِعَزِيزٍ"
+},
+{
+"id": "72301",
+"phoneme_ref": "< a m H a s i b a ll a * ii n a y a E m a l uu n a ss a yy i < aa t i < a n y a s b I q UU n aa s aa < a m aa y a H k u m uu n",
+"sentence": "أَمْ حَسِبَ الَّذِينَ يَعْمَلُونَ السَّيِّئَاتِ أَنْ يَسْبِقُونَا سَاءَ مَا يَحْكُمُونَ"
+},
+{
+"id": "72304",
+"phoneme_ref": "w A q AA l a l i f i t y aa n i h i j E a l uu b I D AA E a t a h u m f ii r i H aa l i h i m l a E a ll a h u m y a E r i f uu n a h aa < i * aa n q A l a b uu < i l aa < a h l i h i m l a E a ll a h u m y a r j i E uu n",
+"sentence": "وقال لفتيانه اجعلوا بضاعتهم في رحالهم لعلهم يعرفونها إذا انقلبوا إلى أهلهم لعلهم يرجعون"
+},
+{
+"id": "72306",
+"phoneme_ref": "< i nn a ll a * ii n a < aa m a n uu w a E a m i l uu SS AA l i H aa t i l a h u m j a nn aa t t a j r ii m i n t a H t i h aa l < a n h aa r u * aa l i k a l f a w z u l k a b ii r",
+"sentence": "إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ لَهُمْ جَنَّاتٌ تَجْرِي مِنْ تَحْتِهَا الْأَنْهَارُ ذَلِكَ الْفَوْزُ الْكَبِيرُ"
+},
+{
+"id": "72310",
+"phoneme_ref": "f a < a w j a s a f ii n a f s i h i x II f a m uu s aa",
+"sentence": "فأوجس في نفسه خيفة موسى"
+},
+{
+"id": "72312",
+"phoneme_ref": "f a < a w j a s a m i n h u m x II f a q AA l uu l aa t a x A f w a b a $$ r uu h u b i g U l aa m E a l ii m",
+"sentence": "فَأَوْجَسَ مِنْهُمْ خِيفَةً قَالُوا لَا تَخَفْ وَبَشَّرُوهُ بِغُلَامٍ عَلِيمٍ"
+},
+{
+"id": "72317",
+"phoneme_ref": "w a w a h a b n aa l a h u < a h l a h u w a m i ^ l a h u m m a E a h u m r a H m a m i nn aa w a * i k r aa l i < uu l ii l < a l b aa b",
+"sentence": "وَوَهَبْنَا لَهُ أَهْلَهُ وَمِثْلَهُمْ مَعَهُمْ رَحْمَةً مِنَّا وَذِكْرَى لِأُولِي الْأَلْبَابِ"
+},
+{
+"id": "72321",
+"phoneme_ref": "y a E l a m uu n a Z AA h i r aa m i n a l H a y aa t i dd u n y aa w a h u m E a n i l < aa x I r a t i h u m g AA f i l uu n",
+"sentence": "يَعْلَمُونَ ظَاهِرًا مِنَ الْحَيَاةِ الدُّنْيَا وَهُمْ عَنِ الْآخِرَةِ هُمْ غَافِلُونَ"
+},
+{
+"id": "72322",
+"phoneme_ref": "k a l m u h l i y a g l ii f ii l b U T UU n",
+"sentence": "كالمهل يغلي في البطون"
+},
+{
+"id": "72325",
+"phoneme_ref": "w a m aa < A S AA b a k u m m i n m U S II b a f a b i m aa k a s a b a t < a y d ii k u m w a y a E f uu E a n k a ^ ii r",
+"sentence": "وَمَا أَصَابَكُمْ مِنْ مُصِيبَةٍ فَبِمَا كَسَبَتْ أَيْدِيكُمْ وَيَعْفُو عَنْ كَثِيرٍ"
+},
+{
+"id": "72488",
+"phoneme_ref": "w a l A q A d < aa t a y n aa k a s a b E aa m i n a l m a ^ aa n ii w a l q U r < aa n a l E A Z II m",
+"sentence": "ولقد آتيناك سبعا من المثاني والقرآن العظيم"
+},
+{
+"id": "72491",
+"phoneme_ref": "m aa < a n t a b i n i E m a t i r a bb i k a b i m a j n uu n",
+"sentence": "مَا أَنْتَ بِنِعْمَةِ رَبِّكَ بِمَجْنُونٍ"
+},
+{
+"id": "72498",
+"phoneme_ref": "r a bb u ss a m aa w aa t i w a l < a r D I w a m aa b a y n a h u m aa w a r a bb u l m a $ aa r I q",
+"sentence": "رَبُّ السَّمَاوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا وَرَبُّ الْمَشَارِقِ"
+},
+{
+"id": "72502",
+"phoneme_ref": "f a m aa z aa l a t t i l k a d a E w aa h u m H a tt aa j a E a l n aa h u m H A S II d aa x AA m i d ii n",
+"sentence": "فما زالت تلك دعواهم حتى جعلناهم حصيدا خامدين"
+},
+{
+"id": "72505",
+"phoneme_ref": "f a l aa t a d E u m a E a ll a h i < i l a h aa < aa x A r a f a t a k uu n a m i n a l m u E a ** a b ii n",
+"sentence": "فَلَا تَدْعُ مَعَ اللَّهِ إِلَهًا آخَرَ فَتَكُونَ مِنَ الْمُعَذَّبِينَ"
+},
+{
+"id": "72507",
+"phoneme_ref": "< i nn a $ a rr a dd a w aa bb i E i n d a ll a h i SS U mm u l b u k m u ll a * ii n a l aa y a E q I l uu n",
+"sentence": "إِنَّ شَرَّ الدَّوَابِّ عِنْدَ اللَّهِ الصُّمُّ الْبُكْمُ الَّذِينَ لَا يَعْقِلُونَ"
+},
+{
+"id": "72509",
+"phoneme_ref": "l aa y u < m i n uu n a b i h i H a tt aa y a r a w u l E a * aa b a l < a l ii m",
+"sentence": "لَا يُؤْمِنُونَ بِهِ حَتَّى يَرَوُا الْعَذَابَ الْأَلِيمَ"
+},
+{
+"id": "72514",
+"phoneme_ref": "E a f aa ll a h u E a n k a l i m a < a * i n t a l a h u m H a tt aa y a t a b a yy a n a l a k a ll a * ii n a S A d A q UU w a t a E l a m a l k aa * i b ii n",
+"sentence": "عفا الله عنك لم أذنت لهم حتى يتبين لك الذين صدقوا وتعلم الكاذبين"
+},
+{
+"id": "72518",
+"phoneme_ref": "f a < i nn a m aa y a ss a r n aa h u b i l i s aa n i k a l a E a ll a h u m y a t a * a kk a r uu n",
+"sentence": "فإنما يسرناه بلسانك لعلهم يتذكرون"
+},
+{
+"id": "72519",
+"phoneme_ref": "q U l < i nn a m aa y uu H aa < i l a yy a < a nn a m aa < i l a h u k u m < i l a h w aa H i d f a h a l < a n t u m m u s l i m uu n",
+"sentence": "قل إنما يوحى إلي أنما إلهكم إله واحد فهل أنتم مسلمون"
+},
+{
+"id": "72532",
+"phoneme_ref": "* aa l i k a j a z aa < u < a E d aa < i ll a h i nn aa r u l a h u m f ii h aa d aa r u l x U l d i j a z aa < b i m aa k aa n uu b i < aa y aa t i n aa y a j H a d uu n",
+"sentence": "ذَلِكَ جَزَاءُ أَعْدَاءِ اللَّهِ النَّارُ لَهُمْ فِيهَا دَارُ الْخُلْدِ جَزَاءً بِمَا كَانُوا بِآيَاتِنَا يَجْحَدُونَ"
+},
+{
+"id": "72535",
+"phoneme_ref": "w a s u yy i r a t i l j i b aa l u f a k aa n a t s a r aa b aa",
+"sentence": "وَسُيِّرَتِ الْجِبَالُ فَكَانَتْ سَرَابًا"
+},
+{
+"id": "72537",
+"phoneme_ref": "< a w a l a m y a r a uu < i l aa l < a r D I k a m < a n b a t n aa f ii h aa m i n k u ll i w a k a r ii m",
+"sentence": "أَوَلَمْ يَرَوْا إِلَى الْأَرْضِ كَمْ أَنْبَتْنَا فِيهَا مِنْ كُلِّ زَوْجٍ كَرِيمٍ"
+},
+{
+"id": "72543",
+"phoneme_ref": "w a < a nn a h u x A l A q A zz a w j a y n i ** a k a r a w a l < u n ^ aa",
+"sentence": "وَأَنَّهُ خَلَقَ الزَّوْجَيْنِ الذَّكَرَ وَالأُنثَى"
+},
+{
+"id": "72547",
+"phoneme_ref": "f a l aa y A S U dd a nn a k a E a n h aa m a n l aa y u < m i n u b i h aa w aa tt a b a E a h a w aa h u f a t a r d aa",
+"sentence": "فَلَا يَصُدَّنَّكَ عَنْهَا مَنْ لَا يُؤْمِنُ بِهَا وَاتَّبَعَ هَوَاهُ فَتَرْدَى"
+},
+{
+"id": "72551",
+"phoneme_ref": "H a tt aa < i * aa r a < a uu m aa y uu E a d uu n a f a s a y a E l a m uu n a m a n < A D E a f u n AA S I r aa w a < A q A ll u E a d a d aa",
+"sentence": "حتى إذا رأوا ما يوعدون فسيعلمون من أضعف ناصرا وأقل عددا"
+},
+{
+"id": "72555",
+"phoneme_ref": "w a l A q A d S A rr a f n aa h u b a y n a h u m l i y a ** a kk a r uu f a < a b aa < a k ^ a r u nn aa s i < i ll aa k u f uu r aa",
+"sentence": "وَلَقَدْ صَرَّفْنَاهُ بَيْنَهُمْ لِيَذَّكَّرُوا فَأَبَى أَكْثَرُ النَّاسِ إِلَّا كُفُورًا"
+},
+{
+"id": "72558",
+"phoneme_ref": "b i s m i ll a h i rr a H m a n i rr a H ii m i y aa < a yy u h aa l m u dd a ^ r",
+"sentence": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ يَا أَيُّهَا الْمُدَّثِّرُ"
+},
+{
+"id": "72559",
+"phoneme_ref": "< i nn a h aa * aa l a h u w a l b a l aa < u l m u b ii n",
+"sentence": "إن هذا لهو البلاء المبين"
+},
+{
+"id": "72562",
+"phoneme_ref": "< i nn a m aa w a l ii y u k u m u ll a h u w a r a s uu l u h u w a ll a * ii n a < aa m a n uu ll a * ii n a y U q II m uu n a SS A l aa t a w a y u < t uu n a zz a k aa t a w a h u m r aa k i E uu n",
+"sentence": "إِنَّمَا وَلِيُّكُمُ اللَّهُ وَرَسُولُهُ وَالَّذِينَ آمَنُوا الَّذِينَ يُقِيمُونَ الصَّلَاةَ وَيُؤْتُونَ الزَّكَاةَ وَهُمْ رَاكِعُونَ"
+},
+{
+"id": "72565",
+"phoneme_ref": "q AA l a h u m < uu l aa < i E a l aa < a ^ a r ii w a E a j i l t u < i l a y k a r a bb i l i t a r D AA",
+"sentence": "قَالَ هُمْ أُولَاءِ عَلَى أَثَرِي وَعَجِلْتُ إِلَيْكَ رَبِّ لِتَرْضَى"
+},
+{
+"id": "72571",
+"phoneme_ref": "t a b aa r a k a ll a * ii j a E a l a f ii ss a m aa < i b u r uu j aa w a j a E a l a f ii h aa s i r aa j aa w A q A m a r aa m u n ii r aa",
+"sentence": "تبارك الذي جعل في السماء بروجا وجعل فيها سراجا وقمرا منيرا"
+},
+{
+"id": "72572",
+"phoneme_ref": "< a m l a m y u n a bb a < b i m aa f ii S U H u f i m uu s aa",
+"sentence": "أم لم ينبأ بما في صحف موسى"
+},
+{
+"id": "72573",
+"phoneme_ref": "f a < i nn a l i ll a * ii n a Z A l a m uu * a n uu b aa m i ^ l a * a n uu b i < A S H aa b i h i m f a l aa y a s t a E j i l uu n",
+"sentence": "فَإِنَّ لِلَّذِينَ ظَلَمُوا ذَنُوبًا مِثْلَ ذَنُوبِ أَصْحَابِهِمْ فَلَا يَسْتَعْجِلُونِ"
+},
+{
+"id": "72577",
+"phoneme_ref": "< a ll a * ii n a k aa n a t < a E y u n u h u m f ii g I T AA < E a n * i k r ii w a k aa n uu l aa y a s t A T II E uu n a s a m E aa",
+"sentence": "الَّذِينَ كَانَتْ أَعْيُنُهُمْ فِي غِطَاءٍ عَنْ ذِكْرِي وَكَانُوا لَا يَسْتَطِيعُونَ سَمْعًا"
+},
+{
+"id": "72627",
+"phoneme_ref": "b i s m i ll a h i rr a H m a n i rr a H ii m i rr a t i l k a < aa y aa t u l k i t aa b i l m u b ii n",
+"sentence": "بسم الله الرحمن الرحيم الر تلك آيات الكتاب المبين"
+},
+{
+"id": "72631",
+"phoneme_ref": "< i nn aa m u n z i l uu n a E a l aa < a h l i h aa * i h i l q A r y a t i r i j z aa m i n a ss a m aa < i b i m aa k aa n uu y a f s U q UU n",
+"sentence": "إِنَّا مُنْزِلُونَ عَلَى أَهْلِ هَذِهِ الْقَرْيَةِ رِجْزًا مِنَ السَّمَاءِ بِمَا كَانُوا يَفْسُقُونَ"
+},
+{
+"id": "72633",
+"phoneme_ref": "l A q A d j i < t u m $ a y < aa < i dd aa",
+"sentence": "لَقَدْ جِئْتُمْ شَيْئًا إِدًّا"
+},
+{
+"id": "72634",
+"phoneme_ref": "* aa l i k a b i < a nn a h u m u tt a b a E uu m aa < a s x A T A ll a h a w a k a r i h uu r I D w aa n a h u f a < a H b A T A < a E m aa l a h u m",
+"sentence": "ذَلِكَ بِأَنَّهُمُ اتَّبَعُوا مَا أَسْخَطَ اللَّهَ وَكَرِهُوا رِضْوَانَهُ فَأَحْبَطَ أَعْمَالَهُمْ"
+},
+{
+"id": "72638",
+"phoneme_ref": "f ii S U H u f m u k rr a m a",
+"sentence": "في صحف مكرمة"
+},
+{
+"id": "72646",
+"phoneme_ref": "b i s m i ll a h i rr a H m a n i rr a H ii m",
+"sentence": "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ."
+},
+{
+"id": "72648",
+"phoneme_ref": "* aa l i k a l i y a E l a m a < a nn ii l a m < a x U n h u b i l g A y b i w a < a nn a ll a h a l aa y a h d ii k a y d a l x AA < i n ii n",
+"sentence": "ذلك ليعلم أني لم أخنه بالغيب وأن الله لا يهدي كيد الخائنين"
+},
+{
+"id": "72652",
+"phoneme_ref": "q AA l a x s a < uu f ii h aa w a l aa t u k a ll i m uu n",
+"sentence": "قال اخسئوا فيها ولا تكلمون"
+},
+{
+"id": "72653",
+"phoneme_ref": "< a k u ff aa r u k u m x A y r m i n < uu l a < i k u m < a m l a k u m b a r aa < a f ii zz u b u r",
+"sentence": "أَكُفَّارُكُمْ خَيْرٌ مِنْ أُولَئِكُمْ أَمْ لَكُمْ بَرَاءَةٌ فِي الزُّبُرِ"
+},
+{
+"id": "72664",
+"phoneme_ref": "w a < i * aa l a < aa t a y n aa h u m m i n l a d u nn aa < a j r aa E A Z II m aa",
+"sentence": "وإذا لآتيناهم من لدنا أجرا عظيما"
+},
+{
+"id": "72669",
+"phoneme_ref": "w a < u z l i f a t i l j a nn a t u l i l m u tt A q II n a g A y r a b a E ii d",
+"sentence": "وأزلفت الجنة للمتقين غير بعيد"
+},
+{
+"id": "72670",
+"phoneme_ref": "f a l y a n Z U r i l < i n s aa n u < i l aa T A E aa m i h",
+"sentence": "فَلْيَنظُرِ الإِنسَانُ إِلَى طَعَامِهِ"
+},
+{
+"id": "72672",
+"phoneme_ref": "< a ll a * ii l a h u m u l k u ss a m aa w aa t i w a l < a r D I w a ll AA h u E a l aa k u ll i $ a y < $ a h ii d",
+"sentence": "الَّذِي لَهُ مُلْكُ السَّمَاوَاتِ وَالْأَرْضِ وَاللَّهُ عَلَى كُلِّ شَيْءٍ شَهِيدٌ"
+},
+{
+"id": "72677",
+"phoneme_ref": "w a l a w t A q A ww a l a E a l a y n aa b a E D A l < A q AA w ii l",
+"sentence": "وَلَوْ تَقَوَّلَ عَلَيْنَا بَعْضَ الأَقَاوِيلِ"
+},
+{
+"id": "72685",
+"phoneme_ref": "w A q U l r a bb i z i d n ii E i l m aa",
+"sentence": " وقل ربِّ زدني علمًا ."
+},
+{
+"id": "72694",
+"phoneme_ref": "t u d a mm i r u k u ll a $ a y < b i < a m r i r a bb i h aa f a < A S b a H uu l aa y u r aa < i l aa m a s aa k i n u h u m k a * aa l i k a n a j z ii l q A w m a l m u j r i m ii n",
+"sentence": "تدمر كل شيء بأمر ربها فأصبحوا لا يرى إلا مساكنهم كذلك نجزي القوم المجرمين"
+},
+{
+"id": "72701",
+"phoneme_ref": "< a f a l aa y a t a d a bb a r uu n a l q U r < aa n a < a m E a l aa q U l uu b < A q f aa l u h aa",
+"sentence": "أفلا يتدبرون القرآن أم على قلوب أقفالها"
+},
+{
+"id": "72707",
+"phoneme_ref": "w A q A d i m n aa < i l aa m aa E a m i l uu m i n E a m a l f a j a E a l n aa h u h a b aa < m a n ^ uu r aa",
+"sentence": "وَقَدِمْنَا إِلَى مَا عَمِلُوا مِنْ عَمَلٍ فَجَعَلْنَاهُ هَبَاءً مَنْثُورًا"
+},
+{
+"id": "72708",
+"phoneme_ref": "w aa * k u r i s m a r a bb i k a b u k r a w a < A S II l aa",
+"sentence": "وَاذْكُرِ اسْمَ رَبِّكَ بُكْرَةً وَأَصِيلًا"
+},
+{
+"id": "72709",
+"phoneme_ref": "w u j uu h y a w m a < i * n AA D I r a",
+"sentence": "وُجُوهٌ يَوْمَئِذٍ نَّاضِرَةٌ"
+},
+{
+"id": "72710",
+"phoneme_ref": "w a j a E a l n aa f ii h aa r a w aa s i y a $ aa m i x AA t w a < a s q A y n aa k u m m aa < f u r aa t aa",
+"sentence": "وَجَعَلْنَا فِيهَا رَوَاسِيَ شَامِخَاتٍ وَأَسْقَيْنَاكُمْ مَاءً فُرَاتًا"
+},
+{
+"id": "72711",
+"phoneme_ref": "< a ll a * ii j a E a l a m a E a ll a h i < i l a h aa < aa x A r a f a < a l q I y aa h u f ii l E a * aa b i $$ a d ii d",
+"sentence": "الذي جعل مع الله إلها آخر فألقياه في العذاب الشديد"
+},
+{
+"id": "72713",
+"phoneme_ref": "h u w a ll a * ii y U S A ww i r u k u m f ii l < a r H aa m i k a y f a y a $ aa < u l aa < i l a h a < i ll aa h u w a l E a z ii z u l H a k ii m",
+"sentence": "هو الذي يصوركم في الأرحام كيف يشاء لا إله إلا هو العزيز الحكيم"
+},
+{
+"id": "72714",
+"phoneme_ref": "w a j a E a l n aa b n a m a r y a m a w a < u mm a h u < aa y a w a < aa w a y n aa h u m aa < i l aa r a b w a * aa t i q A r aa r w a m a E ii n",
+"sentence": "وَجَعَلْنَا ابْنَ مَرْيَمَ وَأُمَّهُ آيَةً وَآوَيْنَاهُمَا إِلَى رَبْوَةٍ ذَاتِ قَرَارٍ وَمَعِينٍ"
+},
+{
+"id": "72719",
+"phoneme_ref": "< a l < a x I ll aa < u y a w m a < i * b a E D U h u m l i b a E D E a d uu w < i ll aa l m u tt A q II n",
+"sentence": "الأَخِلّاءُ يَومَئِذٍ بَعضُهُم لِبَعضٍ عَدُوٌّ إِلَّا المُتَّقينَ"
+},
+{
+"id": "72726",
+"phoneme_ref": "< a n k aa n a * aa m aa l w a b a n ii n",
+"sentence": "أَن كانَ ذا مالٍ وَبَنينَ"
+},
+{
+"id": "72728",
+"phoneme_ref": "w a < i * aa m a rr uu b i h i m y a t a g AA m a z uu n",
+"sentence": "وَإِذا مَرّوا بِهِم يَتَغامَزونَ"
+},
+{
+"id": "72732",
+"phoneme_ref": "< i * aa r u jj a t i l < a r D U r a jj aa",
+"sentence": "إِذا رُجَّتِ الأَرضُ رَجًّا"
+},
+{
+"id": "72733",
+"phoneme_ref": "f a < a g w a y n aa k u m < i nn aa k u nn aa g AA w ii n",
+"sentence": "فَأَغوَيناكُم إِنّا كُنّا غاوينَ"
+},
+{
+"id": "72737",
+"phoneme_ref": "H a tt aa < i * aa r a < a uu m aa y uu E a d uu n a f a s a y a E l a m uu n a m a n < A D E a f u n AA S I r aa w a < A q A ll u E a d a d aa",
+"sentence": "حَتّى إِذا رَأَوا ما يوعَدونَ فَسَيَعلَمونَ مَن أَضعَفُ ناصِرًا وَأَقَلُّ عَدَدًا"
+},
+{
+"id": "72748",
+"phoneme_ref": "f a * a r h u m H a tt aa y u l AA q UU y a w m a h u m u ll a * ii f ii h i y U S E A q UU n",
+"sentence": "فَذَرهُم حَتّى يُلاقوا يَومَهُمُ الَّذي فيهِ يُصعَقونَ"
+},
+{
+"id": "72749",
+"phoneme_ref": "h u w a ll a * ii < a r s a l a r a s uu l a h u b i l h u d aa w a d ii n i l H A qq I l i y U Z h i r a h u E a l aa dd ii n i k u ll i h i w a k a f aa b i ll a h i $ a h ii d aa",
+"sentence": "هُوَ الَّذي أَرسَلَ رَسولَهُ بِالهُدى وَدينِ الحَقِّ لِيُظهِرَهُ عَلَى الدّينِ كُلِّهِ وَكَفى بِاللَّهِ شَهيدًا"
+},
+{
+"id": "72752",
+"phoneme_ref": "w a t a k uu n u l j i b aa l u k a l E i h n i l m a n f uu $",
+"sentence": "وَتَكونُ الجِبالُ كَالعِهنِ المَنفوشِ"
+},
+{
+"id": "72756",
+"phoneme_ref": "< a m t a < m u r u h u m < a H l aa m u h u m b i h aa * aa < a m h u m q A w m T AA g UU n",
+"sentence": "أَم تَأمُرُهُم أَحلامُهُم بِهذا أَم هُم قَومٌ طاغونَ"
+},
+{
+"id": "72757",
+"phoneme_ref": "y a E l a m u x AA < i n a t a l < a E y u n i w a m aa t u x f ii SS U d uu r",
+"sentence": "يَعلَمُ خائِنَةَ الأَعيُنِ وَما تُخفِي الصُّدورُ"
+},
+{
+"id": "72766",
+"phoneme_ref": "q U l y a t a w a ff aa k u m m a l a k u l m a w t i ll a * ii w u kk i l a b i k u m ^ u mm a < i l aa r a bb i k u m t u r j a E uu n",
+"sentence": "قُل يَتَوَفّاكُم مَلَكُ المَوتِ الَّذي وُكِّلَ بِكُم ثُمَّ إِلى رَبِّكُم تُرجَعونَ"
+},
+{
+"id": "72768",
+"phoneme_ref": "f ii q U l uu b i h i m m a r A D f a z aa d a h u m u ll a h u m a r A D AA  w a l a h u m E a * aa b < a l ii m b i m aa k aa n uu y a k * i b uu n",
+"sentence": "فِي قُلُوبِهِمْ مَرَضٌ فَزَادَهُمُ اللَّهُ مَرَضًا ۖ وَلَهُمْ عَذَابٌ أَلِيمٌ بِمَا كَانُوا يَكْذِبُونَ"
+},
+{
+"id": "72773",
+"phoneme_ref": "b i s m i ll a h i rr a H m a n i rr a H ii m i q U l < a E uu * u b i r a bb i nn aa s",
+"sentence": "بِسمِ اللَّهِ الرَّحمنِ الرَّحيمِ قُل أَعوذُ بِرَبِّ النّاسِ"
+},
+{
+"id": "72776",
+"phoneme_ref": "q U l < i nn ii < u m i r t u < a n < a E b u d a ll a h a m u x l I S AA l a h u dd ii n",
+"sentence": "قُل إِنّي أُمِرتُ أَن أَعبُدَ اللَّهَ مُخلِصًا لَهُ الدّينَ"
+},
+{
+"id": "72779",
+"phoneme_ref": "< a n < a r s i l m a E a n aa b a n ii < i s r aa < ii l",
+"sentence": "أَن أَرسِل مَعَنا بَني إِسرائيلَ"
+},
+{
+"id": "72783",
+"phoneme_ref": "w a f ii < a m w aa l i h i m H A qq l i ss aa < i l i w a l m a H r uu m",
+"sentence": "وَفي أَموالِهِم حَقٌّ لِلسّائِلِ وَالمَحرومِ"
+},
+{
+"id": "72788",
+"phoneme_ref": "y a w m a y a r a w n a l m a l aa < i k a t a l aa b u $ r aa y a w m a < i * l i l m u j r i m ii n a w a y A q UU l uu n a H i j r aa m a H j uu r aa",
+"sentence": "يَومَ يَرَونَ المَلائِكَةَ لا بُشرى يَومَئِذٍ لِلمُجرِمينَ وَيَقولونَ حِجرًا مَحجورًا"
+},
+{
+"id": "72797",
+"phoneme_ref": "w a w u j uu h y a w m a < i * b aa s i r a",
+"sentence": "وَوُجوهٌ يَومَئِذٍ باسِرَةٌ"
+},
+{
+"id": "72798",
+"phoneme_ref": "w A q AA l uu < a < aa l i h a t u n aa x A y r < a m h u w a m aa D A r a b uu h u l a k a < i l aa a j a d a l aa b a l h u m q A w m x A S I m uu n",
+"sentence": "وَقالوا أَآلِهَتُنا خَيرٌ أَم هُوَ ما ضَرَبوهُ لَكَ إِلّا جَدَلًا بَل هُم قَومٌ خَصِمونَ"
+},
+{
+"id": "72802",
+"phoneme_ref": "f a m aa l a h u m i n w a w a l aa n AA S I r",
+"sentence": "فَما لَهُ مِن قُوَّةٍ وَلا ناصِرٍ"
+},
+{
+"id": "72803",
+"phoneme_ref": "< a < a n t u m < a n z a l t u m uu h u m i n a l m u z n i < a m n a H n u l m u n z i l uu n",
+"sentence": "أَأَنتُم أَنزَلتُموهُ مِنَ المُزنِ أَم نَحنُ المُنزِلونَ"
+},
+{
+"id": "72805",
+"phoneme_ref": "w aa j E a l n ii m i n w a j a nn a t i nn a E ii m",
+"sentence": "وَاجعَلني مِن وَرَثَةِ جَنَّةِ النَّعيمِ"
+},
+{
+"id": "72811",
+"phoneme_ref": "k a ** a b a t q A b l a h u m q A w m u n uu H w a < A S H aa b u rr a ss i w a ^ a m uu d",
+"sentence": "كَذَّبَت قَبلَهُم قَومُ نوحٍ وَأَصحابُ الرَّسِّ وَثَمودُ"
+},
+{
+"id": "72888",
+"phoneme_ref": "< a w a E a j i b t u m < a n j aa < a k u m * i k r m i n r a bb i k u m E a l aa r a j u l m i n k u m l i y u n * i r a k u m w a l i t a tt A q UU w a l a E a ll a k u m t u r H a m uu n",
+"sentence": "أَوَعَجِبْتُمْ أَنْ جَاءَكُمْ ذِكْرٌ مِنْ رَبِّكُمْ عَلَى رَجُلٍ مِنْكُمْ لِيُنْذِرَكُمْ وَلِتَتَّقُوا وَلَعَلَّكُمْ تُرْحَمُونَ"
+},
+{
+"id": "72889",
+"phoneme_ref": "w a m i n a ll a y l i f aa s j u d l a h u w a s a bb i H h u l a y l aa T A w ii l aa",
+"sentence": "وَمِنَ اللَّيْلِ فَاسْجُدْ لَهُ وَسَبِّحْهُ لَيْلًا طَوِيلًا"
+},
+{
+"id": "72890",
+"phoneme_ref": "b a l E a j i b uu < a n j aa < a h u m m u n * i r m i n h u m f A q AA l a l k aa f i r uu n a h aa * aa $ a y < E a j ii b",
+"sentence": "بَلْ عَجِبُوا أَنْ جَاءَهُمْ مُنْذِرٌ مِنْهُمْ فَقَالَ الْكَافِرُونَ هَذَا شَيْءٌ عَجِيبٌ"
+},
+{
+"id": "72893",
+"phoneme_ref": "E u t u ll b a E d a * aa l i k a z a n ii m",
+"sentence": "عُتُلٍّ بَعْدَ ذَلِكَ زَنِيمٍ"
+},
+{
+"id": "72895",
+"phoneme_ref": "< i nn a l < a b r aa r a l a f ii n a E ii m",
+"sentence": "إن الأبرار لفي نعيم"
+},
+{
+"id": "72896",
+"phoneme_ref": "< i nn a $ a rr a dd a w aa bb i E i n d a ll a h i ll a * ii n a k a f a r uu f a h u m l aa y u < m i n uu n",
+"sentence": "إن شر الدواب عند الله الذين كفروا فهم لا يؤمنون"
+},
+{
+"id": "72899",
+"phoneme_ref": "w a l A q A d < a x A * n aa < aa l a f i r E a w n a b i ss i n ii n a w a n A q S m i n a ^^ a m a r aa t i l a E a ll a h u m y a ** a kk a r uu n",
+"sentence": "وَلَقَدْ أَخَذْنَا آلَ فِرْعَوْنَ بِالسِّنِينَ وَنَقْصٍ مِنَ الثَّمَرَاتِ لَعَلَّهُمْ يَذَّكَّرُونَ"
+},
+{
+"id": "72902",
+"phoneme_ref": "q AA l uu H a rr I q UU h u w aa n S U r uu < aa l i h a t a k u m < i n k u n t u m f aa E i l ii n",
+"sentence": "قَالُوا حَرِّقُوهُ وَانْصُرُوا آلِهَتَكُمْ إِنْ كُنْتُمْ فَاعِلِينَ"
+},
+{
+"id": "72903",
+"phoneme_ref": "x U l I q A m i n m aa < d aa f I q",
+"sentence": "خُلِقَ مِنْ مَاءٍ دَافِقٍ"
+},
+{
+"id": "72907",
+"phoneme_ref": "w a < i nn ii E u * t u b i r a bb ii w a r a bb i k u m < a n t a r j u m uu n",
+"sentence": "وإني عذت بربي وربكم أن ترجمون"
+},
+{
+"id": "72908",
+"phoneme_ref": "< i nn aa z a yy a nn aa ss a m aa < a dd u n y aa b i z ii n a l k a w aa k i b",
+"sentence": "إِنَّا زَيَّنَّا السَّمَاءَ الدُّنْيَا بِزِينَةٍ الْكَوَاكِبِ"
+},
+{
+"id": "72913",
+"phoneme_ref": "w a y a w m a n a H $ u r u h u m j a m ii E aa ^ u mm a n A q UU l u l i ll a * ii n a < a $ r a k uu < a y n a $ u r a k aa < u k u m u ll a * ii n a k u n t u m t a z E u m uu n",
+"sentence": "وَيَوْمَ نَحْشُرُهُمْ جَمِيعًا ثُمَّ نَقُولُ لِلَّذِينَ أَشْرَكُوا أَيْنَ شُرَكَاؤُكُمُ الَّذِينَ كُنْتُمْ تَزْعُمُونَ"
+},
+{
+"id": "72915",
+"phoneme_ref": "f AA S d a E b i m aa t u < m a r u w a < a E r I D E a n i l m u $ r i k ii n",
+"sentence": "فاصدع بما تؤمر وأعرض عن المشركين"
+},
+{
+"id": "72918",
+"phoneme_ref": "w a < a nn a h u h u w a < A D H a k a w a < a b k aa",
+"sentence": "وَأَنَّهُ هُوَ أَضْحَكَ وَأَبْكَى"
+},
+{
+"id": "72924",
+"phoneme_ref": "< a m < a n aa x A y r m i n h aa * aa ll a * ii h u w a m a h ii n w a l aa y a k aa d u y u b ii n",
+"sentence": "أَمْ أَنَا خَيْرٌ مِنْ هَذَا الَّذِي هُوَ مَهِينٌ وَلَا يَكَادُ يُبِينُ"
+},
+{
+"id": "72926",
+"phoneme_ref": "m a n x A $ i y a rr a H m a n a b i l g A y b i w a j aa < a b I q A l b m u n ii b",
+"sentence": "مَنْ خَشِيَ الرَّحْمَنَ بِالْغَيْبِ وَجَاءَ بِقَلْبٍ مُنِيبٍ"
+},
+{
+"id": "72932",
+"phoneme_ref": "l i y a E l a m a < a n q A d < a b l a g UU r i s aa l aa t i r a bb i h i m w a < a H AA T A b i m aa l a d a y h i m w a < a H S AA k u ll a $ a y < E a d a d aa",
+"sentence": "ليعلم أن قد أبلغوا رسالات ربهم وأحاط بما لديهم وأحصى كل شيء عددا"
+},
+{
+"id": "72933",
+"phoneme_ref": "w a < A q II m uu l w a z n a b i l q I s T I w a l aa t u x s i r uu l m ii z aa n",
+"sentence": "وَأَقِيمُوا الْوَزْنَ بِالْقِسْطِ وَلا تُخْسِرُوا الْمِيزَانَ"
+},
+{
+"id": "72936",
+"phoneme_ref": "q A d s a < a l a h aa q A w m m i n q A b l i k u m ^ u mm a < A S b a H uu b i h aa k aa f i r ii n",
+"sentence": "قد سألها قوم من قبلكم ثم أصبحوا بها كافرين"
+},
+{
+"id": "72940",
+"phoneme_ref": "f ii b u y uu t < a * i n a ll a h u < a n t u r f a E a w a y u * k a r a f ii h aa s m u h u y u s a bb i H u l a h u f ii h aa b i l g U d uu w i w a l < AA S AA l",
+"sentence": "فِي بُيُوتٍ أَذِنَ اللَّهُ أَنْ تُرْفَعَ وَيُذْكَرَ فِيهَا اسْمُهُ يُسَبِّحُ لَهُ فِيهَا بِالْغُدُوِّ وَالْآصَالِ"
+},
+{
+"id": "72943",
+"phoneme_ref": "l aa t a r k U D UU w aa r j i E uu < i l aa m aa < u t r i f t u m f ii h i w a m a s aa k i n i k u m l a E a ll a k u m t u s < a l uu n",
+"sentence": "لَا تَرْكُضُوا وَارْجِعُوا إِلَى مَا أُتْرِفْتُمْ فِيهِ وَمَسَاكِنِكُمْ لَعَلَّكُمْ تُسْأَلُونَ"
+},
+{
+"id": "72946",
+"phoneme_ref": "f a < a l h a m a h aa f u j uu r a h aa w a t A q w aa h aa",
+"sentence": "فألهمها فجورها وتقواها"
+},
+{
+"id": "72948",
+"phoneme_ref": "f a E A S AA f i r E a w n u rr a s uu l a f a < a x A * n aa h u < a x * aa w a b ii l aa",
+"sentence": "فعصى فرعون الرسول فأخذناه أخذا وبيلا"
+},
+{
+"id": "72950",
+"phoneme_ref": "y u l q UU n a ss a m E a w a < a k ^ a r u h u m k aa * i b uu n",
+"sentence": "يلقون السمع وأكثرهم كاذبون"
+},
+{
+"id": "72959",
+"phoneme_ref": "f a < a mm aa < i n k aa n a m i n a l m U q A rr a b ii n",
+"sentence": "فَأَمَّا إِن كَانَ مِنَ الْمُقَرَّبِينَ"
+},
+{
+"id": "72960",
+"phoneme_ref": "f a < i mm aa t a ^ q A f a nn a h u m f ii l H a r b i f a $ a rr i d b i h i m m a n x A l f a h u m l a E a ll a h u m y a ** a kk a r uu n",
+"sentence": "فإما تثقفنهم في الحرب فشرد بهم من خلفهم لعلهم يذكرون"
+},
+{
+"id": "72970",
+"phoneme_ref": "< i nn a h aa * i h i t a * k i r a f a m a n $ aa < a tt a x A * a < i l aa r a bb i h i s a b ii l aa",
+"sentence": "إِنَّ هَذِهِ تَذْكِرَةٌ فَمَنْ شَاءَ اتَّخَذَ إِلَى رَبِّهِ سَبِيلًا"
+},
+{
+"id": "72971",
+"phoneme_ref": "w a l < aa x I r a t u x A y r w a < a b q AA AA",
+"sentence": "وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ"
+},
+{
+"id": "72973",
+"phoneme_ref": "w a ll a * ii y u m ii t u n ii ^ u mm a y u H y ii n",
+"sentence": "وَالَّذِي يُمِيتُنِي ثُمَّ يُحْيِينِ"
+},
+{
+"id": "72974",
+"phoneme_ref": "w aa tt A q UU f i t n a l < a t U S II b a nn a ll a * ii n a Z A l a m uu m i n k u m x AA SS A w aa E l a m uu < a nn a ll h a $ a d ii d u l E I q AA b",
+"sentence": "وَاتَّقُوا فِتْنَةً لَا تُصِيبَنَّ الَّذِينَ ظَلَمُوا مِنْكُمْ خَاصَّةً وَاعْلَمُوا أَنَّ اللَّهَ شَدِيدُ الْعِقَابِ"
+},
+{
+"id": "72975",
+"phoneme_ref": "q AA l a r a bb u n aa ll a * ii < a E T AA k u ll a $ a y < x A l q A h u ^ u mm a h a d aa",
+"sentence": "قال ربنا الذي أعطى كل شيء خلقه ثم هدى"
+},
+{
+"id": "73109",
+"phoneme_ref": "w a $ a d a d n aa m u l k a h u w a < aa t a y n aa h u l H i k m a t a w a f A S l a l x I T AA b",
+"sentence": "وَشَدَدْنَا مُلْكَهُ وَآتَيْنَاهُ الْحِكْمَةَ وَفَصْلَ الْخِطَابِ"
+},
+{
+"id": "73116",
+"phoneme_ref": "w a m a n y a b t a g I g A y r a l < i s l aa m i d ii n aa f a l a n y U q b a l a m i n h u w a h u w a f ii l < aa x I r a t i m i n a l x AA s i r ii n",
+"sentence": "ومن يبتغ غير الإسلام دينا فلن يقبل منه وهو في الآخرة من الخاسرين"
+},
+{
+"id": "73118",
+"phoneme_ref": "^ u mm a y A T m a E u < a n < a z ii d",
+"sentence": "ثُمَّ يَطْمَعُ أَنْ أَزِيدَ"
+},
+{
+"id": "73120",
+"phoneme_ref": "w a l A q A d < aa t a y n aa m uu s aa l h u d aa w a < a w r a ^ n aa b a n ii < i s r aa < ii l a l k i t aa b",
+"sentence": "وَلَقَدْ آتَيْنَا مُوسَى الْهُدَى وَأَوْرَثْنَا بَنِي إِسْرَائِيلَ الْكِتَابَ"
+},
+{
+"id": "73124",
+"phoneme_ref": "f a k u l uu m i mm aa * u k i r a s m u ll a h i E a l a y h i < i n k u n t u m b i < aa y aa t i h i m u < m i n ii n",
+"sentence": "فَكُلُوا مِمَّا ذُكِرَ اسْمُ اللَّهِ عَلَيْهِ إِنْ كُنْتُمْ بِآيَاتِهِ مُؤْمِنِينَ"
+},
+{
+"id": "73128",
+"phoneme_ref": "< i nn a ll a * ii n a y u n aa d uu n a k a m i n w a r aa < i l H u j u r aa t i < a k ^ a r u h u m l aa y a E q I l uu n",
+"sentence": "إنَّ الَّذِينَ يُنَادُونَك مِنْ وَرَاءِ الْحُجُرَاتِ أَكْثَرُهُمْ لَا يَعْقِلُونَ"
+},
+{
+"id": "73135",
+"phoneme_ref": "q AA l a r a bb i l i m a H a $ a r t a n ii < a E m aa w A q A d k u n t u b A S II r aa",
+"sentence": "قال رب لم حشرتني أعمى وقد كنت بصيرا"
+},
+{
+"id": "73140",
+"phoneme_ref": "w a < i * aa b A T A $ t u m b A T A $ t u m j a bb aa r ii n",
+"sentence": "وَإِذَا بَطَشْتُمْ بَطَشْتُمْ جَبَّارِينَ"
+},
+{
+"id": "73142",
+"phoneme_ref": "< a l ll a h u ll a * ii j a E a l a l a k u m u l < a n E aa m a l i t a r k a b uu m i n h aa w a m i n h aa t a < k u l uu n",
+"sentence": "الله الذي جعل لكم الأنعام لتركبوا منها ومنها تأكلون"
+},
+{
+"id": "73143",
+"phoneme_ref": "w a f i r E a w n a * ii l < a w t aa d",
+"sentence": "وفرعون ذي الأوتاد"
+},
+{
+"id": "73146",
+"phoneme_ref": "< i nn a m aa < a m w aa l u k u m w a < a w l aa d u k u m f i t n a w a ll AA h u E i n d a h u < a j r E A Z II m",
+"sentence": "إنما أموالكم وأولادكم فتنة والله عنده أجر عظيم"
+},
+{
+"id": "73147",
+"phoneme_ref": "n a H n u j a E a l n aa h aa t a * k i r a w a m a t aa E aa l i l m U q w ii n",
+"sentence": "نَحْنُ جَعَلْنَاهَا تَذْكِرَةً وَمَتَاعًا لِّلْمُقْوِينَ"
+},
+{
+"id": "73152",
+"phoneme_ref": "w a m a n x A ff a t m a w aa z ii n u h u f a < uu l a < i k a ll a * ii n a x A s i r uu < a n f u s a h u m b i m aa k aa n uu b i < aa y aa t i n aa y A Z l i m uu n",
+"sentence": "وَمَنْ خَفَّتْ مَوَازِينُهُ فَأُولَئِكَ الَّذِينَ خَسِرُوا أَنْفُسَهُمْ بِمَا كَانُوا بِآيَاتِنَا يَظْلِمُونَ"
+},
+{
+"id": "73153",
+"phoneme_ref": "f a k a ** a b uu h u m aa f a k aa n uu m i n a l m u h l a k ii n",
+"sentence": "فَكَذَّبُوهُمَا فَكَانُوا مِنَ الْمُهْلَكِينَ"
+},
+{
+"id": "73155",
+"phoneme_ref": "s u b H aa n a ll a h i E a mm aa y A S I f uu n",
+"sentence": "سبحان الله عما يصفون"
+},
+{
+"id": "73159",
+"phoneme_ref": "q U l y aa < a yy u h aa nn aa s u < i nn a m aa < a n aa l a k u m n a * ii r m u b ii n",
+"sentence": "قُلْ يَا أَيُّهَا النَّاسُ إِنَّمَا أَنَا لَكُمْ نَذِيرٌ مُبِينٌ"
+},
+{
+"id": "73161",
+"phoneme_ref": "w a m aa k aa n a j a w aa b u q A w m i h i < i ll aa < a n q AA l uu < a x r i j uu h u m m i n q A r y a t i k u m < i nn a h u m < u n aa s y a t A T A hh a r uu n",
+"sentence": "وَمَا كَانَ جَوَابَ قَوْمِهِ إِلَّا أَنْ قَالُوا أَخْرِجُوهُمْ مِنْ قَرْيَتِكُمْ إِنَّهُمْ أُنَاسٌ يَتَطَهَّرُونَ"
+},
+{
+"id": "73162",
+"phoneme_ref": "w A q AA l uu < i n h aa * aa < i ll aa s i H r m u b ii n",
+"sentence": "وَقَالُوا إِنْ هَذَا إِلَّا سِحْرٌ مُبِينٌ"
+},
+{
+"id": "73166",
+"phoneme_ref": "l A q A d w u E i d n aa n a H n u w a < aa b aa < u n aa h aa * aa m i n q A b l u < i n h aa * aa < i ll aa < a s AA T II r u l < a ww a l ii n",
+"sentence": "لقد وعدنا نحن وآباؤنا هذا من قبل إن هذا إلا أساطير الأولين"
+},
+{
+"id": "73169",
+"phoneme_ref": "w a l aa t a m a ss uu h aa b i s uu < f a y a < x U * a k u m E a * aa b u y a w m E A Z II m",
+"sentence": "وَلَا تَمَسُّوهَا بِسُوءٍ فَيَأْخُذَكُمْ عَذَابُ يَوْمٍ عَظِيمٍ"
+},
+{
+"id": "73171",
+"phoneme_ref": "< i nn a h u m a n y a < t i r a bb a h u m u j r i m aa f a < i nn a l a h u j a h a nn a m a l aa y a m uu t u f ii h aa w a l aa y a H y aa",
+"sentence": "إِنَّهُ مَنْ يَأْتِ رَبَّهُ مُجْرِمًا فَإِنَّ لَهُ جَهَنَّمَ لَا يَمُوتُ فِيهَا وَلَا يَحْيَى"
+},
+{
+"id": "73173",
+"phoneme_ref": "q AA l a y aa q A w m i l a y s a b ii s a f aa h a w a l a k i nn ii r a s uu l m i n r a bb i l E aa l a m ii n",
+"sentence": "قال يا قوم ليس بي سفاهة ولكني رسول من رب العالمين"
+},
+{
+"id": "73174",
+"phoneme_ref": "w A q AA l uu y aa < a yy u h aa ll a * ii n u zz i l a E a l a y h i ** i k r u < i nn a k a l a m a j n uu n",
+"sentence": "وَقَالُوا يَا أَيُّهَا الَّذِي نُزِّلَ عَلَيْهِ الذِّكْرُ إِنَّكَ لَمَجْنُونٌ"
+},
+{
+"id": "73175",
+"phoneme_ref": "f a < u l q I y a ss a H a r a t u s u jj a d aa q AA l uu < aa m a nn aa b i r a bb i h aa r uu n a w a m uu s aa",
+"sentence": "فألقي السحرة سجدا قالوا آمنا برب هارون وموسى"
+},
+{
+"id": "73177",
+"phoneme_ref": "f a < i nn a h u m l a < aa k i l uu n a m i n h aa f a m aa l i < uu n a m i n h aa l b U T UU n",
+"sentence": "فَإِنَّهُمْ لَآكِلُونَ مِنْهَا فَمَالِئُونَ مِنْهَا الْبُطُونَ"
+},
+{
+"id": "73185",
+"phoneme_ref": "m i n a ll a h i * ii l m a E aa r i j",
+"sentence": "من الله ذي المعارج"
+},
+{
+"id": "73186",
+"phoneme_ref": "l i k u ll i m r i < m i n h u m y a w m a < i * $ a < n y u g n ii h",
+"sentence": "لِكُلِّ امْرِئٍ مِنْهُمْ يَوْمَئِذٍ شَأْنٌ يُغْنِيهِ"
+},
+{
+"id": "73188",
+"phoneme_ref": "w a < i nn a h u m E i n d a n aa l a m i n a l m U S T A f a y n a l < a x y aa r",
+"sentence": "وَإِنَّهُمْ عِنْدَنَا لَمِنَ الْمُصْطَفَيْنَ الْأَخْيَارِ"
+},
+{
+"id": "73195",
+"phoneme_ref": "m i n n U T f a x A l A q A h u f A q A dd a r a h",
+"sentence": "مِنْ نُطْفَةٍ خَلَقَهُ فَقَدَّرَهُ"
+},
+{
+"id": "73202",
+"phoneme_ref": "w a < a mm aa b i n i E m a t i r a bb i k a f a H a dd i ^",
+"sentence": "وأما بنعمة ربك فحدث"
+},
+{
+"id": "73207",
+"phoneme_ref": "r a bb a n aa < aa t i h i m D I E f a y n i m i n a l E a * aa b i w a l E a n h u m l a E n aa k a b ii r aa",
+"sentence": "ربنا آتهم ضعفين من العذاب والعنهم لعنا كبيرا"
+},
+{
+"id": "73208",
+"phoneme_ref": "f a l a mm aa k a $ a f n aa E a n h u m u l E a * aa b a < i * aa h u m y a n k u ^ uu n",
+"sentence": "فلما كشفنا عنهم العذاب إذا هم ينكثون"
+},
+{
+"id": "73210",
+"phoneme_ref": "f a < a mm aa m a n t aa b a w a < aa m a n a w a E a m i l a S AA l i H aa f a E a s aa < a n y a k uu n a m i n a l m u f l i H ii n",
+"sentence": "فأما من تاب وآمن وعمل صالحا فعسى أن يكون من المفلحين"
+},
+{
+"id": "73223",
+"phoneme_ref": "< a ll a * ii n a < aa m a n uu w a l a m y a l b i s uu < ii m aa n a h u m b I Z U l m < u l aa < i k a l a h u m u l < a m n u w a h u m m u h t a d uu n",
+"sentence": "الَّذِينَ آمَنُوا وَلَمْ يَلْبِسُوا إِيمَانَهُمْ بِظُلْمٍ أُولَئِكَ لَهُمُ الْأَمْنُ وَهُمْ مُهْتَدُونَ"
+},
+{
+"id": "73226",
+"phoneme_ref": "^ u mm a q U t i l a k a y f a q A dd a r",
+"sentence": "ثم قتل كيف قدر"
+},
+{
+"id": "73233",
+"phoneme_ref": "q AA l aa r a bb a n aa < i nn a n aa n a x AA f u < a n y a f r U T A E a l a y n aa < a w < a n y A T g AA",
+"sentence": "قَالَا رَبَّنَا إِنَّنَا نَخَافُ أَنْ يَفْرُطَ عَلَيْنَا أَوْ أَنْ يَطْغَى"
+},
+{
+"id": "73236",
+"phoneme_ref": "w a ss a m aa < a b a n a y n aa h aa b i < a y d w a < i nn aa l a m uu s i E uu n",
+"sentence": "والسماء بنيناها بأيد وإنا لموسعون"
+},
+{
+"id": "73238",
+"phoneme_ref": "w a y A q UU l u l < i n s aa n u < a < i * aa m aa m i tt u l a s a w f a < u x r a j u H a yy aa",
+"sentence": "ويقول الإنسان أإذا ما مت لسوف أخرج حيا"
+},
+{
+"id": "73239",
+"phoneme_ref": "w a j a E a l n aa m i n b a y n i < a y d ii h i m s a dd aa w a m i n x A l f i h i m s a dd aa f a < a g $ a y n aa h u m f a h u m l aa y u b S I r uu n",
+"sentence": "وَجَعَلْنَا مِنْ بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَاهُمْ فَهُمْ لَا يُبْصِرُونَ"
+},
+{
+"id": "73243",
+"phoneme_ref": "< a f a H a s i b t u m < a nn a m aa x A l A q n aa k u m E a b a ^ aa w a < a nn a k u m < i l a y n aa l aa t u r j a E uu n",
+"sentence": "أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَاكُمْ عَبَثًا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُونَ"
+},
+{
+"id": "73245",
+"phoneme_ref": "w a l a m y a k u n l a h u m m i n $ u r a k aa < i h i m $ u f a E aa < u w a k aa n uu b i $ u r a k aa < i h i m k aa f i r ii n",
+"sentence": "وَلَمْ يَكُنْ لَهُمْ مِنْ شُرَكَائِهِمْ شُفَعَاءُ وَكَانُوا بِشُرَكَائِهِمْ كَافِرِينَ"
+},
+{
+"id": "73252",
+"phoneme_ref": "< a < a n t u m < a n $ a < t u m $ a j a r a t a h aa < a m n a H n u l m u n $ i < uu n",
+"sentence": "أَأَنْتُمْ أَنْشَأْتُمْ شَجَرَتَهَا أَمْ نَحْنُ الْمُنْشِئُونَ"
+},
+{
+"id": "73255",
+"phoneme_ref": "< i nn a l m u tt A q II n a f ii m A q AA m < a m ii n",
+"sentence": "إِنَّ الْمُتَّقِينَ فِي مَقَامٍ أَمِينٍ"
+},
+{
+"id": "73261",
+"phoneme_ref": "w a < i nn aa l a n a E l a m u < a nn a m i n k u m m u k a ** i b ii n",
+"sentence": "وَإِنَّا لَنَعْلَمُ أَنَّ مِنكُم مُّكَذِّبِينَ"
+},
+{
+"id": "73262",
+"phoneme_ref": "< i nn a ll a * ii n a < aa m a n uu w a E a m i l uu SS AA l i H aa t i l a h u m j a nn aa t u nn a E ii m",
+"sentence": "إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ لَهُمْ جَنَّاتُ النَّعِيمِ"
+},
+{
+"id": "73263",
+"phoneme_ref": "< a l a m t a k u n < aa y aa t ii t u t l aa E a l a y k u m f a k u n t u m b i h aa t u k a ** i b uu n",
+"sentence": "أَلَمْ تَكُنْ آيَاتِي تُتْلَى عَلَيْكُمْ فَكُنْتُمْ بِهَا تُكَذِّبُونَ"
+},
+{
+"id": "73266",
+"phoneme_ref": "f a l a w l aa < i * j aa < a h u m b a < s u n aa t A D A rr a E uu w a l aa k i n q A s a t q U l uu b u h u m w a z a yy a n a l a h u m u $$ a y T AA n u m aa k aa n uu y a E m a l uu n",
+"sentence": "فلولا إذ جاءهم بأسنا تضرعوا ولكن قست قلوبهم وزين لهم الشيطان ما كانوا يعملون"
+},
+{
+"id": "73271",
+"phoneme_ref": "w a < A S H aa b u l m a $ < a m a t i m aa < A S H aa b u l m a $ < a m a",
+"sentence": "وأصحاب المشأمة ما أصحاب المشأمة"
+},
+{
+"id": "73284",
+"phoneme_ref": "f A T AA f a E a l a y h aa T AA < i f m i n r a bb i k a w a h u m n aa < i m uu n",
+"sentence": "فطاف عليها طائف من ربك وهم نائمون"
+},
+{
+"id": "73286",
+"phoneme_ref": "f a h u w a f ii E ii $ a r AA D I y a",
+"sentence": "فهو في عيشة راضية"
+},
+{
+"id": "73287",
+"phoneme_ref": "w a l a < a j r u l < aa x I r a t i x A y r l i ll a * ii n a < aa m a n uu w a k aa n uu y a tt A q UU n",
+"sentence": "وَلَأَجْرُ الْآخِرَةِ خَيْرٌ لِلَّذِينَ آمَنُوا وَكَانُوا يَتَّقُونَ"
+},
+{
+"id": "73288",
+"phoneme_ref": "q U l < i nn a ll a * ii n a y a f t a r uu n a E a l aa ll a h i l k a * i b a l aa y u f l i H uu n",
+"sentence": "قل إن الذين يفترون على الله الكذب لا يفلحون"
+},
+{
+"id": "73297",
+"phoneme_ref": "w A q AA l uu l aa t a * a r u nn a < aa l i h a t a k u m w a l aa t a * a r u nn a w a dd aa w a l aa s u w aa E aa w a l aa y a g UU ^ a w a y a E uu q A w a n a s r aa",
+"sentence": "وقالوا لا تذرن آلهتكم ولا تذرن ودا ولا سواعا ولا يغوث ويعوق ونسرا"
+},
+{
+"id": "73303",
+"phoneme_ref": "q U l < i nn ii < u m i r t u < a n < a E b u d a ll a h a m u x l I S AA l a h u dd ii n",
+"sentence": "قُلْ إِنِّي أُمِرْتُ أَنْ أَعْبُدَ اللَّهَ مُخْلِصًا لَهُ الدِّينَ"
+},
+{
+"id": "73394",
+"phoneme_ref": "* i k r aa w a m aa k u nn aa Z AA l i m ii n",
+"sentence": "ذِكْرَى وَمَا كُنَّا ظَالِمِينَ"
+},
+{
+"id": "73395",
+"phoneme_ref": "w A q AA l uu tt a x A * a rr a H m a n u w a l a d aa",
+"sentence": "وَقَالُوا اتَّخَذَ الرَّحْمَنُ وَلَدًا"
+},
+{
+"id": "73397",
+"phoneme_ref": "q AA l uu < a < i * aa m i t n aa w a k u nn aa t u r aa b aa w a E I Z AA m aa < a < i nn aa l a m a b E uu ^ uu n",
+"sentence": "قالوا أإذا متنا وكنا ترابا وعظاما أإنا لمبعوثون"
+},
+{
+"id": "73407",
+"phoneme_ref": "< a l ll a h u ll a * ii j a E a l a l a k u m u l < a n E aa m a l i t a r k a b uu m i n h aa w a m i n h aa t a < k u l uu n",
+"sentence": "اللَّهُ الَّذِي جَعَلَ لَكُمُ الْأَنْعَامَ لِتَرْكَبُوا مِنْهَا وَمِنْهَا تَأْكُلُونَ"
+},
+{
+"id": "73408",
+"phoneme_ref": "< i * E u r I D A E a l a y h i b i l E a $ ii y i SS AA f i n aa t u l j i y aa d",
+"sentence": "إذ عرض عليه بالعشي الصافنات الجياد"
+},
+{
+"id": "73415",
+"phoneme_ref": "h aa * aa n a * ii r m i n a nn u * u r i l < uu l aa",
+"sentence": "هَذَا نَذِيرٌ مِنَ النُّذُرِ الْأُولَى"
+},
+{
+"id": "73417",
+"phoneme_ref": "w a l A q A d < a x A * n aa < aa l a f i r E a w n a b i ss i n ii n a w a n A q S m i n a ^^ a m a r aa t i l a E a ll a h u m y a ** a kk a r uu n",
+"sentence": "ولقد أخذنا آل فرعون بالسنين ونقص من الثمرات لعلهم يذكرون"
+},
+{
+"id": "73421",
+"phoneme_ref": "l a h u m m aa y a $ aa < uu n a f ii h aa w a l a d a y n aa m a z ii d",
+"sentence": "لهم ما يشاءون فيها ولدينا مزيد"
+},
+{
+"id": "73427",
+"phoneme_ref": "l a m y a l i d w a l a m y uu l a d",
+"sentence": "لم يلد ولم يولد"
+},
+{
+"id": "73428",
+"phoneme_ref": "< a < a n t u m t a z r a E uu n a h u < a m n a H n u zz aa r i E uu n",
+"sentence": "أَأَنْتُمْ تَزْرَعُونَهُ أَمْ نَحْنُ الزَّارِعُونَ"
+},
+{
+"id": "73429",
+"phoneme_ref": "f A D A r a b n aa E a l aa < aa * aa n i h i m f ii l k a h f i s i n ii n a E a d a d aa",
+"sentence": "فَضَرَبْنَا عَلَى آذَانِهِمْ فِي الْكَهْفِ سِنِينَ عَدَدًا"
+},
+{
+"id": "73433",
+"phoneme_ref": "h aa * aa b A S AA < i r u l i nn aa s i w a h u d aa w a r a H m a l I q A w m y uu q I n uu n",
+"sentence": "هذا بصائر للناس وهدى ورحمة لقوم يوقنون"
+},
+{
+"id": "73437",
+"phoneme_ref": "< i ll aa < i b l ii s a < a b aa < a n y a k uu n a m a E a ss aa j i d ii n",
+"sentence": "إلا إبليس أبى أن يكون مع الساجدين"
+},
+{
+"id": "73438",
+"phoneme_ref": "q U l l aa y a E l a m u m a n f ii ss a m aa w aa t i w a l < a r D I l g A y b u < i l aa a ll a h u w a m aa y a $ E u r uu n a < a yy aa n a y u b E a ^ uu n",
+"sentence": "قل لا يعلم من في السماوات والأرض الغيب إلا الله وما يشعرون أيان يبعثون"
+},
+{
+"id": "73439",
+"phoneme_ref": "f ii h aa y u f r A q U k u ll u < a m r H a k ii m",
+"sentence": "فِيهَا يُفْرَقُ كُلُّ أَمْرٍ حَكِيمٍ"
+},
+{
+"id": "73447",
+"phoneme_ref": "q AA l a r a bb u k u m w a r a bb u < aa b aa < i k u m u l < a ww a l ii n",
+"sentence": "قال ربكم ورب آبائكم الأولين"
+},
+{
+"id": "73448",
+"phoneme_ref": "w a < a r s a l a E a l a y h i m T A y r aa < a b aa b ii l",
+"sentence": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ"
+},
+{
+"id": "73454",
+"phoneme_ref": "q AA l uu l A q A d E a l i m t a m aa l a n aa f ii b a n aa t i k a m i n H A qq w a < i nn a k a l a t a E l a m u m aa n u r ii d",
+"sentence": "قالوا لقد علمت ما لنا في بناتك من حق وإنك لتعلم ما نريد"
+},
+{
+"id": "73457",
+"phoneme_ref": "< i n h u w a < i ll aa E a b d < a n E a m n aa E a l a y h i w a j a E a l n aa h u m a ^ a l aa l i b a n ii < i s r aa < ii l",
+"sentence": "إِنْ هُوَ إِلَّا عَبْدٌ أَنْعَمْنَا عَلَيْهِ وَجَعَلْنَاهُ مَثَلًا لِبَنِي إِسْرَائِيلَ"
+},
+{
+"id": "73459",
+"phoneme_ref": "w a y A D II q U S A d r ii w a l aa y a n T A l I q U l i s aa n ii f a < a r s i l < i l aa h aa r uu n",
+"sentence": "ويضيق صدري ولا ينطلق لساني فأرسل إلى هارون"
+},
+{
+"id": "73465",
+"phoneme_ref": "q AA l a h a < u l aa < i b a n aa t ii < i n k u n t u m f aa E i l ii n",
+"sentence": "قال هؤلاء بناتي إن كنتم فاعلين"
+},
+{
+"id": "73470",
+"phoneme_ref": "w a f ii x A l q I k u m w a m aa y a b u ^^ u m i n d aa bb a < aa y aa t l I q A w m y uu q I n uu n",
+"sentence": "وَفِي خَلْقِكُمْ وَمَا يَبُثُّ مِنْ دَابَّةٍ آيَاتٌ لِقَوْمٍ يُوقِنُونَ"
+},
+{
+"id": "73471",
+"phoneme_ref": "< i nn aa s a xx A r n aa l j i b aa l a m a E a h u y u s a bb i H n a b i l E a $ ii y i w a l < i $ r AA q",
+"sentence": "إنا سخرنا الجبال معه يسبحن بالعشي والإشراق"
+},
+{
+"id": "73472",
+"phoneme_ref": "y a t a n aa z a E uu n a f ii h aa k a < s aa l aa l a g uu f ii h aa w a l aa t a < ^ ii m",
+"sentence": "يتنازعون فيها كأسا لا لغو فيها ولا تأثيم"
+},
+{
+"id": "73475",
+"phoneme_ref": "< a n k aa n a * aa m aa l w a b a n ii n",
+"sentence": "أن كان ذا مال وبنين"
+},
+{
+"id": "73477",
+"phoneme_ref": "w a m a n y a b t a g I g A y r a l < i s l aa m i d ii n aa f a l a n y U q b a l a m i n h u w a h u w a f ii l < aa x I r a t i m i n a l x AA s i r ii n",
+"sentence": "وَمَنْ يَبْتَغِ غَيْرَ الْإِسْلَامِ دِينًا فَلَنْ يُقْبَلَ مِنْهُ وَهُوَ فِي الْآخِرَةِ مِنَ الْخَاسِرِينَ"
+},
+{
+"id": "73482",
+"phoneme_ref": "w a ss a m aa < a b a n a y n aa h aa b i < a y d w a < i nn aa l a m uu s i E uu n",
+"sentence": "وَالسَّمَاءَ بَنَيْنَاهَا بِأَيْدٍ وَإِنَّا لَمُوسِعُونَ"
+},
+{
+"id": "73490",
+"phoneme_ref": "w a z a k a r ii y aa < i * n aa d aa r a bb a h u r a bb i l aa t a * a r n ii f a r d aa w a < a n t a x A y r u l w aa r i ^ ii n",
+"sentence": "وَزَكَرِيَّا إِذْ نَادَى رَبَّهُ رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنْتَ خَيْرُ الْوَارِثِينَ"
+},
+{
+"id": "73492",
+"phoneme_ref": "< i * q AA l a l a h u m < a x UU h u m l uu T < a l aa t a tt A q UU n",
+"sentence": "إِذْ قَالَ لَهُمْ أَخُوهُمْ لُوطٌ أَلَا تَتَّقُونَ"
+},
+{
+"id": "73494",
+"phoneme_ref": "w a l a b i ^ uu f ii k a h f i h i m ^ a l aa ^ a m i < a s i n ii n a w aa z d aa d uu t i s E aa",
+"sentence": "ولبثوا في كهفهم ثلاث مائة سنين وازدادوا تسعا"
+},
+{
+"id": "73495",
+"phoneme_ref": "w a n a z a E a y a d a h u f a < i * aa h i y a b a y D AA < u l i nn AA Z I r ii n",
+"sentence": "ونزع يده فإذا هي بيضاء للناظرين"
+},
+{
+"id": "73501",
+"phoneme_ref": "w a ll a * ii n a k a f a r uu w a k a ** a b uu b i < aa y aa t i n aa f a < uu l a < i k a l a h u m E a * aa b m u h ii n",
+"sentence": "والذين كفروا وكذبوا بآياتنا فأولئك لهم عذاب مهين"
+},
+{
+"id": "73504",
+"phoneme_ref": "w a h u w a ll a * ii j a E a l a l a k u m u ll a y l a l i b aa s aa w a nn a w m a s u b aa t aa w a j a E a l a nn a h aa r a n u $ uu r aa",
+"sentence": "وَهُوَ الَّذِي جَعَلَ لَكُمُ اللَّيْلَ لِبَاسًا وَالنَّوْمَ سُبَاتًا وَجَعَلَ النَّهَارَ نُشُورًا"
+},
+{
+"id": "73505",
+"phoneme_ref": "q AA l uu < i nn aa k u nn aa q A b l u f ii < a h l i n aa m u $ f I q II n",
+"sentence": "قالوا إنا كنا قبل في أهلنا مشفقين"
+},
+{
+"id": "73510",
+"phoneme_ref": "< i ll aa ll a * ii n a < aa m a n uu w a E a m i l uu SS AA l i H aa t i l a h u m < a j r g A y r u m a m n uu n",
+"sentence": "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ"
+},
+{
+"id": "73513",
+"phoneme_ref": "< i nn a ll a * ii n a < aa m a n uu w a E a m i l uu SS AA l i H aa t i s a y a j E a l u l a h u m u rr a H m a n u w u dd aa",
+"sentence": "إن الذين آمنوا وعملوا الصالحات سيجعل لهم الرحمن ودا"
+},
+{
+"id": "73514",
+"phoneme_ref": "* aa l i k a < a n l a m y a k u n r a bb u k a m u h l i k a l q U r aa b I Z U l m w a < a h l u h aa g AA f i l uu n",
+"sentence": "ذلك أن لم يكن ربك مهلك القرى بظلم وأهلها غافلون"
+},
+{
+"id": "73515",
+"phoneme_ref": "w a n a jj a y n aa ll a * ii n a < aa m a n uu w a k aa n uu y a tt A q UU n",
+"sentence": "ونجينا الذين آمنوا وكانوا يتقون"
+},
+{
+"id": "73517",
+"phoneme_ref": "w a y a s t a j ii b u ll a * ii n a < aa m a n uu w a E a m i l uu SS AA l i H aa t i w a y a z ii d u h u m m i n f A D l i h i w a l k aa f i r uu n a l a h u m E a * aa b $ a d ii d",
+"sentence": "ويستجيب الذين آمنوا وعملوا الصالحات ويزيدهم من فضله والكافرون لهم عذاب شديد"
+},
+{
+"id": "73518",
+"phoneme_ref": "< a w m i s k ii n aa * aa m a t r a b a",
+"sentence": "أو مسكينا ذا متربة"
+},
+{
+"id": "73521",
+"phoneme_ref": "< i nn a h u l A q A w l u r a s uu l k a r ii m",
+"sentence": "إِنَّهُ لَقَولُ رَسولٍ كَريمٍ"
+},
+{
+"id": "73526",
+"phoneme_ref": "< a ll a * ii n a y u f s i d uu n a f ii l < a r D I w a l aa y U S l i H uu n",
+"sentence": "الَّذينَ يُفسِدونَ فِي الأَرضِ وَلا يُصلِحونَ"
+},
+{
+"id": "73534",
+"phoneme_ref": "f a n A Z A r a n A Z r a f ii nn u j uu m",
+"sentence": "فَنَظَرَ نَظرَةً فِي النُّجومِ"
+},
+{
+"id": "73558",
+"phoneme_ref": "q U l n aa h b I T UU m i n h aa j a m ii E aa  f a < i mm aa y a < t i y a nn a k u m m i nn ii h u d aa",
+"sentence": "قُلْنَا اهْبِطُوا مِنْهَا جَمِيعًا ۖ فَإِمَّا يَأْتِيَنَّكُمْ مِنِّي هُدًى"
+},
+{
+"id": "73567",
+"phoneme_ref": "< i nn a f ii * aa l i k a l a < aa y a w a m aa k aa n a < a k ^ a r u h u m m u < m i n ii n",
+"sentence": "إِنَّ في ذلِكَ لَآيَةً وَما كانَ أَكثَرُهُم مُؤمِنينَ"
+},
+{
+"id": "73569",
+"phoneme_ref": "< i * q AA l a l a h u m $ u E a y b < a l aa t a tt A q UU n",
+"sentence": "إِذ قالَ لَهُم شُعَيبٌ أَلا تَتَّقونَ"
+},
+{
+"id": "73572",
+"phoneme_ref": "l aa < a E b u d u m aa t a E b u d uu n",
+"sentence": "لا أَعبُدُ ما تَعبُدونَ"
+},
+{
+"id": "73590",
+"phoneme_ref": "w a l a mm aa t a w a jj a h a t i l q AA < a m a d y a n a q AA l a E a s aa r a bb ii < a n y a h d i y a n ii s a w aa < a ss a b ii l",
+"sentence": "وَلَمّا تَوَجَّهَ تِلقاءَ مَديَنَ قالَ عَسى رَبّي أَن يَهدِيَني سَواءَ السَّبيلِ"
+},
+{
+"id": "73592",
+"phoneme_ref": "h a l j a z aa < u l < i H s aa n i < i ll aa l < i H s aa n",
+"sentence": "هَل جَزاءُ الإِحسانِ إِلَّا الإِحسانُ"
+},
+{
+"id": "73595",
+"phoneme_ref": "< a f a < a n t a t u s m i E u SS U mm a < a w t a h d ii l E u m y a w a m a n k aa n a f ii D A l aa l m u b ii n",
+"sentence": "أَفَأَنتَ تُسمِعُ الصُّمَّ أَو تَهدِي العُميَ وَمَن كانَ في ضَلالٍ مُبينٍ"
+},
+{
+"id": "73716",
+"phoneme_ref": "w aa s < a l m a n < a r s a l n aa m i n q A b l i k a m i n r u s u l i n aa < a j a E a l n aa m i n d uu n i rr a H m a n i < aa l i h a y u E b a d uu n",
+"sentence": "واسأل من أرسلنا من قبلك من رسلنا أجعلنا من دون الرحمن آلهة يعبدون"
+},
+{
+"id": "73717",
+"phoneme_ref": "w a ll a * ii n a t a d E uu n a m i n d uu n i h i l aa y a s t A T II E uu n a n A S r a k u m w a l aa < a n f u s a h u m y a n S U r uu n",
+"sentence": "والذين تدعون من دونه لا يستطيعون نصركم ولا أنفسهم ينصرون"
+},
+{
+"id": "73728",
+"phoneme_ref": "x AA l i d ii n a f ii h aa l aa y a b g UU n a E a n h aa H i w a l aa",
+"sentence": "خَالِدِينَ فِيهَا لَا يَبْغُونَ عَنْهَا حِوَلًا"
+},
+{
+"id": "73744",
+"phoneme_ref": "w a k a m < a r s a l n aa m i n n a b ii y f ii l < a ww a l ii n",
+"sentence": "وَكَمْ أَرْسَلْنَا مِنْ نَبِيٍّ فِي الْأَوَّلِينَ"
+},
+{
+"id": "73746",
+"phoneme_ref": "l aa y A S l aa h aa < i ll aa l < a $ q AA",
+"sentence": "لَا يَصْلَاهَا إِلَّا الْأَشْقَى"
+},
+{
+"id": "73747",
+"phoneme_ref": "l i ss aa < i l i w a l m a H r uu m",
+"sentence": "للسائل والمحروم"
+},
+{
+"id": "73749",
+"phoneme_ref": "< a ll a * ii n a y u f s i d uu n a f ii l < a r D I w a l aa y U S l i H uu n",
+"sentence": "الذين يفسدون في الأرض ولا يصلحون"
+},
+{
+"id": "73752",
+"phoneme_ref": "y aa < a yy a t u h aa nn a f s u l m U T m a < i nn a",
+"sentence": "يا أيتها النفس المطمئنة"
+},
+{
+"id": "73760",
+"phoneme_ref": "b a l h u m u l y a w m a m u s t a s l i m uu n",
+"sentence": "بل هم اليوم مستسلمون"
+},
+{
+"id": "73763",
+"phoneme_ref": "w a m aa h u m E a n h aa b i g AA < i b ii n",
+"sentence": "وَمَا هُمْ عَنْهَا بِغَائِبِينَ"
+},
+{
+"id": "73764",
+"phoneme_ref": "< a l rr a H m a n u E a l aa l E a r $ i s t a w aa",
+"sentence": "الرَّحْمَنُ عَلَى الْعَرْشِ اسْتَوَى"
+},
+{
+"id": "73769",
+"phoneme_ref": "< a m < a n z a l n aa E a l a y h i m s u l T AA n aa f a h u w a y a t a k a ll a m u b i m aa k aa n uu b i h i y u $ r i k uu n",
+"sentence": "أم أنزلنا عليهم سلطانا فهو يتكلم بما كانوا به يشركون"
+},
+{
+"id": "73772",
+"phoneme_ref": "w a m aa < a d r aa k a m aa l H U T A m a",
+"sentence": "وما أدراك ما الحطمة"
+},
+{
+"id": "73788",
+"phoneme_ref": "f a < i * aa q A r a < t a l q U r < aa n a f aa s t a E i * b i ll a h i m i n a $$ a y T AA n i rr a j ii m",
+"sentence": "فإذا قرأت القرآن فاستعذ بالله من الشيطان الرجيم"
+},
+{
+"id": "73793",
+"phoneme_ref": "w a y aa q A w m i < i nn ii < a x AA f u E a l a y k u m y a w m a tt a n aa d",
+"sentence": "ويا قوم إني أخاف عليكم يوم التناد"
+},
+{
+"id": "73805",
+"phoneme_ref": "f a y a < t i y a h u m b a g t a w a h u m l aa y a $ E u r uu n",
+"sentence": "فيأتيهم بغتة وهم لا يشعرون"
+},
+{
+"id": "73813",
+"phoneme_ref": "w A q AA l uu < i n h aa * aa < i ll aa s i H r m u b ii n",
+"sentence": "وقالوا إن هذا إلا سحر مبين"
+},
+{
+"id": "73816",
+"phoneme_ref": "< i nn aa h a d a y n aa h u ss a b ii l a < i mm aa $ aa k i r aa w a < i mm aa k a f uu r aa",
+"sentence": "إنا هديناه السبيل إما شاكرا وإما كفورا"
+},
+{
+"id": "73819",
+"phoneme_ref": "f a < a n j a y n aa h u w a m a n m a E a h u f ii l f u l k i l m a $ H uu n",
+"sentence": "فأنجيناه ومن معه في الفلك المشحون"
+},
+{
+"id": "73820",
+"phoneme_ref": "< i nn a k a k u n t a b i n aa b A S II r aa",
+"sentence": "إِنَّكَ كُنْتَ بِنَا بَصِيرًا"
+},
+{
+"id": "73829",
+"phoneme_ref": "y a w m a < i * t a H d u ^ u < a x b aa r u h aa",
+"sentence": "يومئذ تحدث أخبارها"
+},
+{
+"id": "73836",
+"phoneme_ref": "w a l aa y a x AA f u E U q b aa h aa",
+"sentence": "وَلَا يَخَافُ عُقْبَاهَا"
+},
+{
+"id": "73839",
+"phoneme_ref": "b a l aa m a n < a w f aa b i E a h d i h i w aa tt A q AA f a < i nn a ll a h a y u H i bb u l m u tt A q II n",
+"sentence": "بلى من أوفى بعهده واتقى فإن الله يحب المتقين"
+},
+{
+"id": "73844",
+"phoneme_ref": "w a h u w a ll a * ii * a r a < a k u m f ii l < a r D I w a < i l a y h i t u H $ a r uu n",
+"sentence": "وَهُوَ الَّذِي ذَرَأَكُمْ فِي الْأَرْضِ وَإِلَيْهِ تُحْشَرُونَ"
+},
+{
+"id": "73849",
+"phoneme_ref": "h aa * i h i nn aa r u ll a t ii k u n t u m b i h aa t u k a ** i b uu n",
+"sentence": "هذه النار التي كنتم بها تكذبون"
+},
+{
+"id": "73858",
+"phoneme_ref": "^ u mm a n u k i s uu E a l aa r u < uu s i h i m l A q A d E a l i m t a m aa h a < u l aa < i y a n T I q UU n",
+"sentence": "ثُمَّ نُكِسُوا عَلَى رُءُوسِهِمْ لَقَدْ عَلِمْتَ مَا هَؤُلَاءِ يَنْطِقُونَ"
+},
+{
+"id": "73868",
+"phoneme_ref": "b a l E a j i b uu < a n j aa < a h u m m u n * i r m i n h u m f A q AA l a l k aa f i r uu n a h aa * aa $ a y < E a j ii b",
+"sentence": "بل عجبوا أن جاءهم منذر منهم فقال الكافرون هذا شيء عجيب"
+},
+{
+"id": "73874",
+"phoneme_ref": "w A q AA l uu y aa w a y l a n aa h aa * aa y a w m u dd ii n",
+"sentence": "وقالوا يا ويلنا هذا يوم الدين"
+},
+{
+"id": "73876",
+"phoneme_ref": "w a m aa < a r s a l n aa k a < i ll aa k aa ff a l i nn aa s i b a $ ii r aa w a n a * ii r aa w a l aa k i nn a < a k ^ a r a nn aa s i l aa y a E l a m uu n",
+"sentence": "وَمَا أَرْسَلْنَاكَ إِلَّا كَافَّةً لِلنَّاسِ بَشِيرًا وَنَذِيرًا وَلَكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ"
+},
+{
+"id": "73879",
+"phoneme_ref": "f a E a t a uu E a n < a m r i r a bb i h i m f a < a x A * a t h u m u SS AA E I q A t U w a h u m y a n Z U r uu n",
+"sentence": "فَعَتَوْا عَنْ أَمْرِ رَبِّهِمْ فَأَخَذَتْهُمُ الصَّاعِقَةُ وَهُمْ يَنْظُرُونَ"
+},
+{
+"id": "73881",
+"phoneme_ref": "w a < i * aa q II l a l a h u m t a E aa l a uu y a s t a g f i r l a k u m r a s uu l u ll a h i l a ww a uu r u < uu s a h u m w a r a < a y t a h u m y A S U dd uu n a w a h u m m u s t a k b i r uu n",
+"sentence": "وَإِذَا قِيلَ لَهُمْ تَعَالَوْا يَسْتَغْفِرْ لَكُمْ رَسُولُ اللَّهِ لَوَّوْا رُءُوسَهُمْ وَرَأَيْتَهُمْ يَصُدُّونَ وَهُمْ مُسْتَكْبِرُونَ"
+},
+{
+"id": "73886",
+"phoneme_ref": "< i ll aa m a n i s t a r A q A ss a m E a f a < a t b a E a h u $ i h aa b m u b ii n",
+"sentence": "إِلَّا مَنِ اسْتَرَقَ السَّمْعَ فَأَتْبَعَهُ شِهَابٌ مُبِينٌ"
+},
+{
+"id": "73892",
+"phoneme_ref": "w a < i n m aa n u r i y a nn a k a b a E D A ll a * ii n a E i d u h u m < a w n a t a w a ff a y a nn a k a f a < i nn a m aa E a l a y k a l b a l aa g U w a E a l a y n aa l H i s aa b",
+"sentence": "وَإِنْ مَا نُرِيَنَّكَ بَعْضَ الَّذِي نَعِدُهُمْ أَوْ نَتَوَفَّيَنَّكَ فَإِنَّمَا عَلَيْكَ الْبَلَاغُ وَعَلَيْنَا الْحِسَابُ"
+},
+{
+"id": "73893",
+"phoneme_ref": "< i nn aa n a x AA f u m i n r a bb i n aa y a w m aa E a b uu s aa q A m T A r ii r aa",
+"sentence": "إنا نخاف من ربنا يوما عبوسا قمطريرا"
+},
+{
+"id": "73895",
+"phoneme_ref": "< a l aa < i nn a h u m h u m u l m u f s i d uu n a w a l aa k i n l aa y a $ E u r uu n",
+"sentence": "ألا إنهم هم المفسدون ولكن لا يشعرون"
+},
+{
+"id": "73896",
+"phoneme_ref": "y a l b a s uu n a m i n s u n d u s w a < i s t a b r A q m u t A q AA b i l ii n",
+"sentence": "يَلْبَسُونَ مِنْ سُنْدُسٍ وَإِسْتَبْرَقٍ مُتَقَابِلِينَ"
+},
+{
+"id": "73898",
+"phoneme_ref": "l aa m A q T UU E a w a l aa m a m n uu E a",
+"sentence": "لّا مَقْطُوعَةٍ وَلا مَمْنُوعَةٍ"
+},
+{
+"id": "73912",
+"phoneme_ref": "w a l a h u l j a w aa r i l m u n $ a < aa t u f ii l b a H r i k a l < a E l aa m",
+"sentence": "وَلَهُ الْجَوَارِ الْمُنْشَآتُ فِي الْبَحْرِ كَالْأَعْلَامِ"
+},
+{
+"id": "73913",
+"phoneme_ref": "< a n < a r s i l m a E a n aa b a n ii < i s r aa < ii l",
+"sentence": "أن أرسل معنا بني إسرائيل"
+},
+{
+"id": "73916",
+"phoneme_ref": "w a m a n f ii l < a r D I j a m ii E aa ^ u mm a y u n j ii h",
+"sentence": "ومن في الأرض جميعا ثم ينجيه"
+},
+{
+"id": "73919",
+"phoneme_ref": "f a l a mm aa < aa t aa h u m m i n f A D l i h i b a x I l uu b i h i w a t a w a ll a uu w a h u m m u E r I D UU n",
+"sentence": "فلما آتاهم من فضله بخلوا به وتولوا وهم معرضون"
+},
+{
+"id": "73921",
+"phoneme_ref": "w a < a mm aa ss aa < i l a f a l aa t a n h a r",
+"sentence": "وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ"
+},
+{
+"id": "73924",
+"phoneme_ref": "* aa l i k a b i < a nn a ll a h a m a w l aa ll a * ii n a < aa m a n uu w a < a nn a l k aa f i r ii n a l aa m a w l aa l a h u m",
+"sentence": "ذَلِكَ بِأَنَّ اللَّهَ مَوْلَى الَّذِينَ آمَنُوا وَأَنَّ الْكَافِرِينَ لَا مَوْلَى لَهُمْ"
+},
+{
+"id": "73930",
+"phoneme_ref": "l a w l aa < i * s a m i E t u m uu h u Z A nn a l m u < m i n uu n a w a l m u < m i n aa t u b i < a n f u s i h i m x A y r aa w A q AA l uu h aa * aa < i f k m u b ii n",
+"sentence": "لولا إذ سمعتموه ظن المؤمنون والمؤمنات بأنفسهم خيرا وقالوا هذا إفك مبين"
+},
+{
+"id": "73931",
+"phoneme_ref": "w a f ii E aa d < i * < a r s a l n aa E a l a y h i m u rr ii H a l E A q II m",
+"sentence": "وَفِي عَادٍ إِذْ أَرْسَلْنَا عَلَيْهِمُ الرِّيحَ الْعَقِيمَ"
+},
+{
+"id": "73932",
+"phoneme_ref": "< a n i g d uu E a l aa H a r ^ i k u m < i n k u n t u m S AA r i m ii n",
+"sentence": "أَنِ اغْدُوا عَلَى حَرْثِكُمْ إِنْ كُنْتُمْ صَارِمِينَ"
+},
+{
+"id": "73933",
+"phoneme_ref": "< i * d a x A l uu E a l a y h i f A q AA l uu s a l aa m aa q AA l a < i nn aa m i n k u m w a j i l uu n",
+"sentence": "إذ دخلوا عليه فقالوا سلاما قال إنا منكم وجلون"
+},
+{
+"id": "73935",
+"phoneme_ref": "w a l a w n a $ aa < u l a j a E a l n aa m i n k u m m a l aa < i k a f ii l < a r D I y a x l u f uu n",
+"sentence": "ولو نشاء لجعلنا منكم ملائكة في الأرض يخلفون"
+},
+{
+"id": "73937",
+"phoneme_ref": "< i nn a l < i n s aa n a x U l I q A h a l uu E aa",
+"sentence": "إِنَّ الإِنسَانَ خُلِقَ هَلُوعًا"
+},
+{
+"id": "73950",
+"phoneme_ref": "w a < i nn a h aa l a b i s a b ii l m U q II m",
+"sentence": "وَإِنَّهَا لَبِسَبِيلٍ مُقِيمٍ"
+},
+{
+"id": "73954",
+"phoneme_ref": "< i nn a h u k aa n a f a r ii q m i n E i b aa d ii y A q UU l uu n a r a bb a n aa < aa m a nn aa f aa g f i r l a n aa w aa r H a m n aa w a < a n t a x A y r u rr aa H i m ii n",
+"sentence": "إِنَّهُ كَانَ فَرِيقٌ مِنْ عِبَادِي يَقُولُونَ رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنْتَ خَيْرُ الرَّاحِمِينَ"
+},
+{
+"id": "73955",
+"phoneme_ref": "< i n k aa n a t < i ll aa S A y H a w aa H i d a f a < i * aa h u m j a m ii E l a d a y n aa m u H D A r uu n",
+"sentence": "إن كانت إلا صيحة واحدة فإذا هم جميع لدينا محضرون"
+},
+{
+"id": "73956",
+"phoneme_ref": "f aa n t A q A m n aa m i n h u m f a < a g r A q n aa h u m f ii l y a mm i b i < a nn a h u m k a ** a b uu b i < aa y aa t i n aa w a k aa n uu E a n h aa g AA f i l ii n",
+"sentence": "فانتقمنا منهم فأغرقناهم في اليم بأنهم كذبوا بآياتنا وكانوا عنها غافلين"
+},
+{
+"id": "73957",
+"phoneme_ref": "f a l aa y a s t A T II E uu n a t a w S I y a w a l aa < i l aa < a h l i h i m y a r j i E uu n",
+"sentence": "فَلَا يَسْتَطِيعُونَ تَوْصِيَةً وَلَا إِلَى أَهْلِهِمْ يَرْجِعُونَ"
+}
+],
+"hash": "1a8e3dd64a205c910d29f74db74e00b1502173ba8ba277ed346e041590dea3ce"
+}

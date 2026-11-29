@@ -57,6 +57,9 @@ class RunConfig:
     fp16: bool = True
     seed: int = 13
     hours_budget: float = 11.0           # abort after the probe window if projected over
+    allow_extra_dev: bool = False        # FULL only: Extra-dev joins training (second attempt)
+    final_only: bool = False             # FULL only: no dev evaluation; save the step-max_steps checkpoint
+    save_last: int = 0                   # final_only runs: keep the last N checkpoints, every eval_every steps
 
 
 RUNS = {
@@ -74,7 +77,64 @@ RUNS = {
     "B": RunConfig("B", ("fold_b",), fusion=True, consistency_lambda=1.0,
                    sample_weights=True, spec_augment=True, consistency_every=2,
                    adapter_layerdrop_fix=True, batch_size=4, grad_accum=4),
+    # Second attempt (after T8): the NB8/BASE recipe exactly, on ALL real-error data (folds A+B and
+    # Extra-dev, as the row-0 model was trained), only the seed differs between runs. No recipe-v2
+    # changes (they lowered test precision), no dev evaluation (Extra-dev is training data here),
+    # the step-8000 checkpoint is kept, as NB8's final/ was.
+    "FULL": RunConfig("FULL", ("fold_a", "fold_b", "extra_dev"), fusion=False, consistency_lambda=0.0,
+                      sample_weights=False, spec_augment=False, allow_extra_dev=True, final_only=True),
 }
+FULL_SEEDS = (101, 202, 303)
+# Beat-0.7201 OOF protocol (2026-11-29): fold model Wk = the BASE/NB8 recipe exactly, trained on every
+# Extra fold except Fk (splits/extra_is26_oof5_v1.json) plus all of Iqra_train and Iqra_TTS, seed k.
+# No dev evaluation during training (Fk is scored afterwards, out of fold); the last 5 checkpoints
+# (steps 6000-8000, every 500) are kept for weight averaging (P1.2).
+RUNS["W"] = RunConfig("W", ("oof_train",), fusion=False, consistency_lambda=0.0, sample_weights=False,
+                      spec_augment=False, final_only=True, save_last=5)
+W_FOLDS = (1, 2, 3, 4, 5)
+
+
+def save_steps(run: RunConfig) -> list:
+    """Steps whose checkpoint a final_only run keeps: the last save_last, eval_every apart."""
+    n = max(1, run.save_last)
+    return [run.max_steps - run.eval_every * j for j in range(n - 1, -1, -1)]
+
+
+def oof_splits(oof: dict, k: int) -> dict:
+    """The splits dict build_sources expects, for fold model Wk of the OOF protocol."""
+    from .splits_v1 import train_ids
+    return {"extra": {"oof_train": train_ids(oof, k), "extra_dev": list(oof["folds"][f"F{k}"])}}
+
+
+def average_checkpoints(paths, out_dir, feature_extractor=None):
+    """Uniform weight average of HF checkpoints (same architecture), saved as a checkpoint."""
+    from safetensors.torch import load_file
+    from transformers import AutoConfig, Wav2Vec2BertForCTC
+    import torch
+    paths = [Path(p) for p in paths]
+    acc = None
+    for p in paths:
+        sd = load_file(str(p / "model.safetensors"))
+        if acc is None:
+            acc = {k: v.double().clone() if v.is_floating_point() else v.clone() for k, v in sd.items()}
+        else:
+            if set(sd) != set(acc):
+                raise ValueError(f"{p}: different parameter names")
+            for k, v in sd.items():
+                if v.is_floating_point():
+                    acc[k] += v.double()
+    dtypes = load_file(str(paths[0] / "model.safetensors"))
+    avg = {k: (v / len(paths)).to(dtypes[k].dtype) if v.is_floating_point() else v for k, v in acc.items()}
+    model = Wav2Vec2BertForCTC(AutoConfig.from_pretrained(paths[0]))
+    missing, unexpected = model.load_state_dict(avg, strict=False)
+    if unexpected or [m for m in missing if not m.endswith("num_batches_tracked")]:
+        raise ValueError(f"average did not load cleanly: missing {missing[:5]}, unexpected {unexpected[:5]}")
+    out = Path(out_dir)
+    model.save_pretrained(out, safe_serialization=True)
+    if feature_extractor is not None:
+        feature_extractor.save_pretrained(out)
+    (out / "averaged_from.json").write_text(json.dumps([str(p) for p in paths], indent=1))
+    return out
 
 
 # --------------------------------------------------------------------------- data
@@ -140,7 +200,7 @@ def build_sources(run: RunConfig, train_ds, train_labels, tts_ds, tts_labels, ex
     row_of = {cid: r for r, cid in enumerate(extra_ids_by_row)}
     extra_ids = [cid for fold in run.extra_folds for cid in splits["extra"][fold]]
     leak = set(extra_ids) & set(splits["extra"]["extra_dev"])
-    if leak:
+    if leak and not run.allow_extra_dev:
         raise AssertionError(f"{len(leak)} Extra-dev clips in the training mix")
     w_train = w_tts = None
     if run.sample_weights:
@@ -277,10 +337,14 @@ def configure(model, run: RunConfig):
             "batch": f"{run.batch_size}x{run.grad_accum}", "max_steps": run.max_steps, "fp16": run.fp16}
 
 
-def train(run: RunConfig, model, loader, evaluator, out_dir, device, probe_steps=None, log=print):
+def train(run: RunConfig, model, loader, evaluator, out_dir, device, probe_steps=None, log=print,
+          feature_extractor=None):
     """Train; returns a summary. probe_steps: stop after that many optimiser steps and
     report timing (no checkpoints). Otherwise abort early if the projection at step
-    200 exceeds run.hours_budget."""
+    200 exceeds run.hours_budget. run.final_only (FULL): no evaluator is used; the
+    checkpoint at max_steps is saved as ckpt_stepNNNNN (as NB8 kept its final model)."""
+    if run.final_only and evaluator is not None:
+        raise ValueError("FULL trains on Extra-dev: pass evaluator=None (no dev evaluation)")
     import torch
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -296,7 +360,7 @@ def train(run: RunConfig, model, loader, evaluator, out_dir, device, probe_steps
     base_lrs = [g["lr"] for g in opt.param_groups]
     use_amp = run.fp16 and str(device).startswith("cuda")
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
-    keeper = CheckpointKeeper(out, run.keep_best, getattr(evaluator, "fe", None))
+    keeper = CheckpointKeeper(out, run.keep_best, getattr(evaluator, "fe", None) or feature_extractor)
     rows, evals = [], []
     kl_skipped = kl_tried = 0           # adapter layerdrop: passes at different frame rates
     batches = forever(loader)
@@ -322,7 +386,7 @@ def train(run: RunConfig, model, loader, evaluator, out_dir, device, probe_steps
         pd.DataFrame(evals).to_csv(out / "evals.csv", index=False)
         return r
 
-    step0 = evaluate(0)
+    step0 = None if run.final_only else evaluate(0)
     if use_amp:
         torch.cuda.reset_peak_memory_stats()
     t_start = t_window = time.time()
@@ -358,14 +422,26 @@ def train(run: RunConfig, model, loader, evaluator, out_dir, device, probe_steps
             pd.DataFrame(rows).to_csv(out / "train_log.csv", index=False)
         if probe_steps is None and step == 200:
             sec_step = (time.time() - t_start) / step
-            eval_min = step0["eval_minutes"]
+            eval_min = step0["eval_minutes"] if step0 else 0.0
             projected = (sec_step * run.max_steps + 60 * eval_min * (run.max_steps // run.eval_every + 1)) / 3600
             log(f"projection at step 200: {projected:.1f} h for {run.max_steps} steps incl. evals")
             if projected > run.hours_budget:
                 raise RuntimeError(f"projected {projected:.1f} h > budget {run.hours_budget} h: stop and "
                                    "re-plan (SPEC risks: consistency every other step, or fewer steps)")
-        if probe_steps is None and (step % run.eval_every == 0 or step == run.max_steps):
+        if probe_steps is None and not run.final_only and (step % run.eval_every == 0 or step == run.max_steps):
             evaluate(step)
+        if probe_steps is None and run.final_only and run.save_last and step in save_steps(run):
+            path = out / f"ckpt_step{step:05d}"
+            model.save_pretrained(path, safe_serialization=True)
+            if keeper.fe is not None:
+                keeper.fe.save_pretrained(path)
+            keeper.kept.append((float("nan"), step, str(path)))
+    if probe_steps is None and run.final_only and not run.save_last:   # FULL: keep the last step only
+        path = out / f"ckpt_step{run.max_steps:05d}"
+        model.save_pretrained(path, safe_serialization=True)
+        if keeper.fe is not None:
+            keeper.fe.save_pretrained(path)
+        keeper.kept = [(float("nan"), run.max_steps, str(path))]
     elapsed = time.time() - t_start
     summary = {"run": run.name, "steps": total_steps, "hours": round(elapsed / 3600, 3),
                "kl_skipped_frac": round(kl_skipped / max(kl_tried, 1), 4),
@@ -375,7 +451,7 @@ def train(run: RunConfig, model, loader, evaluator, out_dir, device, probe_steps
     if probe_steps:
         summary["projected_hours_full_run"] = round(
             (summary["sec_per_step"] * run.max_steps
-             + 60 * step0["eval_minutes"] * (run.max_steps // run.eval_every + 1)) / 3600, 2)
+             + 60 * (step0["eval_minutes"] if step0 else 0.0) * (run.max_steps // run.eval_every + 1)) / 3600, 2)
     (out / "run_summary.json").write_text(json.dumps(summary, indent=1, default=str))
     return summary
 
