@@ -97,3 +97,49 @@ def check(v1: dict):
         raise AssertionError("folds do not partition EXTRA-TRAIN")
     if set(v1["dev"]) & set(flat):
         raise AssertionError("DEV overlaps EXTRA-TRAIN")
+
+
+# --------------------------------------------------------------------------- OOF protocol
+def build_oof5(rows: dict, *, seed=13, k=N_FOLDS, dataset_revision=None, max_ratio_gap=0.02) -> dict:
+    """splits/extra_is26_oof5_v1.json (Beat-0.7201 OOF protocol, 2026-11-29).
+
+    rows: clip ID -> (phoneme_ref, phoneme_mis) for every labelled Extra clip. All of them
+    go into 5 folds grouped by canonical sentence; fold model Wk trains on the other four,
+    and every clip is scored out of fold by the one model that never saw it."""
+    ids = sorted(rows)
+    for i in ids:
+        if not str(rows[i][0]).strip() or not str(rows[i][1]).strip():
+            raise AssertionError(f"{i}: needs both the canonical and the spoken phoneme sequence")
+    groups = [rows[i][0] for i in ids]
+    folds = [[ids[j] for j in f] for f in kfold_groups(groups, k, seed)]
+    ratio = {f"F{j + 1}": round(mispronounced_ratio([rows[i][0] for i in f], [rows[i][1] for i in f]), 4)
+             for j, f in enumerate(folds)}
+    overall = mispronounced_ratio([rows[i][0] for i in ids], [rows[i][1] for i in ids])
+    gap = max(abs(r - overall) for r in ratio.values())
+    out = {
+        "version": "extra_is26_oof5_v1", "dataset": "IqraEval/Iqra_Extra_IS26", "dataset_revision": dataset_revision,
+        "seed": seed, "group_key": "phoneme_ref (canonical sentence)",
+        "protocol": "fold model Wk trains on every fold except Fk; each clip is scored only by the model that never saw it",
+        "all": ids, "folds": {f"F{j + 1}": sorted(f) for j, f in enumerate(folds)},
+        "sizes": {"all": len(ids), **{f"F{j + 1}": len(f) for j, f in enumerate(folds)}},
+        "sentences": {"all": len(set(groups)), **{f"F{j + 1}": len({rows[i][0] for i in f}) for j, f in enumerate(folds)}},
+        "mispronounced_ratio": {"all": round(overall, 4), **ratio, "max_gap_points": round(100 * gap, 2)},
+        "hash": split_hash([], folds),
+    }
+    if gap > max_ratio_gap:
+        raise AssertionError(f"a fold's mispronounced-phoneme ratio is {100 * gap:.2f} points off the overall")
+    return out
+
+
+def check_oof5(s: dict):
+    folds = list(s["folds"].values())
+    if split_hash([], folds) != s["hash"]:
+        raise AssertionError("split hash mismatch: the file was edited")
+    flat = [i for f in folds for i in f]
+    if sorted(flat) != sorted(s["all"]) or len(set(flat)) != len(flat):
+        raise AssertionError("folds do not partition the clips")
+
+
+def train_ids(s: dict, k: int) -> list:
+    """Extra clips fold model Wk trains on (every fold except Fk)."""
+    return sorted(i for name, f in s["folds"].items() if name != f"F{k}" for i in f)
