@@ -1,0 +1,8 @@
+{
+ "split": "extra_is26_oof5_v1",
+ "split_hash": "dc68f3160d3b9c5cb74355cb6e9f368fb7ffee0c4373c7de12ff6431b2bfaaee",
+ "excluded": ["0423_133", "0423_27", "1299_0"],
+ "reason": "broken audio: the untuned fold models (variant last) decode these clips to nothing, which the official scorer cannot read. 0423_27 is 1 model frame (40 ms) against 32 labelled phonemes; 0423_133 is 14 frames (0.56 s) against 49; 1299_0 is 166 frames (6.6 s) with no emission.",
+ "rule": "fixed once from the baseline's out-of-fold decode (2026-11-30); left out of every out-of-fold score and comparison. No test clip decodes empty.",
+ "scored_clips": 1327
+}

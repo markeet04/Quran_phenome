@@ -16,3 +16,10 @@ dev_split:
 extra:
   dataset: IqraEval/Iqra_Extra_IS26
   revision: null                         # filled from splits/extra_is26_v1.json (dataset_revision)
+vocab:
+  file: data/phoneme_vocab.json          # gitignored; rebuild with tools/rebuild_vocab.py
+  hash: e4e12b4e47c7bd0c                 # iqra.vocab.Vocab.hash; every posterior cache stores it
+  sources: >-
+    NB1's phoneme_vocab.json (Kaggle dataset iqra-cache, iqra_prep/phoneme_vocab.json), or the
+    vocab.json saved next to any trained checkpoint of this project (e.g. NB8's final/). Same
+    71 tokens, <pad> = 0 (CTC blank), <unk> = 1.
