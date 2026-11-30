@@ -64,3 +64,15 @@ def test_local_rerun_reproduces_fixture():
     real = {k[: -len("_features_input")]: v for k, v in ref.items() if k.endswith("_features_input")}
     ok, rows = parity.compare(ref, parity.run(model, fe, "cpu", real))
     assert ok, rows
+
+
+def test_find_reference_model_prefers_folder_with_feature_extractor(tmp_path):
+    # model-3 holds the same weights twice: checkpoint-8000/ (no preprocessor_config.json) and final/
+    for name in ("model-3/w2vbert/checkpoint-8000", "model-3/w2vbert/final"):
+        d = tmp_path / name
+        d.mkdir(parents=True)
+        (d / "model.safetensors").write_bytes(b"nb8")
+    (tmp_path / "model-3/w2vbert/final/preprocessor_config.json").write_text("{}")
+    target = parity.sha256_file(tmp_path / "model-3/w2vbert/final/model.safetensors")
+    found, _ = parity.find_reference_model(target, str(tmp_path))
+    assert Path(found) == tmp_path / "model-3" / "w2vbert" / "final"

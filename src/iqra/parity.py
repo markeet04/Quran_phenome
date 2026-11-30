@@ -57,7 +57,11 @@ def find_reference_model(weights_sha256, search_root="/kaggle/input"):
     import glob
     import os
     checked = []
-    for p in sorted(glob.glob(os.path.join(search_root, "**", "model.safetensors"), recursive=True)):
+    # folders with a feature-extractor config first: the same weights can be attached twice (the
+    # model-3 input holds both checkpoint-8000/, without preprocessor_config.json, and final/)
+    paths = sorted(glob.glob(os.path.join(search_root, "**", "model.safetensors"), recursive=True))
+    paths.sort(key=lambda p: not os.path.exists(os.path.join(os.path.dirname(p), "preprocessor_config.json")))
+    for p in paths:
         h = sha256_file(p)
         checked.append((p, h))
         if h == weights_sha256:
