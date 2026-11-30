@@ -160,7 +160,7 @@ def main(argv=None):
     for b, g in report.get("oof_vs_edge", {}).items():
         print(f"  b={b:+d} vs {min(GRID):+d}: " + "  ".join(f"{m} {x['gain']:+.4f} [{x['lo']:+.4f}, {x['hi']:+.4f}]"
                                                          for m, x in g.items()))
-    print(f"OOF choice (fixed before test): blank bias {pick:+d} - {why}")
+    print(f"OOF choice (fixed before test): blank bias {pick:+d} - {report['oof_choice']['rule']}")
     if a.no_test:
         return
 

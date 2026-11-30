@@ -1,0 +1,20 @@
+{
+ "_comment": "Gate A decisions, in the order they were taken. Out-of-fold (OOF) scores only, unless marked P0.4 (diagnostic, nothing chosen from it). Members for the frozen config: the FULL seeds (our loop, 100% of Extra, step 8000).",
+ "decisions": [
+  {"date": "2026-11-30", "knob": "weight averaging", "value": "off (last checkpoint)",
+   "evidence": "results/gate_reports/oof_w1w5.json: avg3 - last -0.0006 projected F1 [-0.004, +0.003], avg5 - last -0.002 (interval includes zero); last has the higher projected precision at equal recall"},
+  {"date": "2026-11-30", "knob": "OOF exclusions", "value": "3 broken-audio clips", "evidence": "splits/extra_is26_oof5_v1_excluded.json"},
+  {"date": "2026-11-30", "knob": "empty decodes", "value": "fall back to the clip's canonical sequence, everywhere; count logged per run",
+   "evidence": "src/iqra/fallback.py; fixed before the three logged blank-bias test scores (b=-1, 0, +1) were read"},
+  {"date": "2026-11-30", "knob": "proxy validity", "value": "OOF decides the remaining Gate A knobs",
+   "evidence": "results/gate_reports/blank_bias_check.json: blank-bias rank check PASS (Spearman 1.0 over b=-1/0/+1/+2; precision moves the same way on OOF and test at all 3 steps). The earlier fold-to-fold check (FAIL, Spearman 0.30) is recorded in oof_w1w5.json with why it could not work."},
+  {"date": "2026-11-30", "knob": "blank bias", "value": -2,
+   "evidence": "results/gate_reports/blank_bias_select.json: stepwise walk from 0 while each step gains with an interval excluding zero (would stop at -3: -4 vs -3 is +0.0019 [-0.0008, +0.0041]); recall guard: OOF recall first falls below 0.697 at b=-1 (0.6942), so at most one step past it: -2. No test data read.",
+   "note": "The earlier report of -3 (blank_bias_check.json oof_choice) applied the recall cap only to positive b; under the guard as declared the value is -2."},
+  {"date": "2026-11-30", "knob": "insertion bonus", "value": "skipped",
+   "evidence": "Per-clip length matching sets each clip's output length, so a global per-token insertion bonus is redundant."},
+  {"date": "2026-11-30", "knob": "fusion length", "value": "per-clip length matching, applied last (after any LM shallow fusion)",
+   "evidence": "src/iqra/lengthmatch.py. Equal-weight probability averaging dropped ~2 phonemes per clip (W1-W5 test fusion at b=0: 30.05 vs members 31.9-32.1, canonical 32.35; lengths only, no labels). With matching at b=-2: fused 32.30, members' median 32.24, exact match on 92% of clips."}
+ ],
+ "next": ["LM order and lambda (OOF, single members, fold-specific LMs)", "reference alpha (OOF)", "freeze Gate A with length matching on the FULL-seed fusion"]
+}

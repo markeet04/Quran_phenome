@@ -1,0 +1,171 @@
+{
+ "rule": "No test data is read. Single fold members (variant last), each clip by its out-of-fold model,\nthe 3 broken-audio clips excluded, empty decodes -> canonical (iqra.fallback).\n\nRule: walk outward from b = 0 towards negative values (-1, -2, ... -5); keep going while each\nstep's paired projected-F1 gain over the previous value has a 95% sentence-clustered interval\nthat excludes zero (and is positive). Recall guard: stop no more than one step past the first\nvalue whose out-of-fold recall drops below RECALL_FLOOR (b = 0's recall, 0.697).",
+ "recall_floor": 0.697,
+ "oof": {
+  "0": {
+   "P": 0.22219348163476463,
+   "R": 0.6966747769667477,
+   "F1": 0.33692880957050403,
+   "FAR": 0.05624555759230856,
+   "P_proj": 0.4707531883011573,
+   "F1_proj": 0.5618537198410052,
+   "TR": 859,
+   "FR": 3007,
+   "FA": 374,
+   "TA": 50455,
+   "fallback_clips": []
+  },
+  "-1": {
+   "P": 0.22802344166222696,
+   "R": 0.6942416869424168,
+   "F1": 0.34329256065771,
+   "FAR": 0.05420672627286671,
+   "P_proj": 0.47908784869183085,
+   "F1_proj": 0.5669383513637374,
+   "TR": 856,
+   "FR": 2898,
+   "FA": 377,
+   "TA": 50564,
+   "fallback_clips": []
+  },
+  "-2": {
+   "P": 0.23286180631120784,
+   "R": 0.6942416869424168,
+   "F1": 0.34874719902220414,
+   "FAR": 0.05274774606262392,
+   "P_proj": 0.4859003710497281,
+   "F1_proj": 0.5716808260480702,
+   "TR": 856,
+   "FR": 2820,
+   "FA": 377,
+   "TA": 50642,
+   "fallback_clips": []
+  },
+  "-3": {
+   "P": 0.23800277392510402,
+   "R": 0.6958637469586375,
+   "F1": 0.35469202149648615,
+   "FAR": 0.051382290224832594,
+   "P_proj": 0.4930373823262296,
+   "F1_proj": 0.5771494900716895,
+   "TR": 858,
+   "FR": 2747,
+   "FA": 375,
+   "TA": 50715,
+   "fallback_clips": []
+  },
+  "-4": {
+   "P": 0.24098083427282976,
+   "R": 0.6934306569343066,
+   "F1": 0.3576657603011922,
+   "FAR": 0.050372227002356815,
+   "P_proj": 0.4971247046068151,
+   "F1_proj": 0.5790936257639461,
+   "TR": 855,
+   "FR": 2693,
+   "FA": 378,
+   "TA": 50769,
+   "fallback_clips": []
+  },
+  "-5": {
+   "P": 0.2468354430379747,
+   "R": 0.6958637469586375,
+   "F1": 0.364408579316203,
+   "FAR": 0.0489693614155849,
+   "P_proj": 0.5050614442372239,
+   "F1_proj": 0.5853053156146779,
+   "TR": 858,
+   "FR": 2618,
+   "FA": 375,
+   "TA": 50844,
+   "fallback_clips": []
+  }
+ },
+ "steps": {
+  "-1": {
+   "f1_proj": {
+    "gain": 0.005084631522732197,
+    "lo": 0.000914739808128487,
+    "hi": 0.00888281936574112,
+    "n_clusters": 136,
+    "excludes_zero": true
+   },
+   "precision_proj": {
+    "gain": 0.008334660390673543,
+    "lo": 0.005056083504032363,
+    "hi": 0.011751035289424411,
+    "n_clusters": 136,
+    "excludes_zero": true
+   }
+  },
+  "-2": {
+   "f1_proj": {
+    "gain": 0.004742474684332865,
+    "lo": 0.002112067684765049,
+    "hi": 0.007457005922415313,
+    "n_clusters": 136,
+    "excludes_zero": true
+   },
+   "precision_proj": {
+    "gain": 0.006812522357897255,
+    "lo": 0.004506208931990761,
+    "hi": 0.009347899607772483,
+    "n_clusters": 136,
+    "excludes_zero": true
+   }
+  },
+  "-3": {
+   "f1_proj": {
+    "gain": 0.00546866402361923,
+    "lo": 0.0025084202930704957,
+    "hi": 0.008845320146331295,
+    "n_clusters": 136,
+    "excludes_zero": true
+   },
+   "precision_proj": {
+    "gain": 0.007137011276501515,
+    "lo": 0.004551831144313272,
+    "hi": 0.009962107984707216,
+    "n_clusters": 136,
+    "excludes_zero": true
+   }
+  },
+  "-4": {
+   "f1_proj": {
+    "gain": 0.0019441356922565989,
+    "lo": -0.0007883903147530395,
+    "hi": 0.004130358993567337,
+    "n_clusters": 136,
+    "excludes_zero": false
+   },
+   "precision_proj": {
+    "gain": 0.004087322280585504,
+    "lo": 0.002303630478880437,
+    "hi": 0.0058085526513144475,
+    "n_clusters": 136,
+    "excludes_zero": true
+   }
+  },
+  "-5": {
+   "f1_proj": {
+    "gain": 0.0062116898507318385,
+    "lo": 0.00282430082131854,
+    "hi": 0.0099274434573732,
+    "n_clusters": 136,
+    "excludes_zero": true
+   },
+   "precision_proj": {
+    "gain": 0.007936739630408751,
+    "lo": 0.005210193282539075,
+    "hi": 0.011025528004734856,
+    "n_clusters": 136,
+    "excludes_zero": true
+   }
+  }
+ },
+ "blank_bias": -2,
+ "reason": "recall guard: recall first fell below 0.697 at b=-1; at most one step past it",
+ "recall_guard_point": -1,
+ "without_recall_guard": -3,
+ "test_read": false
+}
