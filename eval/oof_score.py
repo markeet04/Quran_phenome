@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "eval"))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from iqra import posteriors, scorer, splits_v1  # noqa: E402
+from iqra import fallback, posteriors, scorer, splits_v1  # noqa: E402
 from iqra.vocab import Vocab  # noqa: E402
 
 import rebuild_vocab  # noqa: E402
@@ -64,6 +64,13 @@ def load_hyps(path, vocab, want_split, want_ids, fold, split_hash) -> pd.DataFra
             raise AssertionError(f"{path.name} {cid}: greedy decode differs from the cached tokens")
         rows.append({"ID": cid, "Prediction": " ".join(toks)})
     return pd.DataFrame(rows)
+
+
+def test_canonical() -> dict:
+    """Test clip -> canonical phoneme sequence (the input the task gives at inference). Only the
+    Reference_phn column of the pinned key is read here; the annotation column is not touched."""
+    t = pd.read_csv(S.DEFAULT_TRUTH["test"], keep_default_na=False, dtype=str, usecols=["ID", "Reference_phn"])
+    return dict(zip(t["ID"], t["Reference_phn"]))
 
 
 def metrics(c) -> dict:
@@ -116,20 +123,20 @@ def main(argv=None):
     for v in variants:
         hyp = base if v == "last" else oof_hyps(v)
         hyp = hyp[~hyp["ID"].isin(excluded)].reset_index(drop=True)
-        empty = hyp.loc[hyp["Prediction"].str.strip() == "", "ID"].tolist()
-        assert not empty, f"{v}: empty predictions beyond the baseline's: {empty}"
+        hyp, fb = fallback.apply(hyp, clusters)          # clusters = clip -> canonical sequence
         hp = hyp_dir / f"OOF_W_{v}.csv"
         hyp.to_csv(hp, index=False)
         rep = S.score(hp, "oof", truth_path=excluded_truth, run_id=f"OOF_W_{v}", members="W1-W5",
                       notes=f"OOF over all Extra (each clip by the fold model that never saw it); greedy; "
-                            f"variant {v}; {len(excluded)} broken-audio clips excluded ({' '.join(excluded)})",
+                            f"variant {v}; {len(excluded)} broken-audio clips excluded ({' '.join(excluded)}); "
+                            f"{fallback.note(fb)}",
                       ledger_path=ledger_path)
         o = rep["official"]
         pc = scorer.per_clip_counts(truth, hyp)
         s = pc[["TR", "FR", "FA", "TA"]].sum()
         assert (int(s["TR"]), int(s["FR"]), int(s["FA"])) == (o["TR"], o["FR"], o["FA"]), "counts != official"
         counts[v] = pc
-        out["variants"][v] = {**metrics(s), "PER": o["per"],
+        out["variants"][v] = {**metrics(s), "PER": o["per"], "fallback_clips": fb,
                               "F1_proj_ci95": scorer.bootstrap_f1_interval(pc, clusters, 2000, 0.95, 13,
                                                                            "f1_proj", PI)}
         out["per_fold"][v] = {f"F{k}": metrics(pc[pc.index.map(fold_of) == k][["TR", "FR", "FA", "TA"]].sum())
@@ -157,15 +164,18 @@ def main(argv=None):
         print(f"\nper fold ({v}):\n" + pf.to_string(float_format=lambda x: f"{x:.4f}"))
 
     if a.proxy:
+        test_canon = test_canonical()
         test_f1 = {}
         for k in range(1, K + 1):
             hyp = load_hyps(cdir / f"post_W{k}_last_test.pt", vocab, "test", None, k, oof["hash"])
             assert len(hyp) == 1642, len(hyp)
+            hyp, fb = fallback.apply(hyp, test_canon)
             hp = hyp_dir / f"W{k}_last_test.csv"
             hyp.to_csv(hp, index=False)
             rep = S.score(hp, "test", gate="P0.4", run_id=f"W{k}_last", members=f"W{k}",
                           notes="P0.4 diagnostic test score for the OOF proxy re-check (greedy, untuned "
-                                "fold model); nothing is chosen from it", ledger_path=ledger_path)
+                                f"fold model); nothing is chosen from it; {fallback.note(fb)}",
+                          ledger_path=ledger_path)
             test_f1[k] = rep["official"]["f1"]
         oof_f1 = {k: out["per_fold"]["last"][f"F{k}"]["F1_proj"] for k in range(1, K + 1)}
         pairs = list(itertools.combinations(range(1, K + 1), 2))
