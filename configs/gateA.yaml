@@ -1,0 +1,49 @@
+# Gate A - frozen decoding config (Beat-0.7201 protocol), 2026-12-03.
+# Every value below was chosen out of fold (OOF) or fixed by rule before any Gate A score was seen.
+# Decisions and evidence: results/gate_reports/gate_a_decisions.json
+run_id: gateA_FULL5
+vocab_hash: e4e12b4e47c7bd0c
+test_clips: 1642
+
+# 5 refits on 100% of labelled Extra, same recipe as W1-W5 (stage-1 checkpoint-5000, 8000 steps,
+# Extra x20 + Iqra_train + TTS); only the final step-8000 checkpoint is kept. Seeds differ.
+members:
+  - {checkpoint: FULL_s101_last, seed: 101, cache: post_FULL_s101_last_test.pt}
+  - {checkpoint: FULL_s202_last, seed: 202, cache: post_FULL_s202_last_test.pt}
+  - {checkpoint: FULL_s303_last, seed: 303, cache: post_FULL_s303_last_test.pt}
+  - {checkpoint: FULL_s404_last, seed: 404, cache: post_FULL_s404_last_test.pt}
+  - {checkpoint: FULL_s505_last, seed: 505, cache: post_FULL_s505_last_test.pt}
+
+# Equal-weight mean of member probabilities per frame. Weight averaging is off (OOF: avg3/avg5 vs
+# last, interval includes zero; last has the higher projected precision).
+fusion: equal_weight_probability_mean
+
+# Blank bias -2 (added to the blank log-posterior). The OOF stepwise walk alone would stop at -3
+# (-4 vs -3: +0.0019 [-0.0008, +0.0041]); the declared recall guard caps it: OOF recall first
+# falls below 0.697 at b = -1 (0.6942), and the walk may go at most one step past that -> -2.
+# (results/gate_reports/blank_bias_select.json)
+blank_bias: -2.0
+
+decoder:
+  type: greedy
+  beam: 16          # used only if reference_lm.enabled
+
+# Global LM: DROPPED (departure from the declared rule). Declared fallback was 3-gram lambda 0.2
+# under a null; observed effect non-positive across all settings (best 3-gram lambda 0.1: -0.0022;
+# 3-gram lambda 0.2: -0.0053 [-0.0114, +0.0002]; every 4- and 5-gram significantly worse); dropped.
+global_lm: {enabled: false}
+
+# Reference LM (Witten-Bell trigram on the clip's canonical sequence, mixed with a uniform
+# background, lambda 0.2): OOF sweep alpha 0.1-0.7 vs no LM, no gain with an interval excluding
+# zero (best alpha 0.6: -0.0024 [-0.0120, +0.0066]; recall guard at alpha 0.1) -> not used.
+# (results/gate_reports/lm_select.json, ref_choice)
+reference_lm: {enabled: false, order: 3, alpha: 0.0, lambda: 0.0}
+
+# Applied LAST: per clip, the fused decode's blank bias is moved on the grid b +/- 6 (step 0.125)
+# so its length equals the median of the 5 members' greedy lengths at b = -2 (src/iqra/lengthmatch.py).
+length_matching: {enabled: true, target: median_member_greedy_length, grid_half_width: 6.0, grid_step: 0.125}
+
+insertion_bonus: skipped   # redundant with length matching
+
+# Empty decode -> the clip's canonical sequence (src/iqra/fallback.py); count logged in the ledger.
+empty_decode: canonical_fallback
