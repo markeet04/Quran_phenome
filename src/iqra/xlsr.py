@@ -9,6 +9,11 @@ mean reduction, zero_infinity, as the w2v-BERT members. fp16 autocast in trainin
 TCN: Linear 1024 -> 512, then 4 residual blocks (kernel 3, dilations 1, 2, 4, 8; left padding only,
 so frame t sees frames <= t; GELU, dropout 0.1, LayerNorm), then Linear 512 -> vocab.
 Padding frames sit at the end of each clip, so a causal head never lets them change real frames.
+
+Encoder layerdrop is OFF (XLS-R's config default is 0.1): the layer sum needs a fixed mapping from
+weight k to layer k, and in training transformers 5.x leaves skipped layers out of hidden_states (23
+instead of 25 states; found on the first Kaggle run, 2026-12-09). SpecAugment and dropout keep the
+checkpoint's defaults.
 """
 import json
 from pathlib import Path
@@ -52,6 +57,7 @@ class XLSRTCN(nn.Module):
     def __init__(self, encoder, vocab_size, blank_id=0, head=HEAD):
         super().__init__()
         self.encoder = encoder
+        encoder.config.layerdrop = 0.0                      # see the module docstring
         n = encoder.config.num_hidden_layers + 1
         self.layer_logits = nn.Parameter(torch.zeros(n))
         self.head = TCNHead(encoder.config.hidden_size, vocab_size, **head)
@@ -72,6 +78,8 @@ class XLSRTCN(nn.Module):
 
     def forward(self, input_values, attention_mask=None, labels=None):
         out = self.encoder(input_values, attention_mask=attention_mask, output_hidden_states=True)
+        if len(out.hidden_states) != len(self.layer_logits):
+            raise RuntimeError(f"{len(out.hidden_states)} hidden states for {len(self.layer_logits)} layer weights")
         hs = torch.stack(out.hidden_states, 0)                      # [L, B, T, D]
         w = self.layer_weights().to(hs.dtype).view(-1, 1, 1, 1)
         logits = self.head((w * hs).sum(0))

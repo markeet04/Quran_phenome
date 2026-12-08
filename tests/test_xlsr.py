@@ -20,7 +20,7 @@ def tiny_model(vocab=7):
     cfg = Wav2Vec2Config(hidden_size=32, num_hidden_layers=2, num_attention_heads=2, intermediate_size=64,
                          conv_dim=(16, 16), conv_stride=(5, 4), conv_kernel=(10, 8), num_conv_pos_embeddings=16,
                          num_conv_pos_embedding_groups=2, feat_extract_norm="layer", do_stable_layer_norm=True,
-                         mask_time_prob=0.0)
+                         mask_time_prob=0.0, layerdrop=1.0)       # would skip every layer if left on
     enc = Wav2Vec2Model(cfg)
     enc.freeze_feature_encoder()
     return XLSRTCN(enc, vocab, 0, {"hidden": 8, "kernel": 3, "dilations": (1, 2), "dropout": 0.0})
@@ -45,3 +45,11 @@ def test_forward_loss_backward_and_groups(tmp_path):
     m2 = XLSRTCN.load(tmp_path / "m")
     with torch.no_grad():
         assert torch.allclose(m(x, mask)[0], m2(x, mask)[0], atol=1e-5)
+
+
+def test_layerdrop_off_keeps_every_hidden_state():
+    torch.manual_seed(0)
+    m = tiny_model().train()
+    assert m.encoder.config.layerdrop == 0.0
+    logits, loss = m(torch.randn(2, 4000), torch.ones(2, 4000, dtype=torch.long), torch.tensor([[1, 2], [3, 4]]))
+    assert torch.isfinite(loss)
