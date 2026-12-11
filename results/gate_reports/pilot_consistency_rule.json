@@ -1,0 +1,31 @@
+{
+ "declared": "2026-12-11, before any C1 code ran or any C1 training started",
+ "name": "Final attempt: consistency-regularised members (UTokyo-style; IQRA 2026 2nd place 0.7170)",
+ "diagnosis": "Fusion works (+0.05 over the mean member) but the members are correlated; the remaining false alarms are shared by all 5 (emphatics, short vowels). Goal: stronger members.",
+ "rule": [
+  "Pilot C1: W1's recipe (train_fold.py, fold 1, seed 1, step 8000) + the consistency loss below. Compare to W1 out of fold on fold 1 (the same F1 clips as loop_check / pilot_xlsr, blank bias -2, projected F1 at pi = 0.067, sentence-clustered paired bootstrap: 2,000 resamples, seed 13, 95%).",
+  "Continue ONLY if C1 - W1 >= +0.02 projected F1 with the interval excluding zero. Otherwise stop for good and finalise writeup_b.md.",
+  "If it passes: 5 FULL refits with the consistency loss (seeds 101-505), fused with the frozen Gate A decoding (configs/gateA.yaml, members swapped, nothing else changed) = Gate B, scored once. Below 0.7201 -> stop for good."
+ ],
+ "loss": {
+  "views": "two per clip, length-preserving perturbations only (frames must align): SpecAugment-style masking on the features, additive noise (SNR 15-30 dB), gain +-6 dB; no speed perturbation",
+  "total": "CTC(v1) + CTC(v2) + beta * symmetric KL between the frame posteriors of v1 and v2 (no stop-grad on either; padding frames masked) + gamma * KL(EMA teacher posteriors at T=2 on clean audio || student v1)",
+  "beta": 1.0,
+  "gamma": 0.5,
+  "distillation_starts_at_step": 1000,
+  "ema_decay": 0.999,
+  "tuning": "none: one run, these values"
+ },
+ "implementation_details_fixed_before_training": {
+  "adapter_layerdrop": "OFF in C1 (the decision-33 fix). With it on (as in W1) about 10% of passes skip the adapter and come out at twice the frame rate, so v1, v2 and the teacher would not align frame to frame. Encoder layerdrop (0.1, length-preserving) stays as in W1. Disclosed confound: C1 - W1 measures consistency + distillation + this fix together.",
+  "view_perturbation": "each view drawn independently: gain uniform in [-6, +6] dB on the waveform, then white Gaussian noise at SNR uniform in [15, 30] dB, then the w2v-BERT feature extractor (per-utterance normalised; this largely cancels the gain), then masks on the normalised features: time masks of 10 frames, count = floor(0.05 * T / 10 + u) with u ~ U(0,1) (about 5% of frames), and 2 frequency bands of width uniform in {0..8} of the 80 mel bins, applied to both stacked halves of the 160-dim feature; masked values set to 0 (the per-bin mean)",
+  "teacher": "fp32 copy of the student at step 0 (the stage-1 checkpoint), updated after every optimiser step (decay 0.999), eval mode (no dropout or layerdrop), no gradient, clean features (no gain, noise or masks)",
+  "distillation_term": "T^2 * KL(softmax(z_teacher / T) || softmax(z_student_v1 / T)), T = 2, frame mean over real frames, fp32; gamma = 0 before step 1000",
+  "ctc": "the model's own CTC loss (mean reduction, zero_infinity) on each view, summed as declared (not averaged)",
+  "member": "the student weights at step 8000 (as W1's 'last'); the teacher is not cached and not used",
+  "same_as_w1": "data mix and order (loader batches of 8 drawn exactly as W1's RandomSampler with seed 1, two per optimiser step), lr 5e-5 cosine with 200 warmup, AdamW, clip 1.0, fp16, 8,000 steps, SpecAugment inside the model off. Each loader batch is split into micro-batches for memory only (same gradient up to float rounding).",
+  "continuity": "the run may pause at a 500-step boundary and resume in a new session from the saved state (model, optimiser, scaler, teacher, step, RNG); this does not change the trajectory"
+ },
+ "accounts": {"pilot": "Zaki", "if_pass": {"Qasim": [101, 202], "Rafay": [303, 404], "Zaki": [505]}},
+ "decision_script": "eval/pilot_consistency.py (C1 cache vs W1 cache)"
+}
