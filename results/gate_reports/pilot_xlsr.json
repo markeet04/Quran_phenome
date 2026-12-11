@@ -1,0 +1,75 @@
+{
+ "declared": "    python eval/pilot_xlsr.py X1_CACHE W1_CACHE\n\nX1 = XLS-R 300M + layer sum + causal dilated TCN (train/train_xlsr.py), W1 = our w2v-BERT fold-1 model.\nNeither saw fold 1. Scored on the 267 F1 clips left after the broken-audio exclusions.\n\nDecoding (no knob tuned on F1): each system greedy at blank bias -2 (the frozen Gate A value);\nempty decodes -> canonical. Fusion: hypothesis level (iqra.vote): minimum-edit-distance alignment of\nthe two sequences, per-slot vote by token confidence, then length matching after the vote (target:\nmidpoint of the two greedy lengths, rounded down).\n\nRule (both must hold to continue to the full XLS-R family; otherwise stop and write up):\n  1. X1 alone - W1 >= -0.02 projected F1 (pi = 0.067), point estimate;\n  2. fused - W1 >= +0.02 projected F1, point estimate, with the paired 95% interval (2,000\n     sentence-clustered bootstrap resamples, seed 13) excluding zero.",
+ "clips": 270,
+ "test_read": false,
+ "blank_bias": -2.0,
+ "systems": {
+  "X1": {
+   "P": 0.1988400994200497,
+   "R": 0.898876404494382,
+   "F1": 0.3256445047489824,
+   "FAR": 0.0940204180845892,
+   "P_proj": 0.40707293920838283,
+   "F1_proj": 0.5603712911637594,
+   "TR": 240,
+   "FR": 967,
+   "FA": 27,
+   "TA": 9318,
+   "fallback_clips": 0
+  },
+  "W1": {
+   "P": 0.2694300518134715,
+   "R": 0.7790262172284644,
+   "F1": 0.4003849855630415,
+   "FAR": 0.05483714146815751,
+   "P_proj": 0.504990931837018,
+   "F1_proj": 0.6127662323668961,
+   "TR": 208,
+   "FR": 564,
+   "FA": 59,
+   "TA": 9721,
+   "fallback_clips": 0
+  },
+  "fused": {
+   "P": 0.25234741784037557,
+   "R": 0.8052434456928839,
+   "F1": 0.3842716711349419,
+   "FAR": 0.061934856587263006,
+   "P_proj": 0.48284397115293626,
+   "F1_proj": 0.60369651621209,
+   "TR": 215,
+   "FR": 637,
+   "FA": 52,
+   "TA": 9648,
+   "fallback_clips": 0
+  }
+ },
+ "vs_W1": {
+  "X1": {
+   "gain": -0.0523949412031367,
+   "lo": -0.11301411337346577,
+   "hi": 0.03162791188599561,
+   "n_clusters": 27,
+   "excludes_zero": false
+  },
+  "fused": {
+   "gain": -0.009069716154806118,
+   "lo": -0.029242390818100393,
+   "hi": 0.01731759820496268,
+   "n_clusters": 27,
+   "excludes_zero": false
+  }
+ },
+ "lengths": {
+  "W1_mean": 39.285185185185185,
+  "X1_mean": 39.55555555555556,
+  "target_mean": 39.2,
+  "fused_mean": 39.22962962962963,
+  "exact_match_share": 0.9629629629629629,
+  "theta_mean": 0.6011111111111112,
+  "canonical_mean": 39.08148148148148
+ },
+ "condition_1_X1_alone_ge_-0.02": false,
+ "condition_2_fused_ge_+0.02_and_excludes_zero": false,
+ "continue_to_full_family": false
+}
